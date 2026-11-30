@@ -18,18 +18,17 @@ const TXT = {
     expired: '確認の期限が切れました。スマホでQRを読み取り直してください。', reset: '接続を解除', closeBtn: '閉じる',
     lost: 'スマホとの接続が切れました。', connected: 'スマホから姿勢を受信中',
     invert: '向きが逆のとき：', invRot: '回転を反転', invTilt: 'チルトを反転', invFan: 'ファンを反転',
-    how: '使い方：スマホ上半分タップ＝基準にして開始／もう一度タップ＝基準に戻す。下半分タップ＝拍動の停止／再開。基準からの動き：上端を手前／奥に倒す＝チルト、画面の縦軸まわりに画面を左右へ向ける＝回転、画面に垂直な軸でハンドルのように回す＝ファン。',
+    how: '使い方：①スマホを立てて、画面を見ながら持つ（下の辺からビームが下へ出るつもりで構える）。②上半分をタップ → いまの向きが基準（0°）になります。③そのまま動かすと、PC側のビームがついてきます。もう一度上半分をタップ＝基準に戻る。下半分タップ＝拍動の停止／再開。',
     note: '実機のスマホでの動作は未確認です（向きが逆なら上の反転スイッチを使ってください）。',
     mTitle: '📱 ブラインドプローブ', mWait: '接続待機', mStart: 'センサー ＆ 操作音を有効にして開始',
     mCode: 'この番号をPCで確認して承認してください', mApproved: '✅ PCで承認されました', mFail: '承認できませんでした。PCの新しいQRを読み取ってください。',
     mReq: '接続申請を送れませんでした。PCのQRを確認してください。', mRestored: '前回の接続を復元しました', mNoQR: '接続用QRをPCから読み取り直してください',
     mSend: '✅ PCへ送信中', mDead: '接続が切れました。PCの新しいQRを読み取ってください。', mPerm: 'センサー許可が必要です',
-    zTop: '🎯 上半分タップ：基準にして開始／基準に戻す', zTopSub: '1回目で今の姿勢を0°にして操作開始。2回目で基準画像に戻る',
+    zTop: '🎯 上半分タップ：基準にして開始／基準に戻す', zTopSub: 'スマホを立てて、ビームが下に出るつもりで構えてからタップ。ここが0°になり、動かすとビームがついてきます。もう一度タップで基準に戻る',
     zBot: '⏸ 下半分タップ：拍動の停止／再開', zBotSub: 'タップのたびに停止と再開が切り替わります',
     zNoSensor: 'センサー開始待ち', zTemp: 'タップで基準を決めて開始', zRef: '操作中（基準からの相対角）',
     tele: '基準から',
     guideSum: '📖 スマホの動かし方（図）を見る',
-    liveTitle: '📱 スマホの動き（リアルタイム）※タイトルをつかんで移動できます',
     mGuide: '📖 動かし方の図を見る', mGuideClose: '閉じる',
   },
   en: {
@@ -44,18 +43,17 @@ const TXT = {
     expired: 'Approval expired. Scan the QR again.', reset: 'Disconnect', closeBtn: 'Close',
     lost: 'The phone connection ended.', connected: 'Receiving orientation from the phone',
     invert: 'If a direction is reversed:', invRot: 'Reverse rotate', invTilt: 'Reverse tilt', invFan: 'Reverse fan',
-    how: 'How: tap the top half of the phone = set the reference and start / tap again = back to the reference. Tap the bottom half = pause / resume the beat. Moves from the reference: tip the top edge toward/away from you = tilt, turn the screen left/right about its vertical axis = rotate, spin it like a steering wheel (about the axis through the screen) = fan.',
+    how: 'How: (1) Hold the phone upright, facing you, as if the beam left its bottom edge. (2) Tap the top half: this pose becomes the reference (0°). (3) Move the phone: the beam on the PC follows. Tap the top half again = back to the reference. Tap the bottom half = pause / resume the beat.',
     note: 'Not checked on a real phone yet (use the reverse switches above if a direction is wrong).',
     mTitle: '📱 BLIND PROBE', mWait: 'Waiting', mStart: 'Enable sensors & sounds and start',
     mCode: 'Compare this code and approve on the PC', mApproved: '✅ Approved on the PC', mFail: 'Pairing failed. Scan a new QR on the PC.',
     mReq: 'Could not request access. Check the QR on the PC.', mRestored: 'Previous connection restored', mNoQR: 'Scan a new pairing QR on the PC',
     mSend: '✅ Streaming to the PC', mDead: 'Connection ended. Scan the new QR on the PC.', mPerm: 'Sensor permission required',
-    zTop: '🎯 Top half tap: set reference & start / back to reference', zTopSub: 'First tap sets the current pose as 0° and starts. Second tap returns to the reference image',
+    zTop: '🎯 Top half tap: set reference & start / back to reference', zTopSub: 'Hold the phone upright as if the beam left its bottom edge, then tap. This pose becomes 0°; move it and the beam follows. Tap again to return to the reference',
     zBot: '⏸ Bottom half tap: pause / resume the beat', zBotSub: 'Each tap toggles pause and resume',
     zNoSensor: 'Waiting for sensors', zTemp: 'Tap to set the reference and start', zRef: 'Active (relative to the reference)',
     tele: 'From reference',
     guideSum: '📖 How to move the phone (diagrams)',
-    liveTitle: '📱 Phone motion (live) — drag this title to move',
     mGuide: '📖 Show the motion diagrams', mGuideClose: 'Close',
   },
 };
@@ -124,26 +122,9 @@ export function initPhoneProbe(ctx) {
   modal.onclick = (e) => { if (e.target === modal) closeDlg(); };
   btnClose.onclick = closeDlg;
 
-  // ---- live panel (bottom of the page while a phone is connected): drawings follow the phone in real time
-  const live = el('div', { style: 'display:none;position:fixed;right:12px;bottom:8px;z-index:8;width:min(330px,94vw);background:rgba(29,32,41,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px 4px' });
-  const liveTitle = el('div', { className: 'hint', style: 'text-align:left;margin:0 28px 2px 0;font-weight:700;cursor:move;touch-action:none;user-select:none' });
-  const liveX = el('button', { text: '✕', style: 'position:absolute;top:4px;right:6px;padding:0 8px' });
-  const liveCv = el('canvas', { width: 290, height: 200, style: 'width:100%;display:block;background:#090c10;border:1px solid #21262d;border-radius:4px' });
-  const liveBody = el('div', {}, [liveCv]);
-  if (S.beam) S.beam.addMirror(liveCv);   // the same beam schematic as in the left column, kept in view while the phone is connected
-  live.append(liveTitle, liveX, liveBody); document.body.append(live);
-  liveX.onclick = () => { live.style.display = 'none'; };
-  // drag the panel by its title so that it never has to cover what the user is looking at
-  liveTitle.addEventListener('pointerdown', (e) => {
-    const r = live.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; liveTitle.setPointerCapture(e.pointerId);
-    const mv = (m) => { live.style.left = Math.max(0, Math.min(innerWidth - 80, m.clientX - dx)) + 'px'; live.style.top = Math.max(0, Math.min(innerHeight - 40, m.clientY - dy)) + 'px'; live.style.bottom = 'auto'; };
-    const up = () => { liveTitle.removeEventListener('pointermove', mv); liveTitle.removeEventListener('pointerup', up); };
-    liveTitle.addEventListener('pointermove', mv); liveTitle.addEventListener('pointerup', up);
-  });
-
   const hdrBtn = $('btnPhone');
   function labels() {
-    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideSum.textContent = tx('guideSum'); liveTitle.textContent = tx('liveTitle'); guideBody.innerHTML = motionGuideHtml(getLang());
+    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideSum.textContent = tx('guideSum'); guideBody.innerHTML = motionGuideHtml(getLang());
     $('phoneReqTxt').textContent = tx('request'); btnApprove.textContent = tx('approve'); btnReject.textContent = tx('reject');
     btnReset.textContent = tx('reset'); btnClose.textContent = tx('closeBtn'); invLabel.textContent = tx('invert');
     invBoxes.rot.sp.textContent = tx('invRot'); invBoxes.tilt.sp.textContent = tx('invTilt'); invBoxes.fan.sp.textContent = tx('invFan');
@@ -214,7 +195,7 @@ export function initPhoneProbe(ctx) {
     } catch (e) { /* keep the dialog usable */ }
     drawQR();
   };
-  function setConnected(on) { connected = on; hdrBtn.textContent = on ? tx('btnOn') : tx('btn'); hdrBtn.classList.toggle('on', on); live.style.display = on ? 'block' : 'none'; if (!on) { wasExploring = false; lastFreeze = 0; lastSeq = -1; } }
+  function setConnected(on) { connected = on; hdrBtn.textContent = on ? tx('btnOn') : tx('btn'); hdrBtn.classList.toggle('on', on); if (!on) { wasExploring = false; lastFreeze = 0; lastSeq = -1; } }
 
   // ---- sensor packets -> probe offsets
   function ingest(d) {

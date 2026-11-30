@@ -9,13 +9,17 @@
 
 const TXT = {
   ja: {
-    title: '🧭 ビーム軸（基準姿勢からの相対・模式図）', marker: '赤い辺＝エコー画像の左側', dotLbl: '●赤い点＝スマホ画面の左下', ref: '点線＝基準（0°）',
+    title: '🧭 ビーム軸（基準姿勢からの相対・模式図）', marker: '赤い辺＝エコー画像の左側', dotLbl: '●赤い点＝スマホ画面の左下', front: 'スマホ正面', beamDown: 'ビーム', ref: '点線＝基準（0°）',
     note: 'スマホを立てて持ち、下の辺からビームが出るイメージです。標準断面の姿勢を0°（ビームは下向き）として、そこからのずれを描いた模式図です。患者に対する絶対的な向きではありません。実物の大きさでもありません。',
+    stepsTitle: '📱 スマホで操作する手順（スマホ画面にも出ます）',
+    steps: ['スマホを立てて、画面を見ながら持ちます。下の辺からビームが下へ出るつもりで構えます。', '上半分をタップします。そのときの向きが基準（0°）になります。', 'そのまま動かすと、PC側のビーム軸の図で、扇がついてきます。もう一度上半分をタップすると、基準に戻ります。'],
     lat: '横', dep: '深さ', ele: '仰角', rot: '回転', tilt: 'チルト', fan: 'ファン',
   },
   en: {
-    title: '🧭 Beam axis (relative to the reference pose, schematic)', marker: 'red edge = left side of the echo image', dotLbl: '● red dot = bottom-left of the phone screen', ref: 'dotted = reference (0°)',
+    title: '🧭 Beam axis (relative to the reference pose, schematic)', marker: 'red edge = left side of the echo image', dotLbl: '● red dot = bottom-left of the phone screen', front: 'phone front', beamDown: 'beam', ref: 'dotted = reference (0°)',
     note: 'The phone is held upright and the beam leaves its bottom edge. Drawn relative to the standard-view pose (0°, beam pointing down). Not an absolute direction on the patient, not to scale.',
+    stepsTitle: '📱 How to operate with the phone (also shown on the phone)',
+    steps: ['Hold the phone upright, facing you, as if the beam left its bottom edge.', 'Tap the top half. This pose becomes the reference (0°).', 'Move the phone: the fan in the beam-axis diagram follows. Tap the top half again to return to the reference.'],
     lat: 'lateral', dep: 'depth', ele: 'elevation', rot: 'Rotate', tilt: 'Tilt', fan: 'Fan',
   },
 };
@@ -29,13 +33,18 @@ export function initBeamSchema({ S, $, getLang }) {
   cv.style.cssText = 'width:100%;max-width:380px;height:auto;display:block;margin:2px auto 0;background:#090c10;border:1px solid #21262d;border-radius:4px';
   const angEl = document.createElement('div'); angEl.className = 'hint'; angEl.style.cssText = 'font:11px ui-monospace,Menlo,monospace;color:#58a6ff;margin-top:4px';
   const note = document.createElement('div'); note.className = 'hint'; note.style.marginTop = '4px';
-  card.append(h2, cv, angEl, note);
+  const stepsH = document.createElement('div'); stepsH.style.cssText = 'margin-top:8px;font-weight:700;font-size:12px';
+  const stepsOl = document.createElement('ol'); stepsOl.style.cssText = 'margin:4px 0 0;padding-left:20px;font-size:12px;line-height:1.55;color:var(--txt)';
+  card.append(h2, cv, angEl, note, stepsH, stepsOl);
   const firstCard = host.querySelector('.card'); if (firstCard) firstCard.after(card); else host.append(card);   // right under the probe sliders
   let last = null;
   const mirrors = [];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 
-  function labels() { h2.textContent = tx('title'); note.textContent = tx('note'); }
+  function labels() {
+    h2.textContent = tx('title'); note.textContent = tx('note'); stepsH.textContent = tx('stepsTitle');
+    stepsOl.innerHTML = ''; for (const t of TXT[getLang()].steps) { const li = document.createElement('li'); li.textContent = t; li.style.marginBottom = '3px'; stepsOl.append(li); }
+  }
 
   function draw(pose, depth, halfDeg) {
     last = [pose, depth, halfDeg];
@@ -99,6 +108,17 @@ export function initBeamSchema({ S, $, getLang }) {
     const cam = at(0, 0, -PH + 7); ctx.fillStyle = '#8b949e'; ctx.beginPath(); ctx.arc(cam.sx, cam.sy, 2, 0, Math.PI * 2); ctx.fill();
     const mk = at(-PW / 2, 0, -9); ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(mk.sx, mk.sy, 4, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
 
+    // inset: the phone seen from the front (screen toward you); the red dot is its bottom-left corner, the beam leaves the bottom edge
+    { const iw = 32, ih = 58, ix = W - iw - 14, iy = H - ih - 34, r = 5;
+      ctx.font = '9px sans-serif'; ctx.textAlign = 'center'; ctx.fillStyle = '#c9d1d9'; ctx.fillText(tx('front'), ix + iw / 2, iy - 5);
+      ctx.beginPath(); ctx.moveTo(ix + r, iy); ctx.arcTo(ix + iw, iy, ix + iw, iy + ih, r); ctx.arcTo(ix + iw, iy + ih, ix, iy + ih, r); ctx.arcTo(ix, iy + ih, ix, iy, r); ctx.arcTo(ix, iy, ix + iw, iy, r); ctx.closePath();
+      ctx.fillStyle = 'rgba(40,46,58,.95)'; ctx.fill(); ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.3; ctx.stroke();
+      ctx.strokeStyle = '#4dd2ff'; ctx.lineWidth = 1; ctx.strokeRect(ix + 4, iy + 8, iw - 8, ih - 14);
+      ctx.fillStyle = '#8b949e'; ctx.beginPath(); ctx.arc(ix + iw / 2, iy + 4, 1.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff3b30'; ctx.beginPath(); ctx.arc(ix + 9, iy + ih - 9, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 1; ctx.stroke();
+      ctx.strokeStyle = '#f0883e'; ctx.fillStyle = '#f0883e'; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(ix + iw / 2, iy + ih + 2); ctx.lineTo(ix + iw / 2, iy + ih + 16); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(ix + iw / 2, iy + ih + 21); ctx.lineTo(ix + iw / 2 - 4, iy + ih + 14); ctx.lineTo(ix + iw / 2 + 4, iy + ih + 14); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = '#f0883e'; ctx.fillText(tx('beamDown'), ix + iw / 2, iy + ih + 31); }
     ctx.font = 'bold 10px sans-serif'; ctx.textAlign = 'left'; ctx.fillStyle = '#ff7b72'; ctx.fillText(tx('dotLbl'), 8, 13); ctx.fillText(tx('marker'), 8, 26);
     ctx.fillStyle = 'rgba(200,210,230,.8)'; ctx.fillText(tx('ref'), 8, 39);
   }
