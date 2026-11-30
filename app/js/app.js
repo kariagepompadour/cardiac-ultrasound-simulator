@@ -6,18 +6,21 @@ import { Structures } from './structures.js';
 import { View3D, NullView3D } from './view3d.js';
 import { runBenchmark, benchTable, glInfo } from './bench.js';
 import { initPhase5 } from './phase5.js';
+import { initInput } from './input.js';
+import { initPhoneProbe, startMobileProbe } from './phoneprobe.js';
 
 // ------------------------------------------------------------------ i18n
 const TXT = {
   ja: {
-    title: '心エコーシミュレーター（試作 Phase 5.1・教育用）', bench: '性能測定', benchRun: '測定開始（約%s秒）', benchNote: 'この環境で通常画質/軽量画質 × 3Dあり/なしを順に測ります。実GPUのブラウザで実行してください。ソフトウェアGLと判定された場合は3Dの値は参考になりません。', benchSw: '⚠ ソフトウェアGL（%s）：3D・fpsは実機の値を代表しません', benchDl: 'JSONを保存', benchGpu: 'GPU: ', about: '出典・ライセンス', h3d: '3D 解剖（4Dデータ／走査面を同じ座標で表示）',
+    title: '心エコーシミュレーター（試作・教育用）', bench: '性能測定', benchRun: '測定開始（約%s秒）', benchNote: 'この環境で通常画質/軽量画質 × 3Dあり/なしを順に測ります。実GPUのブラウザで実行してください。ソフトウェアGLと判定された場合は3Dの値は参考になりません。', benchSw: '⚠ ソフトウェアGL（%s）：3D・fpsは実機の値を代表しません', benchDl: 'JSONを保存', benchGpu: 'GPU: ', about: '出典・ライセンス', h3d: '3D 解剖（4Dデータ／走査面を同じ座標で表示）',
     hint3d: 'ドラッグ：回転 ／ ホイール：拡大縮小', lbl3dq: '3D解像度', rings: '弁輪リング', valves: '弁尖・腱索', names: '解剖ラベル', plane: '走査面',
     himg: '走査像', hview: '標準断面へ移動', mode: '表示', mEcho: 'エコー', mAna: '解剖断面', mBoth: '並べて表示',
     labels: 'ラベル名・輪郭', annulus: '弁輪（断面付近）', hbeat: '心周期', hr: '心拍数', phase: '位相', tmode: '時間軸',
     tpercent: 'データ準拠（R-R間隔の％）', tphysio: '生理学的補正（仮定）', hprobe: 'プローブ（基準姿勢からのずれ）',
     rot: '回転', tilt: 'チルト', fan: 'ファン', dx: '横移動', dn: '仰角方向', dd: 'ビーム方向', depth: '深さ', gain: 'ゲイン',
     reset: '基準姿勢に戻す (R)', spk: 'スペックル', bg: '背景テクスチャ（非解剖）', low: '軽量描画',
-    keys: 'キー：Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
+    helpBtn: '操作', echoHint: '走査像：Alt(Option)＋ドラッグでチルト／ファン（スマホは1本指ドラッグ）。詳しくは右上の「操作」。',
+    keys: 'キー：↑↓ チルト ・ ←→ ファン ・ Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
     loading: '読み込み中…', load_manifest: 'manifest を読み込み中', load_labels: '4Dラベルをダウンロード中', load_decode: '展開中', load_verify: '整合性を検証中',
     errload: 'データの読み込みに失敗しました：', errfile: 'このページはローカルサーバー経由で開いてください（例：python3 serve.py → http://127.0.0.1:8000/）。',
     retry: '再試行', frame: 'フレーム', of: '/', beat_paused: '停止中', mmUnit: 'mm',
@@ -32,14 +35,15 @@ const TXT = {
 <p>教育用の模式的な試作であり、診断用ではありません。専門医による妥当性確認は未実施です。詳細は docs/DATA_SOURCES.md を参照。</p>`
   },
   en: {
-    title: 'Cardiac Ultrasound Simulator (prototype, Phase 5.1, educational)', bench: 'Benchmark', benchRun: 'Start (about %s s)', benchNote: 'Measures normal/light quality x 3D on/off in this browser. Run it on a hardware-GL browser; if software GL is detected the 3D numbers are not representative.', benchSw: '⚠ Software GL (%s): 3D and fps are NOT representative of real hardware', benchDl: 'Save JSON', benchGpu: 'GPU: ', about: 'Sources & license', h3d: '3D anatomy (4D data; scan plane in the same coordinates)',
+    title: 'Cardiac Ultrasound Simulator (prototype, educational)', bench: 'Benchmark', benchRun: 'Start (about %s s)', benchNote: 'Measures normal/light quality x 3D on/off in this browser. Run it on a hardware-GL browser; if software GL is detected the 3D numbers are not representative.', benchSw: '⚠ Software GL (%s): 3D and fps are NOT representative of real hardware', benchDl: 'Save JSON', benchGpu: 'GPU: ', about: 'Sources & license', h3d: '3D anatomy (4D data; scan plane in the same coordinates)',
     hint3d: 'Drag: orbit / Wheel: zoom', lbl3dq: '3D resolution', rings: 'Valve rings', valves: 'Leaflets / chordae', names: 'Labels', plane: 'Scan plane',
     himg: 'Scan image', hview: 'Go to standard view', mode: 'Display', mEcho: 'Echo', mAna: 'Anatomy section', mBoth: 'Side by side',
     labels: 'Label names / contours', annulus: 'Annulus (near plane)', hbeat: 'Cardiac cycle', hr: 'Heart rate', phase: 'Phase', tmode: 'Time axis',
     tpercent: 'As in data (% of R-R)', tphysio: 'Physiological warp (assumed)', hprobe: 'Probe (offset from reference pose)',
     rot: 'Rotate', tilt: 'Tilt', fan: 'Fan', dx: 'Slide', dn: 'Elevation', dd: 'Beam axis', depth: 'Depth', gain: 'Gain',
     reset: 'Reset pose (R)', spk: 'Speckle', bg: 'Background texture (non-anatomical)', low: 'Light rendering',
-    keys: 'Keys: Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
+    helpBtn: 'Controls', echoHint: 'Scan image: Alt(Option)+drag = tilt/fan (touch: one-finger drag). See "Controls" at the top right.',
+    keys: 'Keys: ↑↓ tilt · ←→ fan · Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
     loading: 'Loading…', load_manifest: 'Loading manifest', load_labels: 'Downloading 4D labels', load_decode: 'Decompressing', load_verify: 'Verifying integrity',
     errload: 'Failed to load data: ', errfile: 'Open this page through a local server (e.g. python3 serve.py → http://127.0.0.1:8000/).',
     retry: 'Retry', frame: 'frame', of: '/', beat_paused: 'paused', mmUnit: 'mm',
@@ -87,6 +91,9 @@ function applyLang() {
   $('keys').textContent = t('keys'); $('lang').value = lang;
   if (S.app) { buildViewButtons(); updateBanner(); updateReadouts(); }
   if (S.p5) S.p5.applyLang();
+  if (S.input) S.input.refresh();
+  if (S.phone) S.phone.refresh();
+  if ($('echoHint')) $('echoHint').textContent = t('echoHint');
 }
 function updateBanner() {
   const n = lang === 'ja' ? S.app.manifest.notices_ja : NOTICES_EN;
@@ -117,7 +124,7 @@ function viewDef(key) { const th = S.useThorax && S.thorax && S.thorax.manifest.
 function setView(key) {
   const v = viewDef(key); if (!v) return;
   S.viewKey = key; if (S.p5) S.p5.onViewChange(); S.base = makePose(v.p, v.e1, v.d); S.off = { dx: 0, dn: 0, dd: 0, rot: 0, tilt: 0, fan: 0 }; S.lastGood = null; S.lastGoodOff = null;
-  S.depth = v.depth_mm; S.halfDeg = v.half_deg; $('depth').value = S.depth;
+  S.depth = v.depth_mm; S.halfDeg = v.half_deg; $('depth').value = S.depth; if (S.phone) S.phone.notifyReset();
   buildGeometry(); syncSliders(); S.dirty = true; updateReadouts();
 }
 function curPose() {
@@ -163,11 +170,12 @@ function buildViewButtons() {
     b.onclick = () => setView(k); box.appendChild(b);
   });
 }
+function setNames3d() { const v3d = S.app && S.app.v3d; if (v3d && v3d.ok) v3d.names = Object.fromEntries(Object.entries(LABEL_NAMES).map(([k, v]) => [k, v[lang === 'ja' ? 1 : 0]])); }
 function buildThoraxToggles(v3d) {
   const row = $('rowThorax'); row.innerHTML = ''; if (!v3d || !v3d.ok || !S.thorax) return;
   const defs = [['body', 'lyBody'], ['bone', 'lyBone'], ['lung', 'lyLung'], ['liver', 'lyLiver'], ['vessel', 'lyVessel']];
   for (const [k, tk] of defs) { const lab = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = v3d.layerOn(k); c.id = 'ly_' + k; c.onchange = () => { v3d.setLayer(k, c.checked); S.dirty = true; }; lab.append(c, document.createTextNode(' ' + t(tk))); row.appendChild(lab); }
-  const lab = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = true; c.id = 'ly_heart'; c.onchange = () => { v3d.setHeartVisible(c.checked); S.dirty = true; }; lab.append(c, document.createTextNode(' ' + t('lyHeart'))); row.prepend(lab);
+  const lab = document.createElement('label'), c = document.createElement('input'); c.type = 'checkbox'; c.checked = true; c.id = 'ly_heart'; c.checked = v3d.heartOn !== false; c.onchange = () => { v3d.setHeartVisible(c.checked); S.dirty = true; }; lab.append(c, document.createTextNode(' ' + t('lyHeart'))); row.prepend(lab);
 }
 function buildLayerToggles(v3d) {
   const row = $('rowLayers'); row.innerHTML = '';
@@ -284,7 +292,7 @@ function updateHud() {
 
 // ------------------------------------------------------------------ interaction
 function bindUI() {
-  $('lang').onchange = (e) => { lang = e.target.value; applyLang(); buildLayerToggles(S.app.v3d); S.dirty = true; };
+  $('lang').onchange = (e) => { lang = e.target.value; applyLang(); setNames3d(); buildLayerToggles(S.app.v3d); buildThoraxToggles(S.app.v3d); S.dirty = true; };
   $('btnAbout').onclick = () => { $('aboutBox').innerHTML = t('aboutBody') + `<p><button id="aboutClose">${t('closeBtn')}</button></p>`; $('about').style.display = 'flex'; $('aboutClose').onclick = () => $('about').style.display = 'none'; };
   $('about').onclick = (e) => { if (e.target === $('about')) $('about').style.display = 'none'; };
   const setMode = (m) => { S.mode = m; $('mEcho').classList.toggle('on', m === 'echo'); $('mAna').classList.toggle('on', m === 'ana'); $('mBoth').classList.toggle('on', m === 'both');
@@ -324,38 +332,12 @@ function bindUI() {
   $('depth').oninput = (e) => { S.depth = +e.target.value; buildGeometry(); S.dirty = true; updateReadouts(); };
   $('gain').oninput = (e) => { S.gain = +e.target.value; S.dirty = true; updateReadouts(); };
   $('btnReset').onclick = () => setView(S.viewKey);
-  window.addEventListener('keydown', (e) => {
-    if (e.target && ['INPUT', 'SELECT', 'TEXTAREA'].includes(e.target.tagName) && e.target.type !== 'range' && e.target.type !== 'checkbox') return;
-    const k = e.key;
-    if (k === ' ') { S.clock.playing = !S.clock.playing; S.dirty = true; e.preventDefault(); }
-    else if (k === 'r' || k === 'R') setView(S.viewKey);
-    else if (k === 'q' || k === 'Q') setOff('rot', S.off.rot - 5);
-    else if (k === 'e' || k === 'E') setOff('rot', S.off.rot + 5);
-    else if (e.shiftKey && k === 'ArrowLeft') { setOff('dx', S.off.dx - 5); e.preventDefault(); }
-    else if (e.shiftKey && k === 'ArrowRight') { setOff('dx', S.off.dx + 5); e.preventDefault(); }
-    else if (e.shiftKey && k === 'ArrowUp') { setOff('dn', S.off.dn + 5); e.preventDefault(); }
-    else if (e.shiftKey && k === 'ArrowDown') { setOff('dn', S.off.dn - 5); e.preventDefault(); }
-    else if (e.shiftKey && (k === '{' || k === '[')) setOff('dd', S.off.dd - 5);
-    else if (e.shiftKey && (k === '}' || k === ']')) setOff('dd', S.off.dd + 5);
-    else if (k >= '1' && k <= '9') { const ks = ['A4C', 'A2C', 'A3C', 'PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'SC4C']; setView(ks[+k - 1]); }
-    else if (k === '0') setView('IVC_LONG'); else if (k === '-') setView('IVC_RA');
-    else if ((k === ',' || k === '.') && !S.clock.playing) { const n = S.app.vol.nphase; S.clock.setPhase(((phaseIndex(S.clock.phase, n) + (k === '.' ? 1 : -1) + n) % n) / n); S.dirty = true; }
-  });
-  // Alt/Option + drag on the image: tilt (vertical) / fan (horizontal); wheel with Alt: tilt
-  for (const id of ['cEcho', 'cAna']) {
-    const c = $(id); let drag = null;
-    c.addEventListener('mousedown', (e) => { if (e.altKey) { drag = { x: e.clientX, y: e.clientY, tilt: S.off.tilt, fan: S.off.fan }; e.preventDefault(); } });
-    window.addEventListener('mousemove', (e) => { if (!drag) return; setOff('tilt', drag.tilt + (e.clientY - drag.y) * 0.3); setOff('fan', drag.fan + (e.clientX - drag.x) * 0.3); });
-    window.addEventListener('mouseup', () => { drag = null; });
-    c.addEventListener('wheel', (e) => { if (!e.altKey && !e.shiftKey) return; e.preventDefault(); if (e.shiftKey && !e.altKey) setOff('fan', S.off.fan + Math.sign(e.deltaY) * 2); else setOff('tilt', S.off.tilt + Math.sign(e.deltaY) * 2); }, { passive: false });
-  }
-  // 3D view orbit / zoom
-  const c3 = $('c3d'); let o3 = null;
-  c3.addEventListener('mousedown', (e) => { o3 = { x: e.clientX, y: e.clientY }; });
-  window.addEventListener('mousemove', (e) => { if (!o3 || !S.app.v3d) return; S.app.v3d.orbit(-(e.clientX - o3.x) * 0.5, (e.clientY - o3.y) * 0.4); o3 = { x: e.clientX, y: e.clientY }; S.dirty = true; });
-  window.addEventListener('mouseup', () => { o3 = null; });
-  c3.addEventListener('wheel', (e) => { e.preventDefault(); S.app.v3d.zoom(e.deltaY > 0 ? 1.08 : 0.92); S.dirty = true; }, { passive: false });
+  const stepPhase = (dir) => { const n = S.app.vol.nphase; S.clock.setPhase(((phaseIndex(S.clock.phase, n) + dir + n) % n) / n); S.dirty = true; };
+  const setDepth = (mm) => { S.depth = mm; $('depth').value = mm; buildGeometry(); S.dirty = true; updateReadouts(); };
+  S.input = initInput({ S, $, setOff, setView, stepPhase, setDepth, getLang: () => lang });
+  S.phone = initPhoneProbe({ S, $, setOff, getLang: () => lang });
 }
+
 
 // ------------------------------------------------------------------ boot
 async function boot() {
@@ -381,9 +363,9 @@ async function boot() {
   let v3d = null;
   try { if (params.get('no3d') === '1') throw new Error('3D disabled by ?no3d=1'); v3d = new View3D($('c3d'), $('o3d'), vol, manifest); } catch (e) { console.warn('3D init failed', e); v3d = new NullView3D(String(e.message || e)); }
   S.app.v3d = v3d; v3d.structs = S.structs; if (v3d.ok && S.thorax) v3d.setThorax(S.thorax);
-  if (v3d.ok) { v3d.names = Object.fromEntries(Object.entries(LABEL_NAMES).map(([k, v]) => [k, v[lang === 'ja' ? 1 : 0]])); v3d.setSize(Math.min(560, Math.floor(window.innerWidth * 0.45)), 520); buildLayerToggles(v3d); buildThoraxToggles(v3d); }
+  if (v3d.ok) { setNames3d(); v3d.setSize(Math.min(560, Math.floor(window.innerWidth * 0.45)), 520); buildLayerToggles(v3d); buildThoraxToggles(v3d); }
   else { $('c3d').style.display = 'none'; $('o3d').style.display = 'none'; const m = document.createElement('div'); m.id = 'nogl'; m.style.cssText = 'padding:14px;color:#ffd34d;line-height:1.5'; m.dataset.i18n = 'nogl'; m.textContent = t('nogl'); $('stack3d').appendChild(m); document.querySelectorAll('#rowLayers, #q3d, #chkRings, #chkValves, #chkNames3d, #chkPlane').forEach(el => { const r = el.closest('.row') || el; el.disabled = true; r.style.opacity = 0.4; }); window.__no3d = v3d.reason; }
-  bindUI(); S.p5 = initPhase5({ S, $, lang: () => lang, curPose, markDirty: () => { S.dirty = true; } }); $('chkThorax').checked = S.useThorax; $('chkThorax').disabled = !S.thorax; applyLang(); updateBanner(); buildViewButtons();
+  bindUI(); S.p5 = initPhase5({ S, $, lang: () => lang, curPose, markDirty: () => { S.dirty = true; } }); { const cc = $('cycleCard'), ew = $('ecgWrap'); if (cc && ew) { cc.style.margin = '6px 0 0'; ew.parentNode.insertBefore(cc, ew); } } $('chkThorax').checked = S.useThorax; $('chkThorax').disabled = !S.thorax; applyLang(); updateBanner(); buildViewButtons();
   setView('A4C');
   if (params.get('view')) setView(params.get('view'));
   if (params.get('mode')) S.setMode(params.get('mode'));
@@ -391,4 +373,5 @@ async function boot() {
   window.__sim = { S, perf, setThoraxMode, setView, setOff, renderFrame, fps, engine: S.engine, manifest, vol, makePose, applyOffsets, curPose, phaseIndex, loadInfo: info, ready: true, labelsOn: (b) => { S.showLabels = b; S.dirty = true; } };
   requestAnimationFrame((n) => { last = n; loop(n); });
 }
-boot();
+if (params.get('probe') === 'local') startMobileProbe();   // opened from the phone-pairing QR: only the blind-probe screen, no data download
+else boot();
