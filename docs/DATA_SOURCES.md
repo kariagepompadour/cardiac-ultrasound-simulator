@@ -7,6 +7,7 @@
 | 作成元 | PROMISE試験のCT（Duke大学）から、Simpleware ASCardioモジュールで作成されたラベルマップ |
 | 著作者表示 (CC BY) | **Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University** |
 | ライセンス | Creative Commons Attribution (CC BY) |
+| ライセンスの確認 | 配布元 Project-MONAI/monai-physio の `data/Duke-Heart-4DLabelmaps/README.md`（`## License` の節）で、CC BY と著作者表示・引用の指定を確認（2026-11-30、upstream main の commit 2a01c35 時点）。CC BYのバージョン番号は README に書かれていません。 / Verified in the dataset README of Project-MONAI/monai-physio (License section): CC BY, attribution and citation as stated above (checked 2026-11-30 at upstream main commit 2a01c35). The README does not give a CC BY version number. |
 | 引用 | Malin EJ, Ceritoglu C, Abadi E, Ratnanather JT, Samei E, Segars WP. Library of realistic 4D digital beating heart models based on patient CT data. *Med Phys*. 2025;52(7):e17945. doi:10.1002/mp.17945. PMID 40660846 |
 | 入手方法（再取得） | `monai-physio-download-data Duke-Heart-4DLabelmaps --directory data/Duke-Heart-4DLabelmaps`、または <https://github.com/Project-MONAI/monai-physio/releases/download/2026.07.1/Duke-Heart-4DLabelmaps.zip> を展開し `data_src/duke/` に置く（`pm00xx/` 症例フォルダ） |
 | 使用症例 | **pm0008**（本試作）。pm0003/pm0021は補間検証にのみ使用。全29症例は取り込み監査（`phase0/data/audit_all_cases.json`）のみ |

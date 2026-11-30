@@ -71,3 +71,14 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 - Resolved: A4C/A2C default windows no longer lose the LV wall to rib shadow (Codex C8 presets). Still open: the other nine views' acoustic windows.
 - Corrected: earlier statements that the aortic neck is nearly closed came from an analysis bug (Hc==255 ignored); see docs/CODEX_INTAKE.md. The junction shape vs a normal aorta is still unresolved.
 - Done 2026-11-30: s0999 raw kit packaged for Codex (see CODEX_INTAKE). Open: no pulmonary-artery label exists in this CT dataset.
+
+## 公開前の整理（2026-11-30） / Pre-publication notes
+- **スマホをプローブにする機能は実機未確認**。リレー（`app/relay.py`）は模擬テストと Render のビルド成功のみで検証。軸の符号・持ちやすさ・端末ごとのセンサー差は未確認。三つの角度への分解（ZXY）と、シミュレーター側の合成（回転→チルト→ファン）は小さい角度でのみ一致する（大角度では差が出うる）。 / Phone probe untested on real phones; angle decomposition matches the sim composition only for small angles.
+- **公開デモ**：Render 無料プラン（アイドル後の初回表示に約1分、再起動でペアリングは消える）。リレーは公開URL上で動き、Origin確認とレート制限はあるが、本格的なセキュリティ監査は未実施。 / Public demo on Render free plan; relay has origin checks and rate limits but no security audit.
+- **単体テスト**：JS は 62/65 通過、**3件（19・39・40番）が未解決**（僧帽弁の変更後。閾値は緩めていない。`docs/C4_MITRAL.md` 参照）。READMEの「JS 62」は通過数で、全体は65件。 / JS tests 62/65 pass; 3 mitral-related failures remain (thresholds not relaxed).
+- **標準断面の保存済み統計**（成立位相の割合など。PLAX・A3C・PSAXを含む）は、直近の僧帽弁変更後に再測定していない。A3C は傍胸骨窓の長軸で、心尖部アプローチではない。PSAX_MV は拡張期の fish-mouth が成立しない（6b）。 / Stored per-view statistics not re-measured after the latest mitral change.
+- **パスについて**：`phase0/scripts/` と `tests/` の一部に、作者の作業環境のパス（`/home/claude/work/...`）が残っている。他の環境ではそのままでは動かない（個人情報ではない）。 / Some scripts and tests contain the author's workspace paths and will not run elsewhere as is.
+- **古い記述の訂正**：上の 26（同期）と 27（GitHub作成・デプロイは「レビュー後」）は当時のもの。現在は非公開リポジトリ作成済みで、Render にデプロイ済み。一部の文書にはフェーズ番号の古い言及が残っている。 / Items 26-27 are outdated; some docs still carry old phase numbers.
+- **ライセンス確認**：Duke 4D Heart の CC BY と著作者表示・引用の指定を、配布元 README で確認済み（2026-11-30、`docs/DATA_SOURCES.md`）。未確認：CC BY のバージョン番号（README に記載なし）、元の PROMISE 試験データ側の条件、TotalSegmentator データセットのライセンス表記の再確認。 / Duke CC BY verified at source; CC BY version, PROMISE-trial terms and a re-check of the TotalSegmentator dataset license are not yet confirmed.
+- **`experiments/` フォルダ**（約179ファイル）は開発過程の記録で、公開前に残すか整理するか未決定。 / `experiments/` (about 179 files) kept as development records; keep-or-prune undecided before going public.
+- 引き続き：心エコー専門医・循環器医による妥当性の確認は**未実施**。診断には使えません。 / Specialist validation still NOT done; not for diagnosis.

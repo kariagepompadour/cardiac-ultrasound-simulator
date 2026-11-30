@@ -8,6 +8,8 @@ A browser-based educational echocardiography simulator. It continuously generate
 
 日本語版: [README_JA.md](README_JA.md)
 
+**Live demo:** https://cardiac-ultrasound-simulator.onrender.com - hosted on a free plan, so the first load after idle can take about a minute.
+
 ## Run locally
 ```bash
 python3 app/serve.py          # then open http://127.0.0.1:8000/
@@ -24,9 +26,12 @@ python3 app/serve.py          # then open http://127.0.0.1:8000/
 
 Keys: `Space` pause/resume, `Q/E` rotate, `Shift+arrows` slide/elevate, `Shift+[ ]` along beam, `1-9`, `0`, `-` standard views, `R` reset, `, .` step phase, `Alt/Option + drag` on the echo image = tilt/fan.
 
+## Phone as a probe (optional)
+The PC page can pair with a smartphone and use its orientation sensor as the probe (QR code + 6-digit code, approved on the PC). Hold the phone upright as if the beam leaves its bottom edge, tap the upper half to set the reference (0 deg), then tilt/rotate/fan follow. The "beam axis" diagram on the PC shows the current angles relative to that reference. Orientation values are relayed through the server (`app/relay.py`); pairings are kept in memory only and are lost when the server restarts. **Not yet tested on real phones**: axis directions and ergonomics may need adjustment.
+
 ## Tests
 ```bash
-./run_tests.sh               # Python (52) + JS (62: engine 15 / structures 27 / thorax 20)
+./run_tests.sh               # Python (52) + JS (62 of 65 pass: engine 15 / structures 27 / thorax 20; 3 known mitral-related failures, see docs/UNRESOLVED.md)
 E2E=1 ./run_tests.sh         # + browser E2E (needs the server running, playwright, Chrome)
 ```
 Results, measured-vs-assumed separation and limits: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md), [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/UNRESOLVED.md](docs/UNRESOLVED.md).
@@ -38,6 +43,8 @@ Results, measured-vs-assumed separation and limits: [docs/REVIEW_RESPONSE.md](do
 Anatomy: **Duke-Heart-4DLabelmaps** (derived from PROMISE-trial CT), CC BY - Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University. Cite: Malin EJ et al., *Med Phys* 2025;52(7):e17945, doi:10.1002/mp.17945. The bundle in `app/data/` is a processed derivative (ROI crop, SDF temporal interpolation 10 → 30 phases, 1 mm resampling). Original CT data and intermediates are not in this repository; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for how to re-acquire and rebuild.
 
 Thorax (default, case s0999): **TotalSegmentator v2 dataset**, CC BY 4.0 - Wasserthal J et al., *Radiology: Artificial Intelligence* 2023;5(5):e230024 (Zenodo 10047292; code: github.com/wasserth/TotalSegmentator). The `?thorax=synthetic` placeholder contains no data from it.
+
+Third-party code bundled in `app/vendor/`: **qrcode.js** (davidshimjs, MIT; license in `app/vendor/LICENSE-qrcodejs`), used only to draw the pairing QR code.
 
 ## Related tools
 - [abdominal-ultrasound-simulator](https://github.com/kariagepompadour/abdominal-ultrasound-simulator) - the author's educational abdominal ultrasound simulator (this project reuses its operation scheme and rendering ideas; separate codebase)

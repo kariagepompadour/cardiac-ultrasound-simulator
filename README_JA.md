@@ -8,6 +8,8 @@
 
 English: [README.md](README.md)
 
+**公開デモ：** https://cardiac-ultrasound-simulator.onrender.com （無料プランで動かしているため、しばらく使われていないと最初の表示に1分ほどかかることがあります）
+
 ## ローカルで動かす
 ```bash
 python3 app/serve.py          # ブラウザで http://127.0.0.1:8000/ を開く
@@ -24,9 +26,12 @@ python3 app/serve.py          # ブラウザで http://127.0.0.1:8000/ を開く
 
 キー：`Space` 拍動の停止/再開、`Q/E` 回転、`Shift+矢印` 横移動/仰角方向、`Shift+[ ]` ビーム方向、`1〜9` 標準断面、`R` 基準姿勢、`, .` 位相コマ送り、エコー像上で `Alt/Option＋ドラッグ` = チルト/ファン。
 
+## スマホをプローブにする（任意）
+PC画面とスマートフォンをペアリングし、スマホの向きセンサーをプローブとして使えます（QRコード＋6桁コード、PC側で承認）。スマホを立て、下の辺からビームが出るつもりで構えて上半分をタップすると、その向きが基準（0°）になり、以後チルト・回転・ファンが連動します。PC側の「ビーム軸」の図に、基準からの現在の角度が表示されます。向きの値はサーバー（`app/relay.py`）を経由して中継され、ペアリング情報はメモリ上にのみ保持され、サーバーの再起動で消えます。**実機のスマホでの確認は未実施**です。軸の向きや持ちやすさは調整が必要かもしれません。
+
 ## テスト
 ```bash
-./run_tests.sh               # Python 52件 + JS 62件（engine 15 / structures 27 / thorax 20）
+./run_tests.sh               # Python 52件 + JS 65件中62件が通過（engine 15 / structures 27 / thorax 20。僧帽弁関連の既知の失敗3件は docs/UNRESOLVED.md）
 E2E=1 ./run_tests.sh         # ＋ブラウザE2E（サーバー起動・playwright・Chromeが必要）
 ```
 結果・実測と仮定の区別・限界： [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md)、[docs/PERFORMANCE.md](docs/PERFORMANCE.md)、[docs/UNRESOLVED.md](docs/UNRESOLVED.md)。
@@ -38,6 +43,8 @@ E2E=1 ./run_tests.sh         # ＋ブラウザE2E（サーバー起動・playwri
 解剖：**Duke-Heart-4DLabelmaps**（PROMISE試験のCTから作成）、CC BY。著作者表示：Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University。引用：Malin EJ ほか, *Med Phys* 2025;52(7):e17945, doi:10.1002/mp.17945。`app/data/` のバンドルは加工物（ROI切り出し、SDFによる時間補間 10→30位相、1 mmへのリサンプリング）です。元のCTデータと中間生成物はこのリポジトリに含みません。再取得・再ビルドは [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) を参照。
 
 胸郭（既定）：**TotalSegmentator v2 データセット**、CC BY 4.0 — Wasserthal J ほか、*Radiology: Artificial Intelligence* 2023;5(5):e230024（Zenodo 10047292、コード github.com/wasserth/TotalSegmentator）。`?thorax=synthetic` の仮の胸郭にはこのデータは含まれません。
+
+`app/vendor/` に同梱している外部コード：**qrcode.js**（davidshimjs、MIT。ライセンスは `app/vendor/LICENSE-qrcodejs`）。ペアリング用のQRコードを描くためだけに使っています。
 
 ## 関連ツール
 - [abdominal-ultrasound-simulator](https://github.com/kariagepompadour/abdominal-ultrasound-simulator) — 同じ作者の教育用腹部エコーシミュレーター（本プロジェクトは操作体系・描画の考え方を踏襲。コードベースは別）
