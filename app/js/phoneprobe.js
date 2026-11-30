@@ -3,7 +3,7 @@
 // same pairing (QR + 6-digit confirmation code approved on the PC). The relay is app/relay.py (needs app/serve.py).
 // NOT checked on a real phone yet: axis directions may be reversed (the PC dialog has "reverse" switches for that).
 
-import { motionGuideHtml } from './motionguide.js';
+import { motionGuideHtml, motionPanelHtml, setLiveAngles } from './motionguide.js';
 
 const TXT = {
   ja: {
@@ -28,6 +28,8 @@ const TXT = {
     zBot: '⏸ 下半分タップ：拍動の停止／再開', zBotSub: 'タップのたびに停止と再開が切り替わります',
     zNoSensor: 'センサー開始待ち', zTemp: 'タップで基準を決めて開始', zRef: '操作中（基準からの相対角）',
     tele: '基準から',
+    guideSum: '📖 スマホの動かし方（図）を見る',
+    liveTitle: '📱 スマホの動き（リアルタイム）左：スマホ／右：PCのプローブ　※タイトルをつかんで移動できます',
     mGuide: '📖 動かし方の図を見る', mGuideClose: '閉じる',
   },
   en: {
@@ -52,6 +54,8 @@ const TXT = {
     zBot: '⏸ Bottom half tap: pause / resume the beat', zBotSub: 'Each tap toggles pause and resume',
     zNoSensor: 'Waiting for sensors', zTemp: 'Tap to set the reference and start', zRef: 'Active (relative to the reference)',
     tele: 'From reference',
+    guideSum: '📖 How to move the phone (diagrams)',
+    liveTitle: '📱 Phone motion (live) left: phone / right: PC probe — drag this title to move',
     mGuide: '📖 Show the motion diagrams', mGuideClose: 'Close',
   },
 };
@@ -107,18 +111,37 @@ export function initPhoneProbe(ctx) {
   const btnReset = el('button', { style: 'width:100%;margin-top:6px;display:none' }), btnClose = el('button', { style: 'width:100%;margin-top:6px' });
   const invRow = el('div', { className: 'row', style: 'margin-top:8px' });
   const howEl = el('p', { className: 'hint' }), noteEl = el('p', { className: 'hint' });
-  const guideEl = el('div', {});
+  const guideEl = el('details', { style: 'margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:6px 10px' });
+  const guideSum = el('summary', { style: 'cursor:pointer;font-weight:700' }), guideBody = el('div', {});
+  guideEl.append(guideSum, guideBody);
   const invLabel = el('span', { className: 'hint' });
   const invBoxes = {};
   invRow.append(invLabel);
   for (const k of ['rot', 'tilt', 'fan']) { const cb = el('input', { type: 'checkbox' }); cb.onchange = () => { inv[k] = cb.checked ? -1 : 1; }; invBoxes[k] = { cb, sp: el('span', {}) }; invRow.append(el('label', {}, [cb, ' ', invBoxes[k].sp])); }
-  box.append(el('h3', { id: 'phoneTitle', style: 'margin:0 0 6px' }), descEl, qrEl, urlEl, reqBox, statusEl, invRow, guideEl, howEl, noteEl, btnReset, btnClose);
+  box.append(el('h3', { id: 'phoneTitle', style: 'margin:0 0 6px' }), descEl, qrEl, urlEl, reqBox, statusEl, invRow, guideEl, noteEl, btnReset, btnClose);
+  guideEl.append(howEl);
+  const btnX = el('button', { text: '✕', style: 'position:absolute;top:8px;right:10px;padding:2px 9px' }); btnX.onclick = () => closeDlg(); box.style.position = 'relative'; box.prepend(btnX);
   modal.onclick = (e) => { if (e.target === modal) closeDlg(); };
   btnClose.onclick = closeDlg;
 
+  // ---- live panel (bottom of the page while a phone is connected): drawings follow the phone in real time
+  const live = el('div', { style: 'display:none;position:fixed;right:12px;bottom:8px;z-index:8;width:min(560px,96vw);background:rgba(29,32,41,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px 4px' });
+  const liveTitle = el('div', { className: 'hint', style: 'text-align:left;margin:0 28px 2px 0;font-weight:700;cursor:move;touch-action:none;user-select:none' });
+  const liveX = el('button', { text: '✕', style: 'position:absolute;top:4px;right:6px;padding:0 8px' });
+  const liveBody = el('div', {});
+  live.append(liveTitle, liveX, liveBody); document.body.append(live);
+  liveX.onclick = () => { live.style.display = 'none'; };
+  // drag the panel by its title so that it never has to cover what the user is looking at
+  liveTitle.addEventListener('pointerdown', (e) => {
+    const r = live.getBoundingClientRect(), dx = e.clientX - r.left, dy = e.clientY - r.top; liveTitle.setPointerCapture(e.pointerId);
+    const mv = (m) => { live.style.left = Math.max(0, Math.min(innerWidth - 80, m.clientX - dx)) + 'px'; live.style.top = Math.max(0, Math.min(innerHeight - 40, m.clientY - dy)) + 'px'; live.style.bottom = 'auto'; };
+    const up = () => { liveTitle.removeEventListener('pointermove', mv); liveTitle.removeEventListener('pointerup', up); };
+    liveTitle.addEventListener('pointermove', mv); liveTitle.addEventListener('pointerup', up);
+  });
+
   const hdrBtn = $('btnPhone');
   function labels() {
-    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideEl.innerHTML = motionGuideHtml(getLang());
+    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideSum.textContent = tx('guideSum'); liveTitle.textContent = tx('liveTitle'); liveBody.innerHTML = motionPanelHtml(getLang()); guideBody.innerHTML = motionGuideHtml(getLang());
     $('phoneReqTxt').textContent = tx('request'); btnApprove.textContent = tx('approve'); btnReject.textContent = tx('reject');
     btnReset.textContent = tx('reset'); btnClose.textContent = tx('closeBtn'); invLabel.textContent = tx('invert');
     invBoxes.rot.sp.textContent = tx('invRot'); invBoxes.tilt.sp.textContent = tx('invTilt'); invBoxes.fan.sp.textContent = tx('invFan');
@@ -189,7 +212,7 @@ export function initPhoneProbe(ctx) {
     } catch (e) { /* keep the dialog usable */ }
     drawQR();
   };
-  function setConnected(on) { connected = on; hdrBtn.textContent = on ? tx('btnOn') : tx('btn'); hdrBtn.classList.toggle('on', on); if (!on) { wasExploring = false; lastFreeze = 0; lastSeq = -1; } }
+  function setConnected(on) { connected = on; hdrBtn.textContent = on ? tx('btnOn') : tx('btn'); hdrBtn.classList.toggle('on', on); live.style.display = on ? 'block' : 'none'; if (!on) { wasExploring = false; lastFreeze = 0; lastSeq = -1; } }
 
   // ---- sensor packets -> probe offsets
   function ingest(d) {
@@ -197,6 +220,9 @@ export function initPhoneProbe(ctx) {
     if (exploring) { setOff('rot', inv.rot * d.yaw); setOff('tilt', inv.tilt * d.pitch); setOff('fan', inv.fan * d.roll); }
     else if (wasExploring) { setOff('rot', 0); setOff('tilt', 0); setOff('fan', 0); }   // second tap on the phone: back to the reference pose
     wasExploring = exploring;
+    setLiveAngles(exploring
+      ? { phone: { rot: d.yaw, tilt: d.pitch, fan: d.roll }, probe: { rot: inv.rot * d.yaw, tilt: inv.tilt * d.pitch, fan: inv.fan * d.roll } }
+      : { phone: {}, probe: {} });
     if (Number.isSafeInteger(d.freeze_count) && d.freeze_count >= 0) {
       if (d.freeze_count < lastFreeze) lastFreeze = 0;
       if ((d.freeze_count - lastFreeze) % 2 === 1) { S.clock.playing = !S.clock.playing; S.dirty = true; }   // freeze = pause / resume the beat

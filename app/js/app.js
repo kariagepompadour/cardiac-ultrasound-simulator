@@ -6,6 +6,7 @@ import { Structures } from './structures.js';
 import { View3D, NullView3D } from './view3d.js';
 import { runBenchmark, benchTable, glInfo } from './bench.js';
 import { initPhase5 } from './phase5.js';
+import { initBeamSchema } from './beamschema.js';
 import { initInput } from './input.js';
 import { initPhoneProbe, startMobileProbe } from './phoneprobe.js';
 
@@ -92,6 +93,7 @@ function applyLang() {
   if (S.app) { buildViewButtons(); updateBanner(); updateReadouts(); }
   if (S.p5) S.p5.applyLang();
   if (S.input) S.input.refresh();
+  if (S.beam) S.beam.refresh();
   if (S.phone) S.phone.refresh();
   if ($('echoHint')) $('echoHint').textContent = t('echoHint');
 }
@@ -193,6 +195,7 @@ function buildLayerToggles(v3d) {
 function renderFrame() {
   const A = S.app, t0 = performance.now();
   const phi = S.clock.phase, idx = phaseIndex(phi, A.vol.nphase), pose = curPose();
+  if (S.beam) S.beam.draw(pose, S.depth, S.halfDeg);
   if (!pose) { drawStopped(); S.lastScan = null; S.lastIdx = idx; return; }          // no valid skin pose: scanning stopped, nothing is rendered from raw coordinates
   S.structs.update(phi);                       // valve/chordae meshes for the CONTINUOUS phase (not the quantised frame)
   const scan = S.engine.render(idx, pose, S.geom, { speckle: S.speckle, bg: S.bg, structs: S.structs, thorax: S.useThorax ? S.thorax : null });
@@ -335,6 +338,7 @@ function bindUI() {
   const stepPhase = (dir) => { const n = S.app.vol.nphase; S.clock.setPhase(((phaseIndex(S.clock.phase, n) + dir + n) % n) / n); S.dirty = true; };
   const setDepth = (mm) => { S.depth = mm; $('depth').value = mm; buildGeometry(); S.dirty = true; updateReadouts(); };
   S.input = initInput({ S, $, setOff, setView, stepPhase, setDepth, getLang: () => lang });
+  S.beam = initBeamSchema({ S, $, getLang: () => lang });
   S.phone = initPhoneProbe({ S, $, setOff, getLang: () => lang });
 }
 

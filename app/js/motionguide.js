@@ -41,7 +41,7 @@ function motionSvg(kind, L) {
   const text = (x, y, s, a = 'middle', c = DIM) => `<text x="${x}" y="${y}" fill="${c}" font-size="10" text-anchor="${a}">${esc(s)}</text>`;
   const arrowPath = (d) => `<path d="${d}" fill="none" stroke="${WARN}" stroke-width="2" marker-start="url(#${id})" marker-end="url(#${id})"/>`;
   // ghosts (dashed, faint) at the two extreme angles, then the neutral pose on top
-  const pose = (draw, cx, cy, angs, main) => angs.map((a) => `<g opacity=".55" transform="rotate(${a} ${cx} ${cy})">${draw(cx, cy, true)}</g>`).join('') + `<g transform="rotate(${main} ${cx} ${cy})">${draw(cx, cy, false)}</g>`;
+  const pose = (draw, cx, cy, angs, main) => angs.map((a) => `<g opacity=".55" transform="rotate(${a} ${cx} ${cy})">${draw(cx, cy, true)}</g>`).join('') + `<g data-mg="${kind}-${cx === 85 ? 'phone' : 'probe'}" data-cx="${cx}" data-cy="${cy}" transform="rotate(${main} ${cx} ${cy})">${draw(cx, cy, false)}</g>`;
   const normalArrow = (cx, y0) => `<line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0 + 26}" stroke="${WARN}" stroke-width="2" marker-end="url(#${id})"/>`;
   let inner = '';
   const P = 85, Q = 275;   // x centres of the phone / probe halves
@@ -52,8 +52,8 @@ function motionSvg(kind, L) {
       arrowPath(`M${P - 34},26 Q${P},6 ${P + 34},26`) + arrowPath(`M${Q - 34},26 Q${Q},6 ${Q + 34},26`) +
       text(P - 44, 36, `${L.far} −`, 'end') + text(P + 44, 36, `${L.near} ＋`, 'start') + text(Q - 44, 36, `${L.far} −`, 'end') + text(Q + 44, 36, `${L.near} ＋`, 'start') + text(180, 146, L.viewSide);
   } else if (kind === 'rot') {
-    const phone = (cx, cy, ghost) => `<rect x="${cx - 36}" y="${cy - 5}" width="72" height="10" rx="3" fill="${PANEL}" stroke="${DIM}" stroke-width="1.5"/><line x1="${cx - 34}" y1="${cy + 5}" x2="${cx + 34}" y2="${cy + 5}" stroke="${ACC}" stroke-width="3"/>${ghost ? normalArrow(cx, cy + 8) : ''}`;
-    const probe = (cx, cy, ghost) => `<ellipse cx="${cx}" cy="${cy}" rx="36" ry="12" fill="${PANEL}" stroke="${DIM}" stroke-width="1.5"/><line x1="${cx - 36}" y1="${cy}" x2="${cx + 36}" y2="${cy}" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${cx - 34},${cy + 4} A36,12 0 0 0 ${cx + 34},${cy + 4}" fill="none" stroke="${ACC}" stroke-width="3"/>${ghost ? normalArrow(cx, cy + 14) : ''}`;
+    const phone = (cx, cy, ghost) => `<rect x="${cx - 36}" y="${cy - 5}" width="72" height="10" rx="3" fill="${PANEL}" stroke="${DIM}" stroke-width="1.5"/><line x1="${cx - 34}" y1="${cy + 5}" x2="${cx + 34}" y2="${cy + 5}" stroke="${ACC}" stroke-width="3"/>${normalArrow(cx, cy + 8)}`;
+    const probe = (cx, cy, ghost) => `<ellipse cx="${cx}" cy="${cy}" rx="36" ry="12" fill="${PANEL}" stroke="${DIM}" stroke-width="1.5"/><line x1="${cx - 36}" y1="${cy}" x2="${cx + 36}" y2="${cy}" stroke="${ACC}" stroke-width="1.5" stroke-dasharray="4 3"/><path d="M${cx - 34},${cy + 4} A36,12 0 0 0 ${cx + 34},${cy + 4}" fill="none" stroke="${ACC}" stroke-width="3"/>${normalArrow(cx, cy + 14)}`;
     inner = pose(phone, P, 52, [-22, 22], 0) + pose(probe, Q, 52, [-22, 22], 0) +
       text(P - 42, 118, `${L.left} ＋`) + text(P + 42, 118, `${L.right} −`) + text(Q - 42, 118, `${L.left} ＋`) + text(Q + 42, 118, `${L.right} −`) + text(180, 146, L.viewTop);
   } else {
@@ -73,4 +73,25 @@ export function motionGuideHtml(lang) {
   const sent = (a) => `${esc(a[0])}<b style="color:var(--warn)">${esc(a[1])}</b>${esc(a[2])}<b style="color:var(--warn)">${esc(a[3])}</b>${esc(a[4])}`;
   const card = (kind, arr) => `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:8px 0"><div style="font-weight:700;margin-bottom:2px">${esc(L[kind])}</div>${motionSvg(kind, L)}<div style="font-size:13px;line-height:1.5;margin-top:4px">${sent(arr)}</div></div>`;
   return `<div style="font-size:13px"><div style="font-weight:700;margin:6px 0">${esc(L.title)}</div>${card('tilt', L.tiltTxt)}${card('rot', L.rotTxt)}${card('fan', L.fanTxt)}<div class="hint" style="font-size:11.5px;line-height:1.5;color:var(--dim)">${esc(L.note)}</div></div>`;
+}
+
+/** Live update: rotate the neutral-pose drawings. `a.phone` = real phone angles (deg), `a.probe` = what the PC probe does (slider values, deg).
+ *  Each is { rot, tilt, fan }. Positive values rotate the drawing the same way as the "+" labels of the guide. */
+export function setLiveAngles(a, root = document) {
+  for (const g of root.querySelectorAll('[data-mg]')) {
+    const [kind, who] = g.dataset.mg.split('-');
+    const v = (a[who] || {})[kind] || 0, lim = kind === 'rot' ? 90 : 60;
+    g.setAttribute('transform', `rotate(${Math.max(-lim, Math.min(lim, v))} ${g.dataset.cx} ${g.dataset.cy})`);
+  }
+  for (const t of root.querySelectorAll('[data-mgdeg]')) {
+    const k = t.dataset.mgdeg, v = (a.probe || {})[k] || 0;
+    t.textContent = `${t.dataset.label} ${v > 0 ? '+' : ''}${Math.round(v)}°`;
+  }
+}
+
+/** Compact live panel: the three drawings in one row, each with its current angle. */
+export function motionPanelHtml(lang) {
+  const L = TXT[lang === 'en' ? 'en' : 'ja'];
+  const one = (k) => `<div style="flex:1;min-width:0;text-align:center">${motionSvg(k, L).replace(/<text[^>]*font-size="10"[^>]*>[^<]*<\/text>/g, '')}<div data-mgdeg="${k}" data-label="${esc(L[k])}" style="font:12px ui-monospace,Menlo,monospace;color:var(--warn)">${esc(L[k])} 0°</div></div>`;
+  return `<div style="display:flex;gap:6px">${one('tilt')}${one('rot')}${one('fan')}</div>`;
 }
