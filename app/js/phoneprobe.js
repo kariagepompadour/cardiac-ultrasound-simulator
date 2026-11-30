@@ -3,6 +3,8 @@
 // same pairing (QR + 6-digit confirmation code approved on the PC). The relay is app/relay.py (needs app/serve.py).
 // NOT checked on a real phone yet: axis directions may be reversed (the PC dialog has "reverse" switches for that).
 
+import { motionGuideHtml } from './motionguide.js';
+
 const TXT = {
   ja: {
     btn: 'スマホ連携', btnOn: '✅ スマホ接続中', title: '📱 スマホをプローブとして使う',
@@ -26,6 +28,7 @@ const TXT = {
     zBot: '⏸ 下半分タップ：拍動の停止／再開', zBotSub: 'タップのたびに停止と再開が切り替わります',
     zNoSensor: 'センサー開始待ち', zTemp: 'タップで基準を決めて開始', zRef: '操作中（基準からの相対角）',
     tele: '基準から',
+    mGuide: '📖 動かし方の図を見る', mGuideClose: '閉じる',
   },
   en: {
     btn: 'Phone probe', btnOn: '✅ Phone connected', title: '📱 Use your phone as the probe',
@@ -49,6 +52,7 @@ const TXT = {
     zBot: '⏸ Bottom half tap: pause / resume the beat', zBotSub: 'Each tap toggles pause and resume',
     zNoSensor: 'Waiting for sensors', zTemp: 'Tap to set the reference and start', zRef: 'Active (relative to the reference)',
     tele: 'From reference',
+    mGuide: '📖 Show the motion diagrams', mGuideClose: 'Close',
   },
 };
 
@@ -103,17 +107,18 @@ export function initPhoneProbe(ctx) {
   const btnReset = el('button', { style: 'width:100%;margin-top:6px;display:none' }), btnClose = el('button', { style: 'width:100%;margin-top:6px' });
   const invRow = el('div', { className: 'row', style: 'margin-top:8px' });
   const howEl = el('p', { className: 'hint' }), noteEl = el('p', { className: 'hint' });
+  const guideEl = el('div', {});
   const invLabel = el('span', { className: 'hint' });
   const invBoxes = {};
   invRow.append(invLabel);
   for (const k of ['rot', 'tilt', 'fan']) { const cb = el('input', { type: 'checkbox' }); cb.onchange = () => { inv[k] = cb.checked ? -1 : 1; }; invBoxes[k] = { cb, sp: el('span', {}) }; invRow.append(el('label', {}, [cb, ' ', invBoxes[k].sp])); }
-  box.append(el('h3', { id: 'phoneTitle', style: 'margin:0 0 6px' }), descEl, qrEl, urlEl, reqBox, statusEl, invRow, howEl, noteEl, btnReset, btnClose);
+  box.append(el('h3', { id: 'phoneTitle', style: 'margin:0 0 6px' }), descEl, qrEl, urlEl, reqBox, statusEl, invRow, guideEl, howEl, noteEl, btnReset, btnClose);
   modal.onclick = (e) => { if (e.target === modal) closeDlg(); };
   btnClose.onclick = closeDlg;
 
   const hdrBtn = $('btnPhone');
   function labels() {
-    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note');
+    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideEl.innerHTML = motionGuideHtml(getLang());
     $('phoneReqTxt').textContent = tx('request'); btnApprove.textContent = tx('approve'); btnReject.textContent = tx('reject');
     btnReset.textContent = tx('reset'); btnClose.textContent = tx('closeBtn'); invLabel.textContent = tx('invert');
     invBoxes.rot.sp.textContent = tx('invRot'); invBoxes.tilt.sp.textContent = tx('invTilt'); invBoxes.fan.sp.textContent = tx('invFan');
@@ -246,9 +251,17 @@ export function startMobileProbe() {
   const zTop = el('div', { style: zone('rgba(31,111,235,.22)', '#388bfd') }, [el('div', { text: tx('zTop'), style: 'font-size:18px;font-weight:700' }), el('div', { text: tx('zTopSub'), style: 'font-size:13px;color:#9aa1b5;margin-top:6px' })]);
   const zBot = el('div', { style: zone('rgba(218,54,51,.20)', '#f85149') }, [el('div', { text: tx('zBot'), style: 'font-size:18px;font-weight:700' }), el('div', { text: tx('zBotSub'), style: 'font-size:13px;color:#9aa1b5;margin-top:6px' })]);
   const zeroEl = el('div', { style: 'text-align:center;font-size:14px;color:#d29922' }), teleEl = el('div', { style: 'text-align:center;font:12px ui-monospace,Menlo,monospace;color:#9aa1b5' });
+  const guideBtn = el('button', { text: tx('mGuide'), style: 'padding:9px;font-size:14px;border-radius:10px;border:1px solid #30363d;background:#161b22;color:#e8eaf0' });
+  const guideBody = el('div', {});
+  const guideClose = el('button', { text: tx('mGuideClose'), style: 'width:100%;padding:12px;font-size:15px;border-radius:10px;border:1px solid #388bfd;background:#1f6feb;color:#fff;margin:8px 0 24px' });
+  const guideBox = el('div', { style: 'display:none;position:fixed;inset:0;z-index:10;background:#090c10;overflow:auto;touch-action:pan-y;padding:10px 12px;box-sizing:border-box;--acc:#4dd2ff;--dim:#9aa1b5;--warn:#ffd34d;--panel:#1d2029;--line:#323746;--txt:#e8eaf0' }, [guideBody, guideClose]);
+  guideBody.innerHTML = motionGuideHtml(lang);
+  guideBtn.onclick = () => { guideBox.style.display = 'block'; guideBox.scrollTop = 0; };
+  guideClose.onclick = () => { guideBox.style.display = 'none'; };
+  document.body.append(guideBox);
   const root = el('div', { style: 'display:flex;flex-direction:column;height:100dvh;padding:10px 12px calc(14px + env(safe-area-inset-bottom)) 12px;gap:10px;box-sizing:border-box' }, [
     el('div', { style: 'display:flex;justify-content:space-between;align-items:center' }, [el('b', { text: tx('mTitle'), style: 'color:#58a6ff' }), statusEl]),
-    startBtn, codeEl, el('div', { style: 'flex:1;display:flex;flex-direction:column;gap:10px' }, [zTop, zBot]), zeroEl, teleEl]);
+    startBtn, guideBtn, codeEl, el('div', { style: 'flex:1;display:flex;flex-direction:column;gap:10px' }, [zTop, zBot]), zeroEl, teleEl]);
   document.body.append(root);
   const fail = (msg) => { statusEl.textContent = msg; statusEl.style.color = '#f85149'; };
   if (!web.sid || !web.token) { fail(tx('mNoQR')); startBtn.disabled = true; return; }
