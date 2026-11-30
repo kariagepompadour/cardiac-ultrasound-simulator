@@ -12,14 +12,14 @@ const TXT = {
     title: '🧭 ビーム軸（基準姿勢からの相対・模式図）', marker: '赤い辺＝エコー画像の左側', dotLbl: '●赤い点＝スマホ画面の左下', front: 'スマホ正面', beamDown: 'ビーム', ref: '点線＝基準（0°）',
     note: 'スマホを立てて持ち、下の辺からビームが出るイメージです。標準断面の姿勢を0°（ビームは下向き）として、そこからのずれを描いた模式図です。患者に対する絶対的な向きではありません。実物の大きさでもありません。',
     stepsTitle: '📱 スマホで操作する手順（スマホ画面にも出ます）',
-    steps: ['スマホを立てて、画面を見ながら持ちます。下の辺からビームが下へ出るつもりで構えます。', '上半分をタップします。そのときの向きが基準（0°）になります。', 'そのまま動かすと、PC側のビーム軸の図で、扇がついてきます。もう一度上半分をタップすると、基準に戻ります。'],
+    steps: ['スマホを立てて、画面を見ながら持ちます。下の辺からビームが下へ出るつもりで構えます。', '上半分をタップします。そのときの向きが基準（0°）になります。', 'そのまま動かすと、PC側のビーム軸の図で、扇がついてくるので動作を確認してください。', 'もう一度上半分をタップすると、基準に戻るので、自分の当てるべきプローブの角度にスマホを持ち替えて、もう一度上半分をタップして操作を開始してください。'],
     lat: '横', dep: '深さ', ele: '仰角', rot: '回転', tilt: 'チルト', fan: 'ファン',
   },
   en: {
     title: '🧭 Beam axis (relative to the reference pose, schematic)', marker: 'red edge = left side of the echo image', dotLbl: '● red dot = bottom-left of the phone screen', front: 'phone front', beamDown: 'beam', ref: 'dotted = reference (0°)',
     note: 'The phone is held upright and the beam leaves its bottom edge. Drawn relative to the standard-view pose (0°, beam pointing down). Not an absolute direction on the patient, not to scale.',
     stepsTitle: '📱 How to operate with the phone (also shown on the phone)',
-    steps: ['Hold the phone upright, facing you, as if the beam left its bottom edge.', 'Tap the top half. This pose becomes the reference (0°).', 'Move the phone: the fan in the beam-axis diagram follows. Tap the top half again to return to the reference.'],
+    steps: ['Hold the phone upright, facing you, as if the beam left its bottom edge.', 'Tap the top half. This pose becomes the reference (0°).', 'Move the phone: the fan in the beam-axis diagram follows, so check the motion.', 'Tap the top half again to return to the reference. Then re-hold the phone at the probe angle you want to use and tap the top half once more to start controlling.'],
     lat: 'lateral', dep: 'depth', ele: 'elevation', rot: 'Rotate', tilt: 'Tilt', fan: 'Fan',
   },
 };
