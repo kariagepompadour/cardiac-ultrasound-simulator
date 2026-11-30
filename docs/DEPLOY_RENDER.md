@@ -5,6 +5,8 @@ Status: development-stage educational prototype. **Not validated by echocardiogr
 
 ## What runs / 何が動くか
 
+- Hosting form is the same as the abdominal simulator: a Render Web Service built from the root `Dockerfile` (only `app/` and `LICENSE` go into the image). The Dockerfile has **not been built on my side** (no Docker here); the first Render build is its first test.
+  腹部エコーと同じ形（ルートの `Dockerfile` から作るRenderのWebサービス。イメージに入るのは `app/` と `LICENSE` だけ）です。私の環境にはDockerがないため、Dockerfileはビルドして確かめていません。Renderの最初のビルドが最初の確認になります。
 - `app/` is static files (HTML / JS / data bundle, about 3 MB) plus `app/serve.py`, a small Python server using the **standard library only** (no `pip install`).
   `app/` は静的ファイル（HTML／JS／データ約3 MB）と、標準ライブラリだけで動く小さなPythonサーバー `app/serve.py` です（`pip install` は不要）。
 - `serve.py` also hosts the **phone-probe relay** (`app/relay.py`, ported from the abdominal ultrasound simulator). The relay keeps sessions **in memory**.
@@ -23,9 +25,9 @@ The repository contains `render.yaml` (a Render Blueprint). I cannot open Render
 3. Render reads `render.yaml`; press **Apply**. / `render.yaml` を読み込むので **Apply** を押す。
 4. Wait for the first deploy; the URL looks like `https://cardiac-ultrasound-simulator.onrender.com`. / 初回デプロイを待つ。URLは上のような形です。
 
-Manual alternative / 手動で作る場合: **New → Web Service** → the repo → Runtime **Python 3**, Branch `master`, Build Command `echo "no build step"`,
-Start Command `python app/serve.py`, Instance type **Free**, Health Check Path `/healthz`. Do **not** use the default build command (`pip install -r requirements.txt`): that file is for the preprocessing scripts, not for the app.
-ビルドコマンドは既定の `pip install -r requirements.txt` にしないでください（このファイルは前処理用で、アプリには不要です）。
+Manual alternative / 手動で作る場合: **New → Web Service** → the repo → Language/Runtime **Docker** (uses the root `Dockerfile`, like the abdominal simulator), Branch `master`,
+Instance type **Free**, Health Check Path `/healthz`. No build or start command is needed (the Dockerfile has them).
+腹部エコーと同じく、ルートの `Dockerfile` で動かします。ビルドコマンドと起動コマンドの入力は不要です（Dockerfileに入っています）。
 
 `autoDeploy` is off in `render.yaml`: pushes do not publish automatically; press **Manual Deploy** when you want to publish.
 `render.yaml` では自動デプロイを切ってあります。公開するときだけ **Manual Deploy** を押します。

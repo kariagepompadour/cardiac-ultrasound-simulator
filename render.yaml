@@ -1,16 +1,12 @@
 # Render Blueprint for the development-stage prototype (educational use; not for diagnosis).
-# The app is static files plus a small Python (standard library only) server that also hosts the phone-probe relay.
+# Same hosting form as the abdominal ultrasound simulator: a Web Service built from the root Dockerfile.
 services:
   - type: web
     name: cardiac-ultrasound-simulator
-    runtime: python
+    runtime: docker
+    dockerfilePath: ./Dockerfile
     plan: free              # a free instance sleeps when idle: the first request afterwards is slow, and phone pairings are lost
     region: singapore       # closest Render region to Japan
     branch: master
     autoDeploy: false       # deploy only when you press "Manual Deploy" in the Render dashboard
-    buildCommand: echo "no build step"
-    startCommand: python app/serve.py
     healthCheckPath: /healthz
-    envVars:
-      - key: PYTHON_VERSION
-        value: "3.12.3"
