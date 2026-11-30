@@ -1,0 +1,262 @@
+{
+ "perf": {
+  "labelAt(nearest) ns/call": 109,
+  "labelAtSmooth(boost 1) ns/call": 188,
+  "labelAtSmooth(boost 2.2) ns/call": 169,
+  "frame A4C 160x legacy(Phase3.2) ms": 33.2,
+  "frame A4C 160x Phase4 smooth ms": 26.5,
+  "frame A4C 160x Phase4 no smooth ms": 20.3
+ },
+ "bone_volume": {
+  "sample_points_near_bone": 19098,
+  "bone_fraction_nearest": 0.6037,
+  "bone_fraction_smooth_boost1": 0.6158,
+  "bone_fraction_smooth_boost1_4": 0.6379,
+  "bone_fraction_smooth_boost2_2": 0.6698,
+  "note": "fraction of points near bone that are classified as bone; nearest = original voxel grid"
+ },
+ "views": {
+  "A4C": {
+   "nearest": {
+    "lines_crossing_bone_pct": 99.2,
+    "mean_bone_path_mm": 11.13,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 98.3,
+    "mean_bone_path_mm": 11.65,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 99.2,
+    "mean_bone_path_mm": 12.37,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 100,
+    "mean_bone_path_mm": 13.23,
+    "lines_reaching_heart_without_bone_pct": 0
+   }
+  },
+  "A2C": {
+   "nearest": {
+    "lines_crossing_bone_pct": 63.3,
+    "mean_bone_path_mm": 5.05,
+    "lines_reaching_heart_without_bone_pct": 17.5
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 62.5,
+    "mean_bone_path_mm": 5.13,
+    "lines_reaching_heart_without_bone_pct": 17.5
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 64.2,
+    "mean_bone_path_mm": 5.46,
+    "lines_reaching_heart_without_bone_pct": 15.8
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 66.7,
+    "mean_bone_path_mm": 5.94,
+    "lines_reaching_heart_without_bone_pct": 15.8
+   }
+  },
+  "A3C": {
+   "nearest": {
+    "lines_crossing_bone_pct": 100,
+    "mean_bone_path_mm": 9.5,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 100,
+    "mean_bone_path_mm": 9.62,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 100,
+    "mean_bone_path_mm": 10.18,
+    "lines_reaching_heart_without_bone_pct": 0
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 100,
+    "mean_bone_path_mm": 10.92,
+    "lines_reaching_heart_without_bone_pct": 0
+   }
+  },
+  "PLAX": {
+   "nearest": {
+    "lines_crossing_bone_pct": 96.7,
+    "mean_bone_path_mm": 7.1,
+    "lines_reaching_heart_without_bone_pct": 3.3
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 93.3,
+    "mean_bone_path_mm": 7.05,
+    "lines_reaching_heart_without_bone_pct": 6.7
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 95,
+    "mean_bone_path_mm": 7.7,
+    "lines_reaching_heart_without_bone_pct": 5
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 98.3,
+    "mean_bone_path_mm": 8.6,
+    "lines_reaching_heart_without_bone_pct": 1.7
+   }
+  },
+  "PSAX_AV": {
+   "nearest": {
+    "lines_crossing_bone_pct": 88.3,
+    "mean_bone_path_mm": 7.82,
+    "lines_reaching_heart_without_bone_pct": 9.2
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 86.7,
+    "mean_bone_path_mm": 7.95,
+    "lines_reaching_heart_without_bone_pct": 10.8
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 87.5,
+    "mean_bone_path_mm": 8.53,
+    "lines_reaching_heart_without_bone_pct": 10
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 90,
+    "mean_bone_path_mm": 9.16,
+    "lines_reaching_heart_without_bone_pct": 8.3
+   }
+  },
+  "PSAX_MV": {
+   "nearest": {
+    "lines_crossing_bone_pct": 88.3,
+    "mean_bone_path_mm": 7.43,
+    "lines_reaching_heart_without_bone_pct": 5
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 87.5,
+    "mean_bone_path_mm": 7.58,
+    "lines_reaching_heart_without_bone_pct": 5
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 88.3,
+    "mean_bone_path_mm": 8.09,
+    "lines_reaching_heart_without_bone_pct": 4.2
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 90.8,
+    "mean_bone_path_mm": 8.74,
+    "lines_reaching_heart_without_bone_pct": 2.5
+   }
+  },
+  "PSAX_PM": {
+   "nearest": {
+    "lines_crossing_bone_pct": 73.3,
+    "mean_bone_path_mm": 5.89,
+    "lines_reaching_heart_without_bone_pct": 16.7
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 71.7,
+    "mean_bone_path_mm": 5.94,
+    "lines_reaching_heart_without_bone_pct": 17.5
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 71.7,
+    "mean_bone_path_mm": 6.33,
+    "lines_reaching_heart_without_bone_pct": 17.5
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 74.2,
+    "mean_bone_path_mm": 6.93,
+    "lines_reaching_heart_without_bone_pct": 16.7
+   }
+  },
+  "PSAX_AP": {
+   "nearest": {
+    "lines_crossing_bone_pct": 45.8,
+    "mean_bone_path_mm": 3.7,
+    "lines_reaching_heart_without_bone_pct": 18.3
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 43.3,
+    "mean_bone_path_mm": 3.75,
+    "lines_reaching_heart_without_bone_pct": 20
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 45,
+    "mean_bone_path_mm": 4.04,
+    "lines_reaching_heart_without_bone_pct": 19.2
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 45.8,
+    "mean_bone_path_mm": 4.42,
+    "lines_reaching_heart_without_bone_pct": 18.3
+   }
+  },
+  "SC4C": {
+   "nearest": {
+    "lines_crossing_bone_pct": 29.2,
+    "mean_bone_path_mm": 2.6,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 28.3,
+    "mean_bone_path_mm": 2.59,
+    "lines_reaching_heart_without_bone_pct": 45
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 28.3,
+    "mean_bone_path_mm": 2.75,
+    "lines_reaching_heart_without_bone_pct": 45
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 29.2,
+    "mean_bone_path_mm": 3,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   }
+  },
+  "IVC_LONG": {
+   "nearest": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 44.2
+   }
+  },
+  "IVC_RA": {
+   "nearest": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 47.5
+   },
+   "smooth1": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 47.5
+   },
+   "smooth1.4": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 47.5
+   },
+   "smooth2.2": {
+    "lines_crossing_bone_pct": 0,
+    "mean_bone_path_mm": 0,
+    "lines_reaching_heart_without_bone_pct": 47.5
+   }
+  }
+ }
+}

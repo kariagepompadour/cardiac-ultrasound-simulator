@@ -1,0 +1,1230 @@
+{
+ "format": "cardiac-sim-thorax",
+ "version": 1,
+ "provenance": "totalsegmentator_v2",
+ "grid": {
+  "nx": 254,
+  "ny": 178,
+  "nz": 206,
+  "spacing_mm": 2.0,
+  "origin_ras_mm": [
+   -262.0,
+   -214.0,
+   1555.0
+  ],
+  "layout": "uint8[k][j][i] (i fastest)"
+ },
+ "landmarks": {
+  "sternal_midline_x": -8.0,
+  "ivc_top_ras": [
+   18.181,
+   -14.238,
+   1771.386
+  ],
+  "aorta_junction_ras": [
+   15.561089285714289,
+   16.042544642857138,
+   1843.599
+  ]
+ },
+ "fit": {
+  "note": "real-CT case registered to the Duke frame"
+ },
+ "source": {
+  "dataset": "TotalSegmentator v2 dataset (CT, 1228 cases, 117 classes)",
+  "doi": "10.5281/zenodo.8367169",
+  "case": "s1336",
+  "license": "CC BY 4.0",
+  "url": "https://zenodo.org/records/10047292",
+  "code": "https://github.com/wasserth/TotalSegmentator",
+  "citation": "Wasserthal J et al. TotalSegmentator: robust segmentation of 104 anatomic structures in CT images. Radiology: Artificial Intelligence 2023;5(5):e230024."
+ },
+ "input_checks": {
+  "lung_upper_lobe_left": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "lung_lower_lobe_left": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "lung_upper_lobe_right": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "lung_middle_lobe_right": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "lung_lower_lobe_right": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_1": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_2": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_3": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_4": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_5": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_6": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_7": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_8": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_9": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_10": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_11": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_left_12": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_1": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_2": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_3": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_4": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_5": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_6": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_7": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_8": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_9": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_10": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_11": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "rib_right_12": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "vertebrae_T8": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "vertebrae_T9": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "vertebrae_T10": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "vertebrae_T11": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "vertebrae_T12": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "liver": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "sternum": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "costal_cartilages": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "aorta": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "inferior_vena_cava": {
+   "shape_ok": true,
+   "affine_ok": true
+  },
+  "heart": {
+   "shape_ok": true,
+   "affine_ok": true
+  }
+ },
+ "coverage": {
+  "ct_shape": [
+   285,
+   285,
+   416
+  ],
+  "crop_shape": [
+   285,
+   285,
+   324
+  ],
+  "voxel_mm": [
+   1.5,
+   1.5,
+   1.5
+  ],
+  "heart_min_margin_to_fov_mm": [
+   127.5,
+   103.5,
+   112.5
+  ],
+  "lungs_touch_fov": [
+   0,
+   0,
+   0
+  ],
+  "liver_touches_fov": [
+   0,
+   0,
+   0
+  ],
+  "body_touches_fov": [
+   0,
+   0,
+   0
+  ],
+  "note": "values 1/2 per voxel axis = structure touches the low/high face of the CT field of view (truncated)"
+ },
+ "fov": {
+  "thorax_box_fraction_inside_ct_fov": 0.7062275759764784,
+  "extruded_voxels": 0,
+  "extrude_mm": 0.0,
+  "note": "0 mm = no tissue is created outside the CT field of view (default). Voxels of the thorax box outside the CT are air (label 0)."
+ },
+ "ct_vessels": {
+  "aorta": {
+   "voxels": 106771,
+   "components_ge30vox": [
+    106759
+   ],
+   "main_fraction": 1.0,
+   "extent_mm": [
+    184.5,
+    129.0,
+    414.0
+   ]
+  },
+  "inferior_vena_cava": {
+   "voxels": 25000,
+   "components_ge30vox": [
+    25000
+   ],
+   "main_fraction": 1.0,
+   "extent_mm": [
+    34.5,
+    57.0,
+    220.5
+   ]
+  }
+ },
+ "vessel_connectivity_final": {
+  "ivc": {
+   "voxels": 8024,
+   "components": [
+    8024
+   ],
+   "min_distance_to_duke_target_mm": 0.48826324866814913,
+   "component_containing_target_voxels": 8024,
+   "largest_component_contains_target": true
+  },
+  "aorta": {
+   "voxels": 28105,
+   "components": [
+    28093,
+    6,
+    4,
+    1,
+    1
+   ],
+   "min_distance_to_duke_target_mm": 1.468759225247904,
+   "component_containing_target_voxels": 28093,
+   "largest_component_contains_target": true
+  }
+ },
+ "bridges": {
+  "ivc": {
+   "tube_voxels": 660,
+   "written": 592,
+   "blocked_voxels": 29,
+   "replaced_labels": {
+    "32": 493,
+    "33": 99
+   },
+   "blocked_labels": {
+    "26": 29
+   },
+   "radius_mm": 7.41360283630039,
+   "length_mm": 21.09697611033391,
+   "from_ras": [
+    0.0,
+    -24.0,
+    1767.0
+   ],
+   "to_ras": [
+    18.181,
+    -14.238,
+    1771.386
+   ]
+  },
+  "aorta": {
+   "tube_voxels": 953,
+   "written": 263,
+   "blocked_voxels": 0,
+   "replaced_labels": {
+    "33": 263
+   },
+   "blocked_labels": {},
+   "radius_mm": 12.0,
+   "length_mm": 0.7438102323513398,
+   "from_ras": [
+    15.561089285714289,
+    16.042544642857138,
+    1843.599
+   ],
+   "to_ras": [
+    16.0,
+    16.0,
+    1843.0
+   ]
+  }
+ },
+ "heart_priority_overwrite_voxels_by_label": {
+  "26": 6903,
+  "27": 96,
+  "28": 500,
+  "30": 6368,
+  "32": 66742,
+  "33": 23810
+ },
+ "registration": {
+  "rotation": [
+   [
+    0.9894726799281391,
+    -0.06627526357031394,
+    0.12865226431940815
+   ],
+   [
+    0.007894865134731508,
+    0.9123709387216139,
+    0.4092883351388655
+   ],
+   [
+    -0.14450427945334318,
+    -0.40396393355710036,
+    0.903289352093084
+   ]
+  ],
+  "scale": 0.9129144353854889,
+  "translation_mm": [
+   21.426788496479645,
+   -138.44814957393578,
+   1933.5492495751187
+  ],
+  "objective": 0.7190340982232117,
+  "heart_mask_overlap_score": 0.7473080661543616,
+  "mask_recall": 0.6821759409211634,
+  "mask_precision": 0.8124401913875599,
+  "overlap_before_overwrite": {
+   "lung_left": {
+    "per_phase": [
+     0.013959966314698452,
+     0.013063533214369887,
+     0.011620422718970166,
+     0.009609515338600255,
+     0.008113737209091733,
+     0.005611133670493558,
+     0.0037949620503794964,
+     0.0028173246684947972,
+     0.0016418192111719192,
+     0.0009329576623812811,
+     0.0010747011576605452,
+     0.0011634671320535194,
+     0.0016203277481126863,
+     0.003161967115541998,
+     0.005270626393675248,
+     0.007367038273095221,
+     0.009692854378496289,
+     0.010815974887831176,
+     0.010951493460441029,
+     0.01137035819914558,
+     0.011882731080159735,
+     0.012439826509699251,
+     0.012963997764827971,
+     0.013032685146876293,
+     0.013255525750231383,
+     0.013154964527725639,
+     0.012866413067800403,
+     0.012914164382259266,
+     0.013290828837665523,
+     0.014226544210336756
+    ],
+    "max": 0.014226544210336756,
+    "mean": 0.008789395402742902,
+    "union": 0.014639472655460145
+   },
+   "lung_right": {
+    "per_phase": [
+     0.023207229383947658,
+     0.023803912326184305,
+     0.024545533617465427,
+     0.02427667032909538,
+     0.02580820429231187,
+     0.027058953818893276,
+     0.028196384702819637,
+     0.029337740881259157,
+     0.029307416493678053,
+     0.029705371970219992,
+     0.03112862475960632,
+     0.03182645574133498,
+     0.03218560117842018,
+     0.03230786399821442,
+     0.032066048688793466,
+     0.030728537953561032,
+     0.0303099602434648,
+     0.029803640582083697,
+     0.029456878494499513,
+     0.029296746631613538,
+     0.028976331937274762,
+     0.028438428419363553,
+     0.028626167478246988,
+     0.028340918494000826,
+     0.02784444758184699,
+     0.027168898927878344,
+     0.02621231979030144,
+     0.025162813544819283,
+     0.024767042667974498,
+     0.02403287330353781
+    ],
+    "max": 0.03230786399821442,
+    "mean": 0.028130933941090376,
+    "union": 0.028294892360783468
+   },
+   "ribs": {
+    "per_phase": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": 0.0,
+    "mean": 0.0,
+    "union": 0.0
+   },
+   "sternum": {
+    "per_phase": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": 0.0,
+    "mean": 0.0,
+    "union": 0.0
+   },
+   "cartilage": {
+    "per_phase": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": 0.0,
+    "mean": 0.0,
+    "union": 0.0
+   },
+   "liver": {
+    "per_phase": [
+     0.0011498348124635617,
+     0.0010774048011851453,
+     0.0011655214403757503,
+     0.0015696123057604772,
+     0.0008693289866883999,
+     0.0002768651482151427,
+     0.0002383309500238331,
+     7.512865782652793e-05,
+     5.661445555765239e-05,
+     7.46366129905025e-05,
+     5.6563218824239226e-05,
+     3.753119780817805e-05,
+     3.6825630638924695e-05,
+     3.719961312402351e-05,
+     7.371505445699648e-05,
+     0.00019527089398565646,
+     0.00017591387256799072,
+     0.000528856816281966,
+     0.0011050452738698025,
+     0.0011501807426881367,
+     0.0012012596993604104,
+     0.0013504281651653084,
+     0.0012133791011415343,
+     0.001257121033703574,
+     0.0014902662086058952,
+     0.0015429644004708427,
+     0.001630278425982163,
+     0.0017747072525313348,
+     0.0015203531142717018,
+     0.0011787240312361867
+    ],
+    "max": 0.0017747072525313348,
+    "mean": 0.0008036620639267285,
+    "union": 0.0017389428844883598
+   },
+   "vertebrae": {
+    "per_phase": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": 0.0,
+    "mean": 0.0,
+    "union": 0.0
+   },
+   "outside_body": {
+    "per_phase": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max": 0.0,
+    "mean": 0.0,
+    "union": 0.0
+   },
+   "any_forbidden": {
+    "per_phase": [
+     0.03831703051110967,
+     0.03794485034173933,
+     0.03733147777681134,
+     0.03545579797345611,
+     0.034791270488092,
+     0.03294695263760198,
+     0.03222967770322297,
+     0.032230194207580484,
+     0.031005850160407623,
+     0.030712966245591774,
+     0.032259889136091104,
+     0.033027454071196685,
+     0.03384275455717179,
+     0.03550703072688044,
+     0.037410390136925716,
+     0.03829084712064191,
+     0.04017872849452908,
+     0.041148472286196836,
+     0.04151341722881034,
+     0.04181728557344726,
+     0.04206032271679491,
+     0.042228683094228114,
+     0.042803544344216495,
+     0.04263072467458069,
+     0.04259023954068427,
+     0.041866827856074824,
+     0.04070901128408401,
+     0.03985168517960988,
+     0.03957822461991172,
+     0.03943814154511075
+    ],
+    "max": 0.042803544344216495,
+    "mean": 0.03772399140776001,
+    "union": 0.04467330790073197
+   },
+   "min_distance_mm": {
+    "lung": 0.0,
+    "lung_left": 0.0,
+    "lung_right": 0.0,
+    "ribs": 23.092206477510977,
+    "sternum": 12.36931687685298,
+    "bone": 12.36931687685298,
+    "liver": 0.0,
+    "skin": 42.95346318982906
+   },
+   "apex": {
+    "duke_apex_ras": [
+     -76.834,
+     50.47,
+     1740.599
+    ],
+    "long_axis_ras": [
+     -0.6644637142135997,
+     0.5873966343312623,
+     -0.46200992031532484
+    ],
+    "distance_to_skin_along_axis_mm": 57.5136094292858
+   }
+  },
+  "n_heart_points_2mm": 74183,
+  "overlap_points_after": 3314,
+  "note": "Duke heart is not moved or deformed. Composite anatomical model: heart of one subject, thorax of another subject; not a single patient's real CT."
+ },
+ "data_sha256": "6464edf5f7ad3c327a3a87c851a47addc39c0a888da665ada77f56a9ecb51b72",
+ "labels": {
+  "20": {
+   "name": "skin",
+   "ja": "皮膚",
+   "ts_class": "skin"
+  },
+  "21": {
+   "name": "subcutaneous_fat",
+   "ja": "皮下脂肪",
+   "ts_class": "subcutaneous_fat"
+  },
+  "22": {
+   "name": "chest_wall_muscle",
+   "ja": "胸壁筋",
+   "ts_class": "autochthon/gluteus.. (muscle, merged)"
+  },
+  "23": {
+   "name": "rib",
+   "ja": "肋骨",
+   "ts_class": "rib_left_*/rib_right_*"
+  },
+  "24": {
+   "name": "costal_cartilage",
+   "ja": "肋軟骨",
+   "ts_class": "costal_cartilages"
+  },
+  "25": {
+   "name": "sternum",
+   "ja": "胸骨",
+   "ts_class": "sternum"
+  },
+  "26": {
+   "name": "lung",
+   "ja": "肺",
+   "ts_class": "lung_*_lobe_*"
+  },
+  "27": {
+   "name": "liver",
+   "ja": "肝臓",
+   "ts_class": "liver"
+  },
+  "28": {
+   "name": "diaphragm",
+   "ja": "横隔膜",
+   "ts_class": "(derived: thin shell at lung/liver interface)"
+  },
+  "29": {
+   "name": "inferior_vena_cava",
+   "ja": "下大静脈",
+   "ts_class": "inferior_vena_cava"
+  },
+  "30": {
+   "name": "aorta_extension",
+   "ja": "大動脈(心臓外)",
+   "ts_class": "aorta"
+  },
+  "31": {
+   "name": "spine",
+   "ja": "脊椎",
+   "ts_class": "vertebrae_*"
+  },
+  "32": {
+   "name": "mediastinal_soft_tissue",
+   "ja": "縦隔・心周囲軟部組織",
+   "ts_class": "(remaining thoracic soft tissue)"
+  },
+  "33": {
+   "name": "abdominal_soft_tissue",
+   "ja": "腹部軟部組織",
+   "ts_class": "(remaining abdominal soft tissue)"
+  }
+ },
+ "notice_ja": "合成解剖モデル：心臓はDuke 4D Heart（症例pm0008）、胸郭はTotalSegmentator v2データセットの症例 s1336 から作成（1人の実CTではありません）。",
+ "notice_en": "Composite anatomical model: heart = Duke 4D Heart (case pm0008), thorax = TotalSegmentator v2 dataset case s1336. Not a single patient's real CT.",
+ "views": {
+  "A4C": {
+   "name_ja": "心尖部四腔像",
+   "name_en": "Apical 4-chamber",
+   "p": [
+    -109.74,
+    86.64,
+    1720.22
+   ],
+   "e1": [
+    -0.8455,
+    -0.4456,
+    0.2943
+   ],
+   "d": [
+    0.534,
+    -0.7092,
+    0.4603
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 28.5,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.996,
+    "mean_heart_visible": 0.996
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "A2C": {
+   "name_ja": "心尖部二腔像",
+   "name_en": "Apical 2-chamber",
+   "p": [
+    -99.83,
+    88.65,
+    1690.3
+   ],
+   "e1": [
+    -0.2656,
+    0.5702,
+    0.7774
+   ],
+   "d": [
+    0.3505,
+    -0.6941,
+    0.6288
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 42.4,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.978,
+    "mean_heart_visible": 0.983
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "A3C": {
+   "name_ja": "心尖部三腔像（長軸）",
+   "name_en": "Apical 3-chamber (long axis)",
+   "p": [
+    -109.76,
+    86.64,
+    1710.28
+   ],
+   "e1": [
+    0.6171,
+    0.7048,
+    0.3498
+   ],
+   "d": [
+    0.4714,
+    -0.6871,
+    0.5529
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 35,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "PLAX": {
+   "name_ja": "傍胸骨長軸像",
+   "name_en": "Parasternal long axis",
+   "p": [
+    -79.8,
+    98.62,
+    1710.25
+   ],
+   "e1": [
+    -0.6607,
+    -0.6335,
+    -0.4027
+   ],
+   "d": [
+    0.4081,
+    -0.7534,
+    0.5156
+   ],
+   "depth_mm": 226,
+   "half_deg": 50,
+   "incidence_deg": 14.5,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.992,
+    "mean_heart_visible": 0.994
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "parasternal"
+  },
+  "PSAX_AV": {
+   "name_ja": "傍胸骨短軸像：大動脈弁レベル",
+   "name_en": "PSAX: aortic valve level",
+   "p": [
+    17.87,
+    98.54,
+    1748.64
+   ],
+   "e1": [
+    -0.5986,
+    0.4425,
+    0.6677
+   ],
+   "d": [
+    -0.2886,
+    -0.8967,
+    0.3355
+   ],
+   "depth_mm": 188,
+   "half_deg": 45,
+   "incidence_deg": 26.3,
+   "fixed_probe_eval": {
+    "phases_pass": 24,
+    "fail_phases": [
+     0,
+     1,
+     26,
+     27,
+     28,
+     29
+    ],
+    "fail_features": [
+     "mercedes_three_arms",
+     "mercedes_spacing",
+     "mercedes_common_centre"
+    ],
+    "min_score": 0,
+    "min_heart_visible": 0.953,
+    "mean_heart_visible": 0.959
+   },
+   "status_ja": "体表プローブ固定で全周期 24/30 位相が判定基準を満たす（不合格位相 [0, 1, 26, 27, 28, 29]）",
+   "status_en": "Body-surface fixed probe: 24/30 phases meet the view criteria (fail phases [0, 1, 26, 27, 28, 29])",
+   "window": "parasternal"
+  },
+  "PSAX_MV": {
+   "name_ja": "傍胸骨短軸像：僧帽弁レベル",
+   "name_en": "PSAX: mitral valve level",
+   "p": [
+    -25.64,
+    96.57,
+    1782.78
+   ],
+   "e1": [
+    -0.8215,
+    0.1095,
+    0.5596
+   ],
+   "d": [
+    -0.3762,
+    -0.8416,
+    -0.3875
+   ],
+   "depth_mm": 219,
+   "half_deg": 45,
+   "incidence_deg": 32.7,
+   "fixed_probe_eval": {
+    "phases_pass": 14,
+    "fail_phases": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25,
+     26,
+     27,
+     28,
+     29
+    ],
+    "fail_features": [
+     "MV_ant",
+     "MV_post",
+     "orifice_present",
+     "orifice_area",
+     "orifice_elongated",
+     "ant_post_identified",
+     "axis_perpendicular",
+     "orifice_in_cavity"
+    ],
+    "min_score": 0,
+    "min_heart_visible": 0.837,
+    "mean_heart_visible": 0.852
+   },
+   "status_ja": "体表プローブ固定で全周期 14/30 位相が判定基準を満たす（不合格位相 [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29]）",
+   "status_en": "Body-surface fixed probe: 14/30 phases meet the view criteria (fail phases [14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29])",
+   "window": "parasternal"
+  },
+  "PSAX_PM": {
+   "name_ja": "傍胸骨短軸像：乳頭筋レベル",
+   "name_en": "PSAX: papillary muscle level",
+   "p": [
+    41.39,
+    100.68,
+    1811.05
+   ],
+   "e1": [
+    -0.4526,
+    -0.1136,
+    0.8845
+   ],
+   "d": [
+    -0.6555,
+    -0.63,
+    -0.4164
+   ],
+   "depth_mm": 208,
+   "half_deg": 45,
+   "incidence_deg": 50.9,
+   "fixed_probe_eval": {
+    "phases_pass": 29,
+    "fail_phases": [
+     13
+    ],
+    "fail_features": [
+     "two_papillary"
+    ],
+    "min_score": 0.3,
+    "min_heart_visible": 0.963,
+    "mean_heart_visible": 0.985
+   },
+   "status_ja": "体表プローブ固定で全周期 29/30 位相が判定基準を満たす（不合格位相 [13]）",
+   "status_en": "Body-surface fixed probe: 29/30 phases meet the view criteria (fail phases [13])",
+   "window": "parasternal"
+  },
+  "PSAX_AP": {
+   "name_ja": "傍胸骨短軸像：心尖部",
+   "name_en": "PSAX: apex",
+   "p": [
+    -19.12,
+    96.61,
+    1775.3
+   ],
+   "e1": [
+    -0.7751,
+    0.2285,
+    0.5891
+   ],
+   "d": [
+    -0.51,
+    -0.7767,
+    -0.3697
+   ],
+   "depth_mm": 212,
+   "half_deg": 45,
+   "incidence_deg": 39,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.929,
+    "mean_heart_visible": 0.937
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "parasternal"
+  },
+  "SC4C": {
+   "name_ja": "心窩部四腔像（肝経由）",
+   "name_en": "Subcostal 4-chamber (transhepatic)",
+   "p": [
+    -9.62,
+    98.67,
+    1663.21
+   ],
+   "e1": [
+    -0.9844,
+    0.176,
+    0.0026
+   ],
+   "d": [
+    -0.1145,
+    -0.6518,
+    0.7497
+   ],
+   "depth_mm": 200,
+   "half_deg": 45,
+   "incidence_deg": 49.3,
+   "fixed_probe_eval": {
+    "phases_pass": 28,
+    "fail_phases": [
+     4,
+     25
+    ],
+    "fail_features": [
+     "diaphragm_seen"
+    ],
+    "min_score": 0.959,
+    "min_heart_visible": 0.983,
+    "mean_heart_visible": 0.985
+   },
+   "status_ja": "体表プローブ固定で全周期 28/30 位相が判定基準を満たす（不合格位相 [4, 25]）",
+   "status_en": "Body-surface fixed probe: 28/30 phases meet the view criteria (fail phases [4, 25])",
+   "window": "subcostal (transhepatic)"
+  },
+  "IVC_LONG": {
+   "name_ja": "下大静脈 長軸像（心窩部）",
+   "name_en": "IVC long axis (subcostal)",
+   "p": [
+    4,
+    94.6,
+    1630.32
+   ],
+   "e1": [
+    0,
+    -0.6416,
+    -0.767
+   ],
+   "d": [
+    0,
+    -0.767,
+    0.6416
+   ],
+   "depth_mm": 170,
+   "half_deg": 40,
+   "incidence_deg": 5.1,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1.176,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "subcostal (transhepatic)"
+  },
+  "IVC_RA": {
+   "name_ja": "下大静脈–右房接合部（心窩部）",
+   "name_en": "IVC-RA junction (subcostal)",
+   "p": [
+    10,
+    94.66,
+    1638.36
+   ],
+   "e1": [
+    0.1045,
+    -0.7447,
+    -0.6592
+   ],
+   "d": [
+    0,
+    -0.6628,
+    0.7488
+   ],
+   "depth_mm": 190,
+   "half_deg": 45,
+   "incidence_deg": 35.4,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1.05,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "subcostal (transhepatic)"
+  }
+ },
+ "views_note": "Probe poses are searched ON the skin of THIS thorax (preprocess/search_views_thorax.mjs); a different thorax needs a new search."
+}

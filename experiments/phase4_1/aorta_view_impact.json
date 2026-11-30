@@ -1,0 +1,46 @@
+{
+ "A4C": {
+  "samples_labelled_aorta_extension_pct": 0.972,
+  "mean_abs_echo_change_pct": 0.22
+ },
+ "A2C": {
+  "samples_labelled_aorta_extension_pct": 1.484,
+  "mean_abs_echo_change_pct": 0.441
+ },
+ "A3C": {
+  "samples_labelled_aorta_extension_pct": 1.101,
+  "mean_abs_echo_change_pct": 0.795
+ },
+ "PLAX": {
+  "samples_labelled_aorta_extension_pct": 1.198,
+  "mean_abs_echo_change_pct": 0.94
+ },
+ "PSAX_AV": {
+  "samples_labelled_aorta_extension_pct": 2.128,
+  "mean_abs_echo_change_pct": 0.697
+ },
+ "PSAX_MV": {
+  "samples_labelled_aorta_extension_pct": 0.333,
+  "mean_abs_echo_change_pct": 0.442
+ },
+ "PSAX_PM": {
+  "samples_labelled_aorta_extension_pct": 0.054,
+  "mean_abs_echo_change_pct": 0.027
+ },
+ "PSAX_AP": {
+  "samples_labelled_aorta_extension_pct": 0,
+  "mean_abs_echo_change_pct": 0
+ },
+ "SC4C": {
+  "samples_labelled_aorta_extension_pct": 0,
+  "mean_abs_echo_change_pct": 0
+ },
+ "IVC_LONG": {
+  "samples_labelled_aorta_extension_pct": 0,
+  "mean_abs_echo_change_pct": 0
+ },
+ "IVC_RA": {
+  "samples_labelled_aorta_extension_pct": 0.079,
+  "mean_abs_echo_change_pct": 0.032
+ }
+}

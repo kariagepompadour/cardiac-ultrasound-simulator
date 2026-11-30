@@ -1,0 +1,399 @@
+{
+ "checks": [
+  {
+   "name": "PLAX -> PSAX_AV: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg",
+   "pass": true,
+   "detail": "{\"dp\":0.01,\"dd\":0.07,\"de\":0.07,\"off\":{\"rot\":88.1,\"tilt\":17.2,\"fan\":15.9,\"dx\":9.3,\"dn\":13.5,\"dd\":0}}"
+  },
+  {
+   "name": "PLAX -> PSAX_AV: all 10 slider steps keep the probe on the skin (no rejected / stopped step), max step 2.3 mm",
+   "pass": true,
+   "detail": "{\"bad\":0,\"stopped\":0,\"maxInc\":52}"
+  },
+  {
+   "name": "PSAX_AV: final probe position within 3 mm of the stored view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_AV: heart visible fraction >= 0.5 at 6 phases (1, 1, 1, 1, 1, 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_AV -> PSAX_MV: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg",
+   "pass": true,
+   "detail": "{\"dp\":0.13,\"dd\":0.15,\"de\":0.23,\"off\":{\"rot\":78.1,\"tilt\":-10.9,\"fan\":14.1,\"dx\":18,\"dn\":12.3,\"dd\":0}}"
+  },
+  {
+   "name": "PSAX_AV -> PSAX_MV: all 10 slider steps keep the probe on the skin (no rejected / stopped step), max step 2.2 mm",
+   "pass": true,
+   "detail": "{\"bad\":0,\"stopped\":0,\"maxInc\":43}"
+  },
+  {
+   "name": "PSAX_MV: final probe position within 3 mm of the stored view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_MV: heart visible fraction >= 0.5 at 6 phases (1, 1, 1, 1, 1, 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_MV -> PSAX_PM: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg",
+   "pass": true,
+   "detail": "{\"dp\":0.11,\"dd\":0.03,\"de\":0.19,\"off\":{\"rot\":61.3,\"tilt\":-26.9,\"fan\":16.3,\"dx\":22.8,\"dn\":26.5,\"dd\":0}}"
+  },
+  {
+   "name": "PSAX_MV -> PSAX_PM: all 10 slider steps keep the probe on the skin (no rejected / stopped step), max step 3.0 mm",
+   "pass": true,
+   "detail": "{\"bad\":0,\"stopped\":0,\"maxInc\":66}"
+  },
+  {
+   "name": "PSAX_PM: final probe position within 3 mm of the stored view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_PM: heart visible fraction >= 0.5 at 6 phases (1, 1, 0.998, 1, 1, 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_PM -> PSAX_AP: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg",
+   "pass": true,
+   "detail": "{\"dp\":0.06,\"dd\":0.1,\"de\":1.74,\"off\":{\"rot\":58.1,\"tilt\":-41.9,\"fan\":17.8,\"dx\":19.3,\"dn\":25,\"dd\":0}}"
+  },
+  {
+   "name": "PSAX_PM -> PSAX_AP: all 10 slider steps keep the probe on the skin (no rejected / stopped step), max step 1.4 mm",
+   "pass": true,
+   "detail": "{\"bad\":0,\"stopped\":0,\"maxInc\":48}"
+  },
+  {
+   "name": "PSAX_AP: final probe position within 3 mm of the stored view",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "PSAX_AP: heart visible fraction >= 0.5 at 6 phases (1, 1, 1, 1, 1, 1)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "legs": {
+  "PSAX_AV": {
+   "sol": {
+    "dp": 0.01495409356815007,
+    "dd": 0.07411811079278532,
+    "de": 0.06985294256631695,
+    "off": {
+     "rot": 88.125,
+     "tilt": 17.1875,
+     "fan": 15.9375,
+     "dx": 9.25,
+     "dn": 13.5,
+     "dd": 0
+    }
+   },
+   "trace": [
+    {
+     "s": 1,
+     "status": "ok",
+     "inc": 13
+    },
+    {
+     "s": 2,
+     "status": "ok",
+     "inc": 12
+    },
+    {
+     "s": 3,
+     "status": "ok",
+     "inc": 11
+    },
+    {
+     "s": 4,
+     "status": "ok",
+     "inc": 9
+    },
+    {
+     "s": 5,
+     "status": "ok",
+     "inc": 8
+    },
+    {
+     "s": 6,
+     "status": "ok",
+     "inc": 52
+    },
+    {
+     "s": 7,
+     "status": "ok",
+     "inc": 39
+    },
+    {
+     "s": 8,
+     "status": "ok",
+     "inc": 40
+    },
+    {
+     "s": 9,
+     "status": "ok",
+     "inc": 43
+    },
+    {
+     "s": 10,
+     "status": "ok",
+     "inc": 10
+    }
+   ],
+   "maxStepMm": 2.3056514415360607,
+   "maxInc": 51.73206021897339,
+   "heart_visible": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "PSAX_MV": {
+   "sol": {
+    "dp": 0.12745060148377316,
+    "dd": 0.1536379004244864,
+    "de": 0.23091245397137836,
+    "off": {
+     "rot": 78.125,
+     "tilt": -10.9375,
+     "fan": 14.0625,
+     "dx": 18,
+     "dn": 12.25,
+     "dd": 0
+    }
+   },
+   "trace": [
+    {
+     "s": 1,
+     "status": "ok",
+     "inc": 43
+    },
+    {
+     "s": 2,
+     "status": "ok",
+     "inc": 42
+    },
+    {
+     "s": 3,
+     "status": "ok",
+     "inc": 40
+    },
+    {
+     "s": 4,
+     "status": "ok",
+     "inc": 38
+    },
+    {
+     "s": 5,
+     "status": "ok",
+     "inc": 36
+    },
+    {
+     "s": 6,
+     "status": "ok",
+     "inc": 11
+    },
+    {
+     "s": 7,
+     "status": "ok",
+     "inc": 13
+    },
+    {
+     "s": 8,
+     "status": "ok",
+     "inc": 16
+    },
+    {
+     "s": 9,
+     "status": "ok",
+     "inc": 19
+    },
+    {
+     "s": 10,
+     "status": "ok",
+     "inc": 22
+    }
+   ],
+   "maxStepMm": 2.1988510334836353,
+   "maxInc": 43.326920947425776,
+   "heart_visible": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  },
+  "PSAX_PM": {
+   "sol": {
+    "dp": 0.1108271928509041,
+    "dd": 0.029990359802000204,
+    "de": 0.1881305078607438,
+    "off": {
+     "rot": 61.25,
+     "tilt": -26.875,
+     "fan": 16.25,
+     "dx": 22.75,
+     "dn": 26.5,
+     "dd": 0
+    }
+   },
+   "trace": [
+    {
+     "s": 1,
+     "status": "ok",
+     "inc": 23
+    },
+    {
+     "s": 2,
+     "status": "ok",
+     "inc": 25
+    },
+    {
+     "s": 3,
+     "status": "ok",
+     "inc": 28
+    },
+    {
+     "s": 4,
+     "status": "ok",
+     "inc": 29
+    },
+    {
+     "s": 5,
+     "status": "ok",
+     "inc": 31
+    },
+    {
+     "s": 6,
+     "status": "ok",
+     "inc": 65
+    },
+    {
+     "s": 7,
+     "status": "ok",
+     "inc": 66
+    },
+    {
+     "s": 8,
+     "status": "ok",
+     "inc": 36
+    },
+    {
+     "s": 9,
+     "status": "ok",
+     "inc": 38
+    },
+    {
+     "s": 10,
+     "status": "ok",
+     "inc": 40
+    }
+   ],
+   "maxStepMm": 2.970087160113216,
+   "maxInc": 66.42926495727254,
+   "heart_visible": [
+    1,
+    1,
+    0.998,
+    1,
+    1,
+    1
+   ]
+  },
+  "PSAX_AP": {
+   "sol": {
+    "dp": 0.06090516559987597,
+    "dd": 0.0987366559081376,
+    "de": 1.7384973476944832,
+    "off": {
+     "rot": 58.125,
+     "tilt": -41.875,
+     "fan": 17.8125,
+     "dx": 19.25,
+     "dn": 25,
+     "dd": 0
+    }
+   },
+   "trace": [
+    {
+     "s": 1,
+     "status": "ok",
+     "inc": 40
+    },
+    {
+     "s": 2,
+     "status": "ok",
+     "inc": 40
+    },
+    {
+     "s": 3,
+     "status": "ok",
+     "inc": 41
+    },
+    {
+     "s": 4,
+     "status": "ok",
+     "inc": 42
+    },
+    {
+     "s": 5,
+     "status": "ok",
+     "inc": 43
+    },
+    {
+     "s": 6,
+     "status": "ok",
+     "inc": 45
+    },
+    {
+     "s": 7,
+     "status": "ok",
+     "inc": 45
+    },
+    {
+     "s": 8,
+     "status": "ok",
+     "inc": 46
+    },
+    {
+     "s": 9,
+     "status": "ok",
+     "inc": 47
+    },
+    {
+     "s": 10,
+     "status": "ok",
+     "inc": 48
+    }
+   ],
+   "maxStepMm": 1.416901783936494,
+   "maxInc": 47.95116617889437,
+   "heart_visible": [
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ]
+  }
+ }
+}

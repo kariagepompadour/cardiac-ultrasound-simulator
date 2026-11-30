@@ -1,0 +1,11 @@
+import { chromium } from '/home/claude/work/ref/Echosim/node_modules/playwright/index.mjs';
+const b = await chromium.launch({ executablePath:'/usr/bin/google-chrome', args:['--no-sandbox','--use-gl=swiftshader','--enable-unsafe-swiftshader'] });
+const p = await b.newPage({ viewport:{width:1500,height:1000} });
+const logs=[]; p.on('console',m=>logs.push(m.type()+': '+m.text())); p.on('pageerror',e=>logs.push('PAGEERROR '+e.message));
+await p.goto('http://127.0.0.1:8000/?mode=both'); 
+await p.waitForFunction(()=>window.__sim&&window.__sim.ready||window.__simError,null,{timeout:60000});
+await p.waitForTimeout(2500);
+await p.screenshot({path:'tests/_out/smoke.png'});
+console.log(await p.evaluate(()=>window.__simError||JSON.stringify({fps:window.__sim.fps(),echo:window.__sim.perf.echoMs.slice(-1),load:window.__sim.loadInfo})));
+console.log(logs.slice(0,15).join('\n'));
+await b.close();

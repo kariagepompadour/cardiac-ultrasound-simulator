@@ -1,0 +1,18 @@
+PASS PLAX -> PSAX_AV: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg {"dp":0.09,"dd":0.11,"de":0.42,"off":{"rot":84.4,"tilt":19.7,"fan":-8.8,"dx":5,"dn":2,"dd":0}}
+PASS PLAX -> PSAX_AV: all 14 slider steps keep the probe on the skin (no rejected / stopped step), max step 2.2 mm {"bad":0,"stopped":0,"maxInc":28}
+PASS PSAX_AV: final probe position within 3 mm of the stored view 
+PASS PSAX_AV: heart visible fraction >= 0.5 at 6 phases (0.996, 0.991, 0.988, 0.99, 0.996, 0.995) 
+PASS PSAX_AV -> PSAX_MV: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg {"dp":0.13,"dd":0.1,"de":0.19,"off":{"rot":80.6,"tilt":-8.4,"fan":-6.9,"dx":17.8,"dn":2.5,"dd":0}}
+PASS PSAX_AV -> PSAX_MV: all 14 slider steps keep the probe on the skin (no rejected / stopped step), max step 2.2 mm {"bad":0,"stopped":0,"maxInc":27}
+PASS PSAX_MV: final probe position within 3 mm of the stored view 
+PASS PSAX_MV: heart visible fraction >= 0.5 at 6 phases (0.999, 1, 1, 1, 1, 1) 
+PASS PSAX_MV -> PSAX_PM: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg {"dp":0.02,"dd":0.15,"de":0.27,"off":{"rot":88.1,"tilt":-25.3,"fan":-6.3,"dx":23.5,"dn":8,"dd":0}}
+PASS PSAX_MV -> PSAX_PM: all 14 slider steps keep the probe on the skin (no rejected / stopped step), max step 1.5 mm {"bad":0,"stopped":0,"maxInc":40}
+PASS PSAX_PM: final probe position within 3 mm of the stored view 
+PASS PSAX_PM: heart visible fraction >= 0.5 at 6 phases (0.997, 1, 1, 1, 1, 1) 
+PASS PSAX_PM -> PSAX_AP: reachable with the sliders (within slider ranges), pose error <= 3 mm and <= 3 deg {"dp":0.1,"dd":0.16,"de":0.15,"off":{"rot":90,"tilt":-36.3,"fan":-15,"dx":14.5,"dn":12.8,"dd":0}}
+PASS PSAX_PM -> PSAX_AP: all 14 slider steps keep the probe on the skin (no rejected / stopped step), max step 1.9 mm {"bad":0,"stopped":0,"maxInc":49}
+PASS PSAX_AP: final probe position within 3 mm of the stored view 
+PASS PSAX_AP: heart visible fraction >= 0.5 at 6 phases (0.974, 0.98, 0.992, 0.992, 0.982, 0.98) 
+PASS no page errors 
+17/17 passed

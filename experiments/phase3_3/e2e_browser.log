@@ -1,0 +1,87 @@
+PASS 11 view buttons (thorax model on by default) 
+PASS view button 1 -> A4C A4C
+PASS status text for A4C Body-surface fixed probe: 30/30 phases m
+PASS view button 2 -> A2C A2C
+PASS status text for A2C Body-surface fixed probe: 30/30 phases m
+PASS view button 3 -> A3C A3C
+PASS status text for A3C Body-surface fixed probe: 30/30 phases m
+PASS view button 4 -> PLAX PLAX
+PASS status text for PLAX Body-surface fixed probe: 30/30 phases m
+PASS view button 5 -> PSAX_AV PSAX_AV
+PASS status text for PSAX_AV Body-surface fixed probe: 23/30 phases m
+PASS view button 6 -> PSAX_MV PSAX_MV
+PASS status text for PSAX_MV Body-surface fixed probe: 14/30 phases m
+PASS view button 7 -> PSAX_PM PSAX_PM
+PASS status text for PSAX_PM Body-surface fixed probe: 30/30 phases m
+PASS view button 8 -> PSAX_AP PSAX_AP
+PASS status text for PSAX_AP Body-surface fixed probe: 30/30 phases m
+PASS view button 9 -> SC4C SC4C
+PASS status text for SC4C Body-surface fixed probe: 30/30 phases m
+PASS view button 10 -> IVC_LONG IVC_LONG
+PASS status text for IVC_LONG Body-surface fixed probe: 30/30 phases m
+PASS view button 11 -> IVC_RA IVC_RA
+PASS status text for IVC_RA Body-surface fixed probe: 30/30 phases m
+PASS thorax bundle loaded and on by default {"has":true,"on":true,"prov":"totalsegmentator_v2","gz":309076,"raw":9313672,"ms":67.39999999990687}
+PASS banner names the real CT case and is not labelled placeholder (Phase 3.2 fix: the UI used to call every thorax "placeholder") ⚠ Composite anatomical model: heart = Duke 4D Heart (case pm0008), thorax = TotalSegmentator v2 dataset case s0999. Not a single patient's real CT. Rib / lung /
+PASS composite-model notice visible ⚠ Composite anatomical model: heart = Duke 4D Heart (case pm0008), thorax = Tota
+PASS standard-view buttons put the probe on the skin (all 11): tip within -0.2..0.6 mm of the surface, probe axis never deeper than tolerance (signed distance) []
+PASS free sliding / rotating / tilting never pushes the probe into the body (signed distance; the old "air 2 mm behind" criterion is no longer used) {"bad":[],"n":126,"rejected":9,"maxAx":0.48,"maxTip":0.48}
+PASS body-surface snap failure: motion rejected, last good offsets restored, probe stays on the body {"rejected":true,"restored":true,"onBody":true}
+PASS depth-offset slider disabled with thorax on 
+PASS 3D layer toggles operate {"n":6,"v3":true}
+PASS thorax off restores the 9 heart-only views 
+PASS thorax back on -> 11 views 
+PASS ?thorax=0 boots as the heart-only app 
+PASS anatomy mode hides echo 
+PASS echo mode hides anatomy 
+PASS pause holds phase 0.6838750000000066
+PASS resume advances phase 
+PASS HR change keeps phase 0.9546249999999775 -> 0.9546249999999774 @140bpm
+PASS manual phase slider 
+PASS keyboard slide + rotate move the probe {"dx":5,"dn":0,"dd":0,"rot":5,"tilt":0,"fan":0}
+PASS R resets pose 
+PASS Japanese UI 
+PASS data load error shown (404) Failed to load data: labels4d.u8.gz: HTTP 404 Retry
+PASS corrupt data rejected Failed to load data: gzip 展開に失敗: Failed to fetch Retry
+PASS structures loaded (7 leaflet surfaces: AV, PV, MV ant/post, TV ant/post/sept) {"st":true,"n":7}
+PASS valve layer toggle works 
+PASS [forced-null] app boots, 3D reported unavailable WebGL2 not available
+PASS [forced-null] nogl message shown 
+PASS [forced-null] language switching works Cardiac Ultrasound Simulator (prototype, Phase 1) / 心エコーシミュレーター（試作 Phase 1）
+PASS [forced-null] heart still beats 
+PASS [forced-null] echo image is rendered 16701
+PASS [forced-null] probe controls work 
+PASS [forced-null] no page errors 
+PASS [no3d-param] app boots, 3D reported unavailable 3D disabled by ?no3d=1
+PASS [no3d-param] nogl message shown 
+PASS [no3d-param] language switching works Cardiac Ultrasound Simulator (prototype, Phase 1) / 心エコーシミュレーター（試作 Phase 1）
+PASS [no3d-param] heart still beats 
+PASS [no3d-param] echo image is rendered 16766
+PASS [no3d-param] probe controls work 
+PASS [no3d-param] no page errors 
+PASS benchmark button opens the benchmark dialog 
+{
+ "normal": {
+  "median_ms_full_frame": 80.8000000002794,
+  "p90_ms": 92.10000000009313,
+  "echo_engine_median_ms": 23
+ },
+ "light": {
+  "median_ms_full_frame": 41.5,
+  "p90_ms": 71.60000000009313,
+  "echo_engine_median_ms": 5.100000000093132
+ },
+ "heap_mb": 124.863468,
+ "load": {
+  "manifestMs": 61.6999999997206,
+  "gzBytes": 2545664,
+  "fetchMs": 38.10000000009313,
+  "decodeMs": 345.8000000002794,
+  "rawBytes": 96514560,
+  "hashMs": 181.70000000018626,
+  "totalMs": 627.8999999999069,
+  "hashChecked": true
+ }
+}
+PASS clock period within 2% of R-R at 120 bpm (fit over ~8 cycles of rAF samples) {"fitted_period_ms":500.0000000000001,"expected_ms":500,"frames":190,"mean_frame_ms":21.25132275132275}
+PASS no page errors 

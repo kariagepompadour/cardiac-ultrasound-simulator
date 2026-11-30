@@ -1,0 +1,77 @@
+{
+ "ivsd_correct": {
+  "valid": true,
+  "mm": 12.5,
+  "why": []
+ },
+ "ivsd_on_posterior": {
+  "valid": false,
+  "mm": 6.5,
+  "why": [
+   "this is posterior (free) wall, not the interventricular septum (IVSd): no RV cavity lies behind it (direction relative to the LV->RV axis cos = -0.88)"
+  ]
+ },
+ "lvpwd_correct": {
+  "valid": true,
+  "mm": 6.5,
+  "why": []
+ },
+ "lvpwd_on_septum": {
+  "valid": false,
+  "mm": 12.5,
+  "why": [
+   "this is septum, not the left-ventricular posterior wall (LVPWd): the RV cavity lies behind it (direction relative to the LV->RV axis cos = 0.88)"
+  ]
+ },
+ "simpson_ideal": {
+  "errors": [],
+  "meanMm": 0.49,
+  "p95Mm": 0.83
+ },
+ "simpson_shift": {
+  "errors": [
+   "part of the trace (47 %) lies in a strong acoustic shadow (rib / lung): the structure cannot be identified there even though the model has a label",
+   "18 % of the traced region cannot be observed (unknown path 0, shadow 126, outside 0 samples): the volume needs the whole cavity to be visible",
+   "on average the trace is 6.9 mm from the endocardium (tolerance 2.5 mm)",
+   "95 % of the trace is within 8.9 mm of the endocardium (tolerance 5 mm)",
+   "mid part, left side of the image: the trace runs up to 8.9 mm inside the blood pool (it cuts the cavity off) over 101 mm",
+   "mid part, right side of the image: the trace runs up to 9.1 mm outside the endocardium (it includes myocardium / other tissue) over 62 mm",
+   "basal part, right side of the image: the trace runs up to 9.5 mm outside the endocardium (it includes myocardium / other tissue) over 21 mm",
+   "the trace encloses only 74 % of the LV cavity in this plane (needs >= 85 %)",
+   "21 % of the enclosed area is not LV cavity (tissue or another chamber; tolerance 12 %)",
+   "an annulus end point is 8.8 mm away from the endocardium (tolerance 4 mm): the trace must start and end on the wall at the annulus",
+   "the apex of the trace is 10.1 mm from the model's apex in this plane (tolerance 8 mm)"
+  ],
+  "meanMm": 6.9,
+  "p95Mm": 8.89
+ },
+ "simpson_big": {
+  "errors": [
+   "annulus width outside 15-55 mm",
+   "part of the trace (38 %) lies in a strong acoustic shadow (rib / lung): the structure cannot be identified there even though the model has a label",
+   "on average the trace is 6.7 mm from the endocardium (tolerance 2.5 mm)",
+   "95 % of the trace is within 10.3 mm of the endocardium (tolerance 5 mm)",
+   "basal part, left side of the image: the trace runs up to 10.3 mm outside the endocardium (it includes myocardium / other tissue) over 31 mm",
+   "mid part, left side of the image: the trace runs up to 6.4 mm outside the endocardium (it includes myocardium / other tissue) over 7 mm",
+   "apical part, left side of the image: the trace runs up to 8.0 mm outside the endocardium (it includes myocardium / other tissue) over 19 mm",
+   "apical part, right side of the image: the trace runs up to 11.2 mm outside the endocardium (it includes myocardium / other tissue) over 123 mm",
+   "basal part, right side of the image: the trace runs up to 10.3 mm outside the endocardium (it includes myocardium / other tissue) over 31 mm",
+   "35 % of the enclosed area is not LV cavity (tissue or another chamber; tolerance 12 %)",
+   "a mitral-annulus end point is 10.8 mm from the plane of the model's mitral annulus (tolerance 10 mm)",
+   "an annulus end point is 10.3 mm away from the endocardium (tolerance 4 mm): the trace must start and end on the wall at the annulus",
+   "the apex of the trace is 11.1 mm from the model's apex in this plane (tolerance 8 mm)"
+  ],
+  "meanMm": 6.7,
+  "p95Mm": 10.32
+ },
+ "simpson_part": {
+  "errors": [
+   "annulus width outside 15-55 mm",
+   "the trace encloses only 40 % of the LV cavity in this plane (needs >= 85 %)",
+   "a mitral-annulus end point is 62.3 mm from the plane of the model's mitral annulus (tolerance 10 mm)",
+   "apical foreshortening: the traced long axis is 44 % shorter than the model's LV length - the plane does not pass through the apex"
+  ],
+  "meanMm": 0.5,
+  "p95Mm": 0.82
+ }
+}

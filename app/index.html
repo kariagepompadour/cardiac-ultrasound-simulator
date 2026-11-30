@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cardiac Ultrasound Simulator (prototype) / 心エコーシミュレーター（試作）</title>
+<style>
+  :root { --bg:#14161c; --panel:#1d2029; --line:#323746; --txt:#e8eaf0; --dim:#9aa1b5; --acc:#4dd2ff; --warn:#ffd34d; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:13px/1.45 system-ui,-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif; }
+  header { display:flex; align-items:center; gap:12px; padding:8px 14px; border-bottom:1px solid var(--line); background:var(--panel); }
+  header h1 { font-size:15px; margin:0; font-weight:600; }
+  header .sp { flex:1; }
+  button, select { background:#2a2f3d; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px 9px; font:inherit; cursor:pointer; }
+  button:hover { background:#353b4d; } button.on { background:#1d5f78; border-color:var(--acc); }
+  button:disabled { opacity:.45; cursor:default; }
+  #banner { padding:6px 14px; background:#3a2f12; color:var(--warn); border-bottom:1px solid #5a4a1a; font-size:12px; }
+  #err { display:none; padding:10px 14px; background:#4a1d1d; color:#ffd0d0; border-bottom:1px solid #7a2d2d; }
+  main { display:grid; grid-template-columns: minmax(380px, 46%) minmax(0, 1fr); gap:10px; padding:10px 14px; align-items:start; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; }
+  .card h2 { margin:0 0 6px; font-size:12px; font-weight:600; color:var(--dim); letter-spacing:.03em; }
+  .stack { position:relative; line-height:0; } .stack canvas { display:block; } .stack .ov { position:absolute; left:0; top:0; pointer-events:none; }
+  #viewPair { display:flex; gap:8px; flex-wrap:wrap; }
+  .row { display:flex; align-items:center; gap:8px; margin:5px 0; flex-wrap:wrap; }
+  .row label { color:var(--dim); min-width:5.5em; }
+  input[type=range] { flex:1; min-width:120px; accent-color:var(--acc); }
+  .val { min-width:4.2em; text-align:right; font-variant-numeric:tabular-nums; }
+  .chips { display:flex; flex-wrap:wrap; gap:5px; }
+  #status { margin-top:6px; font-size:12px; color:var(--warn); min-height:2.6em; }
+  #hud { font:11px ui-monospace,Menlo,monospace; color:var(--dim); white-space:pre; }
+  .hint { color:var(--dim); font-size:11.5px; }
+  .modal { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:center; justify-content:center; z-index:9; }
+  .modal .box { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:16px 20px; max-width:760px; max-height:84vh; overflow:auto; }
+  a { color:var(--acc); }
+  @media (max-width: 980px) { main { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 data-i18n="title">心エコーシミュレーター（試作 Phase 5.1・教育用）</h1>
+  <span class="hint" id="caseLabel"></span>
+  <span class="sp"></span>
+  <button id="btnBench" data-i18n="bench">性能測定</button>
+  <button id="btnAbout" data-i18n="about">出典・ライセンス</button>
+  <select id="lang"><option value="ja">日本語</option><option value="en">English</option></select>
+</header>
+<div id="banner"></div>
+<div id="err"></div>
+<main>
+  <section class="card">
+    <h2 data-i18n="h3d">3D 解剖（4Dデータ／走査面を同じ座標で表示）</h2>
+    <div class="stack" id="stack3d"><canvas id="c3d"></canvas><canvas id="o3d" class="ov"></canvas></div>
+    <div class="row"><span class="hint" data-i18n="hint3d">ドラッグ：回転 ／ ホイール：拡大縮小</span></div>
+    <div class="row" id="rowThorax"></div>
+    <div class="row" id="rowLayers"></div>
+    <div class="row"><label data-i18n="lbl3dq">3D解像度</label>
+      <select id="q3d"><option value="0.5">0.5</option><option value="0.75" selected>0.75</option><option value="1">1.0</option></select>
+      <label><input type="checkbox" id="chkValves" checked> <span data-i18n="valves">弁尖・腱索</span></label>
+      <label><input type="checkbox" id="chkRings" checked> <span data-i18n="rings">弁輪リング</span></label>
+      <label><input type="checkbox" id="chkNames3d" checked> <span data-i18n="names">解剖ラベル</span></label>
+      <label><input type="checkbox" id="chkPlane" checked> <span data-i18n="plane">走査面</span></label>
+    </div>
+  </section>
+  <section>
+    <div class="card">
+      <h2><span data-i18n="himg">走査像</span> <span id="viewName" style="color:var(--txt)"></span></h2>
+      <div id="viewPair">
+        <div class="stack" id="stackEcho"><canvas id="cEcho" width="560" height="470"></canvas><canvas id="oEcho" class="ov" width="560" height="470"></canvas></div>
+        <div class="stack" id="stackAna" style="display:none"><canvas id="cAna" width="560" height="470"></canvas><canvas id="oAna" class="ov" width="560" height="470"></canvas></div>
+      </div>
+      <div id="status"></div>
+      <div id="unkNote" hidden style="margin-top:4px;padding:4px 8px;border:1px solid #3a5a9a;background:#142040;color:#bcd;font-size:12px"></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h2 data-i18n="hview">標準断面へ移動</h2>
+      <div class="chips" id="viewBtns"></div>
+      <div class="row" style="margin-top:8px">
+        <label data-i18n="mode">表示</label>
+        <button id="mEcho" class="on" data-i18n="mEcho">エコー</button><button id="mAna" data-i18n="mAna">解剖断面</button><button id="mBoth" data-i18n="mBoth">並べて表示</button>
+        <label><input type="checkbox" id="chkLabels"> <span data-i18n="labels">ラベル名・輪郭</span></label>
+        <label><input type="checkbox" id="chkAnnulus" checked> <span data-i18n="annulus">弁輪（断面付近）</span></label>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h2 data-i18n="hbeat">心周期</h2>
+      <div class="row">
+        <button id="btnPlay">❚❚</button>
+        <label data-i18n="hr">心拍数</label><input type="range" id="hr" min="30" max="180" value="75"><span class="val" id="hrv">75 bpm</span>
+      </div>
+      <div class="row"><label data-i18n="phase">位相</label><input type="range" id="phase" min="0" max="100" step="0.1" value="0"><span class="val" id="phv">0 %</span></div>
+      <div class="row"><label data-i18n="tmode">時間軸</label>
+        <select id="tmode"><option value="percent" data-i18n="tpercent">データ準拠（R-R間隔の％）</option><option value="physio" data-i18n="tphysio">生理学的補正（仮定）</option></select>
+        <span class="hint" id="phinfo"></span></div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h2 data-i18n="hprobe">プローブ（基準姿勢からのずれ）</h2>
+      <div class="row"><label data-i18n="rot">回転</label><input type="range" id="rot" min="-180" max="180" step="1" value="0"><span class="val" id="rotv"></span></div>
+      <div class="row"><label data-i18n="tilt">チルト</label><input type="range" id="tilt" min="-60" max="60" step="1" value="0"><span class="val" id="tiltv"></span></div>
+      <div class="row"><label data-i18n="fan">ファン</label><input type="range" id="fan" min="-60" max="60" step="1" value="0"><span class="val" id="fanv"></span></div>
+      <div class="row"><label data-i18n="dx">横移動</label><input type="range" id="dx" min="-80" max="80" step="1" value="0"><span class="val" id="dxv"></span></div>
+      <div class="row"><label data-i18n="dn">仰角方向</label><input type="range" id="dn" min="-80" max="80" step="1" value="0"><span class="val" id="dnv"></span></div>
+      <div class="row"><label data-i18n="dd">ビーム方向</label><input type="range" id="dd" min="-60" max="60" step="1" value="0"><span class="val" id="ddv"></span></div>
+      <div class="row"><label data-i18n="depth">深さ</label><input type="range" id="depth" min="80" max="300" step="5" value="160"><span class="val" id="depthv"></span>
+        <label data-i18n="gain">ゲイン</label><input type="range" id="gain" min="-20" max="20" step="1" value="0"><span class="val" id="gainv"></span></div>
+      <div class="row"><button id="btnReset" data-i18n="reset">基準姿勢に戻す (R)</button>
+        <label><input type="checkbox" id="chkSpk" checked> <span data-i18n="spk">スペックル</span></label>
+        <label><input type="checkbox" id="chkBg" checked> <span data-i18n="bg">背景テクスチャ（非解剖）</span></label>
+        <label><input type="checkbox" id="chkLow"> <span data-i18n="low">軽量描画</span></label>
+        <label><input type="checkbox" id="chkThorax" checked> <span data-i18n="thoraxOn">胸郭モデル（合成・体表プローブ）</span></label></div>
+      <div class="hint" id="keys"></div>
+    </div>
+    <div class="card" style="margin-top:10px"><div id="hud"></div></div>
+  </section>
+</main>
+<div class="modal" id="about"><div class="box" id="aboutBox"></div></div>
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>

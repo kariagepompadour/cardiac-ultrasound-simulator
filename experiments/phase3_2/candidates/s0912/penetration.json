@@ -1,0 +1,276 @@
+{
+ "tolerance_mm": 2.33,
+ "tolerance_note": "0.5 mm snap offset + h*sqrt(3)/2 grid quantisation + 0.1",
+ "foot_mm": {
+  "lateral": 12,
+  "elevation": 3
+ },
+ "poses_requested": 2211,
+ "snap_failures_rejected": 51,
+ "too_oblique_rejected": 651,
+ "poses_evaluated": 1509,
+ "tip_depth_mm": {
+  "min": -0.12,
+  "max": 0.51
+ },
+ "axis_penetration_mm": {
+  "max": 0.64,
+  "p99": 0.51
+ },
+ "face_incidence_le_20": {
+  "poses": 296,
+  "max_penetration_mm": 9.2,
+  "max_gap_mm": 10.04
+ },
+ "real_penetrations_over_tolerance": 0,
+ "tip_floating_in_air_over_1mm": 0,
+ "no_tissue_in_4mm_ahead": 38,
+ "old_criterion_rejected": 18,
+ "old_criterion_rejected_max_axis_penetration_mm": 0.64,
+ "old_criterion_rejected_max_incidence_deg": 54.9,
+ "relaxation_hides_real_penetration": false,
+ "per_view": {
+  "A4C": {
+   "poses": 126,
+   "view_pose": {
+    "tip_depth": 0.33,
+    "axis_pen": 0.33,
+    "incidence_deg": 25.2
+   },
+   "tip_depth": {
+    "p50": 0.34,
+    "p99": 0.47,
+    "max": 0.48
+   },
+   "axis_pen": {
+    "p50": 0.34,
+    "p99": 0.48,
+    "max": 0.64
+   },
+   "incidence_deg": {
+    "p50": 36.95,
+    "max": 54.83
+   }
+  },
+  "A2C": {
+   "poses": 94,
+   "view_pose": {
+    "tip_depth": 0.45,
+    "axis_pen": 0.45,
+    "incidence_deg": 28.6
+   },
+   "tip_depth": {
+    "p50": 0.33,
+    "p99": 0.48,
+    "max": 0.48
+   },
+   "axis_pen": {
+    "p50": 0.33,
+    "p99": 0.48,
+    "max": 0.48
+   },
+   "incidence_deg": {
+    "p50": 40.85,
+    "max": 54.6
+   }
+  },
+  "A3C": {
+   "poses": 154,
+   "view_pose": {
+    "tip_depth": 0.33,
+    "axis_pen": 0.33,
+    "incidence_deg": 32
+   },
+   "tip_depth": {
+    "p50": 0.43,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "axis_pen": {
+    "p50": 0.43,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "incidence_deg": {
+    "p50": 36.29,
+    "max": 54.71
+   }
+  },
+  "PLAX": {
+   "poses": 132,
+   "view_pose": {
+    "tip_depth": 0.38,
+    "axis_pen": 0.38,
+    "incidence_deg": 34.8
+   },
+   "tip_depth": {
+    "p50": 0.36,
+    "p99": 0.48,
+    "max": 0.49
+   },
+   "axis_pen": {
+    "p50": 0.36,
+    "p99": 0.48,
+    "max": 0.49
+   },
+   "incidence_deg": {
+    "p50": 35.93,
+    "max": 54.94
+   }
+  },
+  "PSAX_AV": {
+   "poses": 162,
+   "view_pose": {
+    "tip_depth": 0.5,
+    "axis_pen": 0.5,
+    "incidence_deg": 52.1
+   },
+   "tip_depth": {
+    "p50": 0.48,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "axis_pen": {
+    "p50": 0.48,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "incidence_deg": {
+    "p50": 24,
+    "max": 54.69
+   }
+  },
+  "PSAX_MV": {
+   "poses": 134,
+   "view_pose": {
+    "tip_depth": 0.39,
+    "axis_pen": 0.39,
+    "incidence_deg": 51.5
+   },
+   "tip_depth": {
+    "p50": 0.35,
+    "p99": 0.46,
+    "max": 0.47
+   },
+   "axis_pen": {
+    "p50": 0.35,
+    "p99": 0.46,
+    "max": 0.47
+   },
+   "incidence_deg": {
+    "p50": 33.88,
+    "max": 54.36
+   }
+  },
+  "PSAX_PM": {
+   "poses": 165,
+   "view_pose": {
+    "tip_depth": 0.39,
+    "axis_pen": 0.39,
+    "incidence_deg": 19.6
+   },
+   "tip_depth": {
+    "p50": 0.39,
+    "p99": 0.49,
+    "max": 0.49
+   },
+   "axis_pen": {
+    "p50": 0.39,
+    "p99": 0.49,
+    "max": 0.49
+   },
+   "incidence_deg": {
+    "p50": 33.52,
+    "max": 54.86
+   }
+  },
+  "PSAX_AP": {
+   "poses": 131,
+   "view_pose": {
+    "tip_depth": 0.32,
+    "axis_pen": 0.32,
+    "incidence_deg": 7.8
+   },
+   "tip_depth": {
+    "p50": 0.34,
+    "p99": 0.47,
+    "max": 0.47
+   },
+   "axis_pen": {
+    "p50": 0.35,
+    "p99": 0.47,
+    "max": 0.51
+   },
+   "incidence_deg": {
+    "p50": 37.9,
+    "max": 54.43
+   }
+  },
+  "SC4C": {
+   "poses": 146,
+   "view_pose": {
+    "tip_depth": 0.33,
+    "axis_pen": 0.33,
+    "incidence_deg": 28.9
+   },
+   "tip_depth": {
+    "p50": 0.34,
+    "p99": 0.48,
+    "max": 0.49
+   },
+   "axis_pen": {
+    "p50": 0.34,
+    "p99": 0.48,
+    "max": 0.49
+   },
+   "incidence_deg": {
+    "p50": 34.26,
+    "max": 54.64
+   }
+  },
+  "IVC_LONG": {
+   "poses": 178,
+   "view_pose": {
+    "tip_depth": 0.37,
+    "axis_pen": 0.37,
+    "incidence_deg": 43.1
+   },
+   "tip_depth": {
+    "p50": 0.38,
+    "p99": 0.48,
+    "max": 0.49
+   },
+   "axis_pen": {
+    "p50": 0.38,
+    "p99": 0.49,
+    "max": 0.64
+   },
+   "incidence_deg": {
+    "p50": 24.68,
+    "max": 54.99
+   }
+  },
+  "IVC_RA": {
+   "poses": 87,
+   "view_pose": {
+    "tip_depth": 0.5,
+    "axis_pen": 0.5,
+    "incidence_deg": 48.3
+   },
+   "tip_depth": {
+    "p50": 0.43,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "axis_pen": {
+    "p50": 0.43,
+    "p99": 0.51,
+    "max": 0.51
+   },
+   "incidence_deg": {
+    "p50": 38.93,
+    "max": 54.39
+   }
+  }
+ }
+}

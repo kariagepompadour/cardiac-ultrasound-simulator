@@ -1,0 +1,25 @@
+# original / intermediate data (re-obtainable, see docs/DATA_SOURCES.md)
+data_src/
+*.nii
+*.nii.gz
+build/
+*.npy
+*.npz
+sdfcache/
+# Python / Node
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+# OS / editor
+.DS_Store
+*.swp
+# test scratch
+tests/_out/
+tests/_out/
+.pytest_cache/
+
+# local-only: old upload archives / scratch (do not publish)
+_to_delete/
+codex_out/
+.DS_Store

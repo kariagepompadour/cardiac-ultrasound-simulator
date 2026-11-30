@@ -1,0 +1,134 @@
+{
+ "A4C": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "A2C": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "A3C": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0.01611,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "PLAX": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0.01412,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "PSAX_AV": {
+  "heart_priority(4.0)": {
+   "phases_pass": 23,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 23,
+   "ovl_frac_mean": 0.01707,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "PSAX_MV": {
+  "heart_priority(4.0)": {
+   "phases_pass": 14,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 14,
+   "ovl_frac_mean": 0.01854,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "PSAX_PM": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.00589
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0.01171,
+   "unknown_or_shadow_frac_mean": 0.00596
+  }
+ },
+ "PSAX_AP": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.02396
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0.00074,
+   "unknown_or_shadow_frac_mean": 0.02402
+  }
+ },
+ "SC4C": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0
+  }
+ },
+ "IVC_LONG": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.14295
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.1453
+  }
+ },
+ "IVC_RA": {
+  "heart_priority(4.0)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.04156
+  },
+  "bone_acoustic(4.1)": {
+   "phases_pass": 30,
+   "ovl_frac_mean": 0,
+   "unknown_or_shadow_frac_mean": 0.04239
+  }
+ }
+}

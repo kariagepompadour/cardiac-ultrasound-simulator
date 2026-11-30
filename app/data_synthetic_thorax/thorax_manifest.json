@@ -1,0 +1,537 @@
+{
+ "format": "cardiac-sim-thorax",
+ "version": 1,
+ "provenance": "synthetic_placeholder",
+ "grid": {
+  "nx": 254,
+  "ny": 178,
+  "nz": 206,
+  "spacing_mm": 2,
+  "origin_ras_mm": [
+   -262,
+   -214,
+   1555
+  ],
+  "layout": "uint8[k][j][i] (i fastest)"
+ },
+ "landmarks": {
+  "sternal_midline_x": 18,
+  "ivc_top_ras": [
+   18.181,
+   -14.238,
+   1771.386
+  ],
+  "aorta_junction_ras": [
+   15.561089285714289,
+   16.042544642857138,
+   1843.599
+  ],
+  "diaphragm_dome_z_under_heart": 1727.2009840462206
+ },
+ "fit": {
+  "body_axes_mm": [
+   172,
+   142
+  ],
+  "heart_bbox_min": [
+   -90,
+   -50,
+   1727
+  ],
+  "heart_bbox_max": [
+   60,
+   60,
+   1843
+  ]
+ },
+ "data_sha256": "6ef5272ce470728e6ebe3e8b80ceed8606fdfe966ef080955c17bef7f7f7ca91",
+ "labels": {
+  "20": {
+   "name": "skin",
+   "ja": "皮膚",
+   "ts_class": "skin"
+  },
+  "21": {
+   "name": "subcutaneous_fat",
+   "ja": "皮下脂肪",
+   "ts_class": "subcutaneous_fat"
+  },
+  "22": {
+   "name": "chest_wall_muscle",
+   "ja": "胸壁筋",
+   "ts_class": "autochthon/gluteus.. (muscle, merged)"
+  },
+  "23": {
+   "name": "rib",
+   "ja": "肋骨",
+   "ts_class": "rib_left_*/rib_right_*"
+  },
+  "24": {
+   "name": "costal_cartilage",
+   "ja": "肋軟骨",
+   "ts_class": "costal_cartilages"
+  },
+  "25": {
+   "name": "sternum",
+   "ja": "胸骨",
+   "ts_class": "sternum"
+  },
+  "26": {
+   "name": "lung",
+   "ja": "肺",
+   "ts_class": "lung_*_lobe_*"
+  },
+  "27": {
+   "name": "liver",
+   "ja": "肝臓",
+   "ts_class": "liver"
+  },
+  "28": {
+   "name": "diaphragm",
+   "ja": "横隔膜",
+   "ts_class": "(derived: thin shell at lung/liver interface)"
+  },
+  "29": {
+   "name": "inferior_vena_cava",
+   "ja": "下大静脈",
+   "ts_class": "inferior_vena_cava"
+  },
+  "30": {
+   "name": "aorta_extension",
+   "ja": "大動脈(心臓外)",
+   "ts_class": "aorta"
+  },
+  "31": {
+   "name": "spine",
+   "ja": "脊椎",
+   "ts_class": "vertebrae_*"
+  },
+  "32": {
+   "name": "mediastinal_soft_tissue",
+   "ja": "縦隔・心周囲軟部組織",
+   "ts_class": "(remaining thoracic soft tissue)"
+  },
+  "33": {
+   "name": "abdominal_soft_tissue",
+   "ja": "腹部軟部組織",
+   "ts_class": "(remaining abdominal soft tissue)"
+  }
+ },
+ "notice_ja": "CT由来ではない手続き的な暫定の胸郭です。複数の別個体を合成した解剖モデルであり、1人の実CTではありません。実CT症例からの胸郭は ingest_totalseg.py で置換します。",
+ "notice_en": "Procedurally generated placeholder thorax, NOT derived from a CT scan. A composite anatomical model (never a single patient's real CT). Real-CT thorax from ingest_totalseg.py replaces it.",
+ "views": {
+  "A4C": {
+   "name_ja": "心尖部四腔像",
+   "name_en": "Apical 4-chamber",
+   "p": [
+    -109.72,
+    82.65,
+    1730.22
+   ],
+   "e1": [
+    -0.8209,
+    -0.4767,
+    0.3145
+   ],
+   "d": [
+    0.5711,
+    -0.6887,
+    0.4467
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 26.6,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "A2C": {
+   "name_ja": "心尖部二腔像",
+   "name_en": "Apical 2-chamber",
+   "p": [
+    -99.8,
+    88.58,
+    1730.18
+   ],
+   "e1": [
+    -0.1508,
+    0.3409,
+    0.9279
+   ],
+   "d": [
+    0.4131,
+    -0.8311,
+    0.3724
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 22.3,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.844,
+    "mean_heart_visible": 0.866
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "A3C": {
+   "name_ja": "心尖部三腔像（長軸）",
+   "name_en": "Apical 3-chamber (long axis)",
+   "p": [
+    -40.06,
+    112.51,
+    1760.06
+   ],
+   "e1": [
+    0.767,
+    -0.0116,
+    0.6416
+   ],
+   "d": [
+    -0.1219,
+    -0.9843,
+    0.1279
+   ],
+   "depth_mm": 202,
+   "half_deg": 45,
+   "incidence_deg": 18.6,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.912,
+    "mean_heart_visible": 0.921
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "apical"
+  },
+  "PLAX": {
+   "name_ja": "傍胸骨長軸像",
+   "name_en": "Parasternal long axis",
+   "p": [
+    -53.94,
+    108.56,
+    1730.12
+   ],
+   "e1": [
+    0.8794,
+    0.3907,
+    0.2721
+   ],
+   "d": [
+    0.2547,
+    -0.8689,
+    0.4243
+   ],
+   "depth_mm": 249,
+   "half_deg": 50,
+   "incidence_deg": 25.1,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "parasternal"
+  },
+  "PSAX_AV": {
+   "name_ja": "傍胸骨短軸像：大動脈弁レベル",
+   "name_en": "PSAX: aortic valve level",
+   "p": [
+    -17.89,
+    114.51,
+    1787.62
+   ],
+   "e1": [
+    -0.718,
+    0.2077,
+    0.6643
+   ],
+   "d": [
+    -0.1232,
+    -0.9773,
+    0.1724
+   ],
+   "depth_mm": 210,
+   "half_deg": 45,
+   "incidence_deg": 15.5,
+   "fixed_probe_eval": {
+    "phases_pass": 22,
+    "fail_phases": [
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17
+    ],
+    "fail_features": [
+     "AV",
+     "mercedes_three_arms",
+     "mercedes_spacing",
+     "mercedes_common_centre"
+    ],
+    "min_score": 0,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 22/30 位相が判定基準を満たす（不合格位相 [10, 11, 12, 13, 14, 15, 16, 17]）",
+   "status_en": "Body-surface fixed probe: 22/30 phases meet the view criteria (fail phases [10, 11, 12, 13, 14, 15, 16, 17])",
+   "window": "parasternal"
+  },
+  "PSAX_MV": {
+   "name_ja": "傍胸骨短軸像：僧帽弁レベル",
+   "name_en": "PSAX: mitral valve level",
+   "p": [
+    4.25,
+    116.6,
+    1884.21
+   ],
+   "e1": [
+    -0.5177,
+    -0.1221,
+    0.8468
+   ],
+   "d": [
+    -0.469,
+    -0.7873,
+    -0.4003
+   ],
+   "depth_mm": 260,
+   "half_deg": 45,
+   "incidence_deg": 38.1,
+   "fixed_probe_eval": {
+    "phases_pass": 20,
+    "fail_phases": [
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20,
+     22,
+     23,
+     29
+    ],
+    "fail_features": [
+     "orifice_present",
+     "orifice_area",
+     "orifice_elongated",
+     "ant_post_identified",
+     "axis_perpendicular",
+     "orifice_in_cavity"
+    ],
+    "min_score": 0,
+    "min_heart_visible": 0.915,
+    "mean_heart_visible": 0.934
+   },
+   "status_ja": "体表プローブ固定で全周期 20/30 位相が判定基準を満たす（不合格位相 [14, 15, 16, 17, 18, 19, 20, 22, 23, 29]）",
+   "status_en": "Body-surface fixed probe: 20/30 phases meet the view criteria (fail phases [14, 15, 16, 17, 18, 19, 20, 22, 23, 29])",
+   "window": "parasternal"
+  },
+  "PSAX_PM": {
+   "name_ja": "傍胸骨短軸像：乳頭筋レベル",
+   "name_en": "PSAX: papillary muscle level",
+   "p": [
+    -20.13,
+    114.69,
+    1879.64
+   ],
+   "e1": [
+    -0.8807,
+    -0.1485,
+    0.4497
+   ],
+   "d": [
+    -0.273,
+    -0.6167,
+    -0.7383
+   ],
+   "depth_mm": 249,
+   "half_deg": 45,
+   "incidence_deg": 51.9,
+   "fixed_probe_eval": {
+    "phases_pass": 24,
+    "fail_phases": [
+     5,
+     6,
+     7,
+     8,
+     10,
+     11
+    ],
+    "fail_features": [
+     "two_papillary"
+    ],
+    "min_score": 0.3,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 24/30 位相が判定基準を満たす（不合格位相 [5, 6, 7, 8, 10, 11]）",
+   "status_en": "Body-surface fixed probe: 24/30 phases meet the view criteria (fail phases [5, 6, 7, 8, 10, 11])",
+   "window": "parasternal"
+  },
+  "PSAX_AP": {
+   "name_ja": "傍胸骨短軸像：心尖部",
+   "name_en": "PSAX: apex",
+   "p": [
+    -20.2,
+    114.68,
+    1829.69
+   ],
+   "e1": [
+    -0.8204,
+    -0.0398,
+    0.5704
+   ],
+   "d": [
+    -0.421,
+    -0.6331,
+    -0.6496
+   ],
+   "depth_mm": 241,
+   "half_deg": 45,
+   "incidence_deg": 50.7,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.994,
+    "mean_heart_visible": 0.999
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "parasternal"
+  },
+  "SC4C": {
+   "name_ja": "心窩部四腔像（肝経由）",
+   "name_en": "Subcostal 4-chamber (transhepatic)",
+   "p": [
+    -6.46,
+    116.67,
+    1642.51
+   ],
+   "e1": [
+    -0.9844,
+    0.176,
+    0.0026
+   ],
+   "d": [
+    -0.1145,
+    -0.6518,
+    0.7497
+   ],
+   "depth_mm": 200,
+   "half_deg": 45,
+   "incidence_deg": 49.5,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1,
+    "min_heart_visible": 0.988,
+    "mean_heart_visible": 0.991
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "subcostal (transhepatic)"
+  },
+  "IVC_LONG": {
+   "name_ja": "下大静脈 長軸像（心窩部）",
+   "name_en": "IVC long axis (subcostal)",
+   "p": [
+    22,
+    116.59,
+    1630.28
+   ],
+   "e1": [
+    0,
+    -0.5748,
+    -0.8183
+   ],
+   "d": [
+    0,
+    -0.8183,
+    0.5748
+   ],
+   "depth_mm": 170,
+   "half_deg": 40,
+   "incidence_deg": 35.1,
+   "fixed_probe_eval": {
+    "phases_pass": 30,
+    "fail_phases": [],
+    "fail_features": [],
+    "min_score": 1.176,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 30/30 位相が判定基準を満たす",
+   "status_en": "Body-surface fixed probe: 30/30 phases meet the view criteria",
+   "window": "subcostal (transhepatic)"
+  },
+  "IVC_RA": {
+   "name_ja": "下大静脈–右房接合部（心窩部）",
+   "name_en": "IVC-RA junction (subcostal)",
+   "p": [
+    8.45,
+    116.65,
+    1632
+   ],
+   "e1": [
+    0.1339,
+    -0.7105,
+    -0.6909
+   ],
+   "d": [
+    0.0195,
+    -0.6951,
+    0.7186
+   ],
+   "depth_mm": 190,
+   "half_deg": 45,
+   "incidence_deg": 46,
+   "fixed_probe_eval": {
+    "phases_pass": 26,
+    "fail_phases": [
+     4,
+     5,
+     6,
+     26
+    ],
+    "fail_features": [
+     "IVC_RA_junction"
+    ],
+    "min_score": 0.787,
+    "min_heart_visible": 1,
+    "mean_heart_visible": 1
+   },
+   "status_ja": "体表プローブ固定で全周期 26/30 位相が判定基準を満たす（不合格位相 [4, 5, 6, 26]）",
+   "status_en": "Body-surface fixed probe: 26/30 phases meet the view criteria (fail phases [4, 5, 6, 26])",
+   "window": "subcostal (transhepatic)"
+  }
+ },
+ "views_note": "Probe poses are searched ON the skin of THIS thorax (preprocess/search_views_thorax.mjs); a different thorax needs a new search.",
+ "incidence_normal_method": "centroid of body voxels in an 8 mm sphere (Phase 3.3)"
+}

@@ -1,0 +1,1422 @@
+{
+ "pm0002": {
+  "case": "pm0002",
+  "phases": [
+   20,
+   30,
+   33,
+   40,
+   50,
+   60,
+   70,
+   80
+  ],
+  "refs": [
+   71
+  ],
+  "duplicates": {
+   "20@s1.500": [
+    "pm0002_dupr_111-0024_111_4700_g020_s1.500_n0338_8_labelmap.nii.gz",
+    "pm0002_dupr_111-0024_111_4700_g020_s1.500_n0338_8a_labelmap.nii.gz"
+   ]
+  },
+  "spacing_tags": [
+   "0.750",
+   "1.500"
+  ],
+  "shapes": [
+   "(512, 512, 169)",
+   "(512, 512, 424)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.33,
+    0.33,
+    0.4
+   ],
+   [
+    0.33,
+    0.33,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0436,
+   0.109
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0003": {
+  "case": "pm0003",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 58)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.422,
+    0.422,
+    0.301
+   ],
+   [
+    0.422,
+    0.422,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0536,
+   0.3562
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0004": {
+  "case": "pm0004",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 62)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.332,
+    0.332,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.2204
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0005": {
+  "case": "pm0005",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500",
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 381)",
+   "(512, 512, 57)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.341,
+    0.341,
+    0.301
+   ],
+   [
+    0.341,
+    0.341,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.035,
+   0.2326
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0006": {
+  "case": "pm0006",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   81,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500",
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 361)",
+   "(512, 512, 54)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.344,
+    0.344,
+    0.301
+   ],
+   [
+    0.344,
+    0.344,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0356,
+   0.2367
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0007": {
+  "case": "pm0007",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 55)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.512,
+    0.512,
+    0.301
+   ],
+   [
+    0.512,
+    0.512,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0789,
+   0.5243
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0008": {
+  "case": "pm0008",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 64)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.378,
+    0.378,
+    0.301
+   ],
+   [
+    0.378,
+    0.378,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.043,
+   0.2858
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0009": {
+  "case": "pm0009",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   80
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 55)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.337,
+    0.337,
+    0.301
+   ],
+   [
+    0.337,
+    0.337,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0342,
+   0.2271
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0010": {
+  "case": "pm0010",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 129)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.415,
+    0.415,
+    0.301
+   ],
+   [
+    0.415,
+    0.415,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0518,
+   0.1722
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0011": {
+  "case": "pm0011",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   80
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 135)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.295,
+    0.295,
+    0.301
+   ],
+   [
+    0.295,
+    0.295,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0262,
+   0.087
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0012": {
+  "case": "pm0012",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   43,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500",
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 112)",
+   "(512, 512, 379)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.4,
+    0.4,
+    0.301
+   ],
+   [
+    0.4,
+    0.4,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0482,
+   0.16
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0013": {
+  "case": "pm0013",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 123)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.337,
+    0.337,
+    0.301
+   ],
+   [
+    0.337,
+    0.337,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0342,
+   0.1136
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0014": {
+  "case": "pm0014",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500",
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 132)",
+   "(512, 512, 441)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.329,
+    0.329,
+    0.301
+   ],
+   [
+    0.329,
+    0.329,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0326,
+   0.1082
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0015": {
+  "case": "pm0015",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 129)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.346,
+    0.346,
+    0.301
+   ],
+   [
+    0.346,
+    0.346,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.036,
+   0.1197
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0016": {
+  "case": "pm0016",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 116)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.429,
+    0.429,
+    0.301
+   ],
+   [
+    0.429,
+    0.429,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0554,
+   0.184
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0017": {
+  "case": "pm0017",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 109)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.395,
+    0.395,
+    0.301
+   ],
+   [
+    0.395,
+    0.395,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.047,
+   0.156
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0018": {
+  "case": "pm0018",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "1.000"
+  ],
+  "shapes": [
+   "(512, 512, 111)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.405,
+    0.405,
+    0.301
+   ],
+   [
+    0.405,
+    0.405,
+    1.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0494,
+   0.164
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0020": {
+  "case": "pm0020",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.600",
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 328)",
+   "(512, 512, 88)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.305,
+    0.305,
+    0.4
+   ],
+   [
+    0.305,
+    0.305,
+    1.5
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0371,
+   0.1393
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0021": {
+  "case": "pm0021",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 65)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.468,
+    0.468,
+    0.5
+   ],
+   [
+    0.468,
+    0.468,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.1095,
+   0.438
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0022": {
+  "case": "pm0022",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   74
+  ],
+  "duplicates": {
+   "0@s0.750": [
+    "pm0022_dupr_201-0041_201_4700_g000_s0.750_n0494_VERIFY_10_labelmap.nii.gz",
+    "pm0022_dupr_201-0041_201_4700_g000_s0.750_n0494_VERIFY_602_labelmap.nii.gz"
+   ]
+  },
+  "spacing_tags": [
+   "0.750"
+  ],
+  "shapes": [
+   "(512, 512, 247)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.326,
+    0.326,
+    0.5
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0532
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0024": {
+  "case": "pm0024",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "2.000"
+  ],
+  "shapes": [
+   "(512, 512, 67)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.473,
+    0.473,
+    2.0
+   ]
+  ],
+  "voxel_vol_set": [
+   0.4475
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0025": {
+  "case": "pm0025",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500"
+  ],
+  "shapes": [
+   "(512, 512, 439)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.43,
+    0.43,
+    0.301
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0557
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0026": {
+  "case": "pm0026",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500"
+  ],
+  "shapes": [
+   "(512, 512, 453)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.429,
+    0.429,
+    0.301
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0554
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0027": {
+  "case": "pm0027",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.500"
+  ],
+  "shapes": [
+   "(512, 512, 392)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.43,
+    0.43,
+    0.301
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0557
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0028": {
+  "case": "pm0028",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   70,
+   80,
+   90
+  ],
+  "refs": [
+   75
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.330"
+  ],
+  "shapes": [
+   "(512, 512, 354)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.506,
+    0.506,
+    0.33
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0844
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0029": {
+  "case": "pm0029",
+  "phases": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60,
+   75,
+   80,
+   90
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.330"
+  ],
+  "shapes": [
+   "(512, 512, 409)"
+  ],
+  "same_affine": true,
+  "same_shape": true,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.561,
+    0.561,
+    0.33
+   ]
+  ],
+  "voxel_vol_set": [
+   0.1037
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0030": {
+  "case": "pm0030",
+  "phases": [
+   0,
+   10,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   90,
+   100
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.600",
+   "1.500"
+  ],
+  "shapes": [
+   "(512, 512, 442)",
+   "(512, 512, 89)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.385,
+    0.385,
+    0.3
+   ],
+   [
+    0.385,
+    0.385,
+    1.5
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0444,
+   0.2221
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0031": {
+  "case": "pm0031",
+  "phases": [
+   0,
+   10,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   90,
+   100
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.600",
+   "1.500"
+  ],
+  "shapes": [
+   "(512, 512, 454)",
+   "(512, 512, 91)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.402,
+    0.402,
+    0.3
+   ],
+   [
+    0.402,
+    0.402,
+    1.5
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0486,
+   0.2428
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ },
+ "pm0032": {
+  "case": "pm0032",
+  "phases": [
+   0,
+   10,
+   20,
+   25,
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   90,
+   100
+  ],
+  "refs": [
+   70
+  ],
+  "duplicates": {},
+  "spacing_tags": [
+   "0.600",
+   "1.500"
+  ],
+  "shapes": [
+   "(512, 512, 466)",
+   "(512, 512, 94)"
+  ],
+  "same_affine": false,
+  "same_shape": false,
+  "coordinateSystems": [
+   "LPS"
+  ],
+  "voxel_mm_set": [
+   [
+    0.395,
+    0.395,
+    0.3
+   ],
+   [
+    0.395,
+    0.395,
+    1.5
+   ]
+  ],
+  "voxel_vol_set": [
+   0.0467,
+   0.2335
+  ],
+  "axcodes": [
+   "LAS"
+  ]
+ }
+}

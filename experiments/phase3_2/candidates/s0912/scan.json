@@ -1,0 +1,167 @@
+{
+ "chain": [
+  "PLAX",
+  "PSAX_AV",
+  "PSAX_MV",
+  "PSAX_PM",
+  "PSAX_AP"
+ ],
+ "steps": 24,
+ "legs": {
+  "PLAX->PSAX_AV": {
+   "translation_mm": 76.3,
+   "twist_deg": -85.3,
+   "tilt_deg": 35.9,
+   "valid_fraction": 0.8,
+   "max_incidence_deg": 53.1,
+   "heart_visible_min": 0.974,
+   "heart_visible_mean": 0.992,
+   "max_step_translation_mm": 17.42,
+   "max_step_rotation_deg": 7.49,
+   "trace": [
+    {
+     "t": 0,
+     "on_skin": true,
+     "incidence": 34.8,
+     "heart_visible_min": 1
+    },
+    {
+     "t": 0.333,
+     "on_skin": true,
+     "incidence": 28.8,
+     "heart_visible_min": 1
+    },
+    {
+     "t": 0.667,
+     "on_skin": true,
+     "incidence": 17.2,
+     "heart_visible_min": 1
+    },
+    {
+     "t": 1,
+     "on_skin": true,
+     "incidence": 52.1,
+     "heart_visible_min": 0.99
+    }
+   ]
+  },
+  "PSAX_AV->PSAX_MV": {
+   "translation_mm": 9.2,
+   "twist_deg": 1.1,
+   "tilt_deg": 55.3,
+   "valid_fraction": 1,
+   "max_incidence_deg": 52.1,
+   "heart_visible_min": 0.898,
+   "heart_visible_mean": 0.966,
+   "max_step_translation_mm": 3.02,
+   "max_step_rotation_deg": 2.31,
+   "trace": [
+    {
+     "t": 0,
+     "on_skin": true,
+     "incidence": 52.1,
+     "heart_visible_min": 0.99
+    },
+    {
+     "t": 0.333,
+     "on_skin": true,
+     "incidence": 15.5,
+     "heart_visible_min": 0.98
+    },
+    {
+     "t": 0.667,
+     "on_skin": true,
+     "incidence": 23.9,
+     "heart_visible_min": 0.91
+    },
+    {
+     "t": 1,
+     "on_skin": true,
+     "incidence": 51.5,
+     "heart_visible_min": 0.96
+    }
+   ]
+  },
+  "PSAX_MV->PSAX_PM": {
+   "translation_mm": 14.8,
+   "twist_deg": 5.8,
+   "tilt_deg": 21.3,
+   "valid_fraction": 1,
+   "max_incidence_deg": 51.5,
+   "heart_visible_min": 0.91,
+   "heart_visible_mean": 0.957,
+   "max_step_translation_mm": 3.59,
+   "max_step_rotation_deg": 0.89,
+   "trace": [
+    {
+     "t": 0,
+     "on_skin": true,
+     "incidence": 51.5,
+     "heart_visible_min": 0.96
+    },
+    {
+     "t": 0.333,
+     "on_skin": true,
+     "incidence": 47.3,
+     "heart_visible_min": 0.92
+    },
+    {
+     "t": 0.667,
+     "on_skin": true,
+     "incidence": 43.5,
+     "heart_visible_min": 0.97
+    },
+    {
+     "t": 1,
+     "on_skin": true,
+     "incidence": 19.6,
+     "heart_visible_min": 0.97
+    }
+   ]
+  },
+  "PSAX_PM->PSAX_AP": {
+   "translation_mm": 34.8,
+   "twist_deg": -6.8,
+   "tilt_deg": 12.4,
+   "valid_fraction": 1,
+   "max_incidence_deg": 49.8,
+   "heart_visible_min": 0.886,
+   "heart_visible_mean": 0.939,
+   "max_step_translation_mm": 3.07,
+   "max_step_rotation_deg": 0.52,
+   "trace": [
+    {
+     "t": 0,
+     "on_skin": true,
+     "incidence": 19.6,
+     "heart_visible_min": 0.97
+    },
+    {
+     "t": 0.333,
+     "on_skin": true,
+     "incidence": 21.1,
+     "heart_visible_min": 0.9
+    },
+    {
+     "t": 0.667,
+     "on_skin": true,
+     "incidence": 47.2,
+     "heart_visible_min": 0.92
+    },
+    {
+     "t": 1,
+     "on_skin": true,
+     "incidence": 7.8,
+     "heart_visible_min": 0.97
+    }
+   ]
+  }
+ },
+ "summary": {
+  "all_steps_on_skin_valid": false,
+  "min_heart_visible_over_sweep": 0.886,
+  "max_incidence_deg": 53.1,
+  "total_translation_mm": 135.1,
+  "note": "Interpolation between independently searched poses is a necessary, not a sufficient, condition for hand-scanning reachability; probe stays on skin and heart stays in view along the sweep."
+ }
+}

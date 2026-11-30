@@ -1,0 +1,342 @@
+{
+ "summary": {
+  "phases": 30,
+  "measured": 30,
+  "min_area_connecting_over_cycle": 0.0,
+  "max_area_connecting_over_cycle": 44.0,
+  "median_duke_root_area_mm2": 1104.5,
+  "median_ct_aorta_area_mm2": 385.5
+ },
+ "per_phase": [
+  {
+   "phase": 0,
+   "path_len_mm": 37.1,
+   "n_connecting_voxels": 30,
+   "min_area_connecting_mm2": 7.0,
+   "min_equiv_diam_mm": 3.0,
+   "duke_root_area_mm2": 990.0,
+   "ct_aorta_area_mm2": 976.0,
+   "min_area_whole_path_mm2": 7.0,
+   "offset_duke_top_to_ct_mm": 27.5
+  },
+  {
+   "phase": 1,
+   "path_len_mm": 26.1,
+   "n_connecting_voxels": 19,
+   "min_area_connecting_mm2": 13.0,
+   "min_equiv_diam_mm": 4.1,
+   "duke_root_area_mm2": 1335.0,
+   "ct_aorta_area_mm2": 1032.0,
+   "min_area_whole_path_mm2": 13.0,
+   "offset_duke_top_to_ct_mm": 23.1
+  },
+  {
+   "phase": 2,
+   "path_len_mm": 26.1,
+   "n_connecting_voxels": 19,
+   "min_area_connecting_mm2": 10.0,
+   "min_equiv_diam_mm": 3.6,
+   "duke_root_area_mm2": 1326.0,
+   "ct_aorta_area_mm2": 804.0,
+   "min_area_whole_path_mm2": 10.0,
+   "offset_duke_top_to_ct_mm": 23.1
+  },
+  {
+   "phase": 3,
+   "path_len_mm": 24.4,
+   "n_connecting_voxels": 17,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1345.0,
+   "ct_aorta_area_mm2": 352.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 22.5
+  },
+  {
+   "phase": 4,
+   "path_len_mm": 29.6,
+   "n_connecting_voxels": 22,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1131.0,
+   "ct_aorta_area_mm2": 92.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 25.1
+  },
+  {
+   "phase": 5,
+   "path_len_mm": 30.2,
+   "n_connecting_voxels": 23,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1024.0,
+   "ct_aorta_area_mm2": 253.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 25.1
+  },
+  {
+   "phase": 6,
+   "path_len_mm": 39.9,
+   "n_connecting_voxels": 33,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 925.0,
+   "ct_aorta_area_mm2": 264.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 31.1
+  },
+  {
+   "phase": 7,
+   "path_len_mm": 28.7,
+   "n_connecting_voxels": 22,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 1191.0,
+   "ct_aorta_area_mm2": 368.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 24.7
+  },
+  {
+   "phase": 8,
+   "path_len_mm": 41.1,
+   "n_connecting_voxels": 34,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 946.0,
+   "ct_aorta_area_mm2": 87.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 31.5
+  },
+  {
+   "phase": 9,
+   "path_len_mm": 45.9,
+   "n_connecting_voxels": 38,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 942.0,
+   "ct_aorta_area_mm2": 84.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 34.5
+  },
+  {
+   "phase": 10,
+   "path_len_mm": 36.8,
+   "n_connecting_voxels": 31,
+   "min_area_connecting_mm2": 1.0,
+   "min_equiv_diam_mm": 1.1,
+   "duke_root_area_mm2": 976.0,
+   "ct_aorta_area_mm2": 206.0,
+   "min_area_whole_path_mm2": 1.0,
+   "offset_duke_top_to_ct_mm": 29.0
+  },
+  {
+   "phase": 11,
+   "path_len_mm": 35.6,
+   "n_connecting_voxels": 29,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 975.0,
+   "ct_aorta_area_mm2": 396.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 29.0
+  },
+  {
+   "phase": 12,
+   "path_len_mm": 31.4,
+   "n_connecting_voxels": 24,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 1136.0,
+   "ct_aorta_area_mm2": 84.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 26.4
+  },
+  {
+   "phase": 13,
+   "path_len_mm": 32.3,
+   "n_connecting_voxels": 26,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 951.0,
+   "ct_aorta_area_mm2": 86.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 25.7
+  },
+  {
+   "phase": 14,
+   "path_len_mm": 30.4,
+   "n_connecting_voxels": 24,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 1062.0,
+   "ct_aorta_area_mm2": 369.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 25.7
+  },
+  {
+   "phase": 15,
+   "path_len_mm": 40.4,
+   "n_connecting_voxels": 33,
+   "min_area_connecting_mm2": 0.0,
+   "min_equiv_diam_mm": null,
+   "duke_root_area_mm2": 922.0,
+   "ct_aorta_area_mm2": 188.0,
+   "min_area_whole_path_mm2": 0.0,
+   "offset_duke_top_to_ct_mm": 31.4
+  },
+  {
+   "phase": 16,
+   "path_len_mm": 29.1,
+   "n_connecting_voxels": 22,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1260.0,
+   "ct_aorta_area_mm2": 450.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 25.7
+  },
+  {
+   "phase": 17,
+   "path_len_mm": 26.4,
+   "n_connecting_voxels": 19,
+   "min_area_connecting_mm2": 4.0,
+   "min_equiv_diam_mm": 2.3,
+   "duke_root_area_mm2": 1411.0,
+   "ct_aorta_area_mm2": 442.0,
+   "min_area_whole_path_mm2": 4.0,
+   "offset_duke_top_to_ct_mm": 24.0
+  },
+  {
+   "phase": 18,
+   "path_len_mm": 27.1,
+   "n_connecting_voxels": 20,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1310.0,
+   "ct_aorta_area_mm2": 374.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 24.0
+  },
+  {
+   "phase": 19,
+   "path_len_mm": 28.8,
+   "n_connecting_voxels": 22,
+   "min_area_connecting_mm2": 11.0,
+   "min_equiv_diam_mm": 3.7,
+   "duke_root_area_mm2": 1256.0,
+   "ct_aorta_area_mm2": 209.0,
+   "min_area_whole_path_mm2": 11.0,
+   "offset_duke_top_to_ct_mm": 25.0
+  },
+  {
+   "phase": 20,
+   "path_len_mm": 26.5,
+   "n_connecting_voxels": 19,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1498.0,
+   "ct_aorta_area_mm2": 448.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 24.4
+  },
+  {
+   "phase": 21,
+   "path_len_mm": 25.4,
+   "n_connecting_voxels": 18,
+   "min_area_connecting_mm2": 1.0,
+   "min_equiv_diam_mm": 1.1,
+   "duke_root_area_mm2": 1531.0,
+   "ct_aorta_area_mm2": 442.0,
+   "min_area_whole_path_mm2": 1.0,
+   "offset_duke_top_to_ct_mm": 23.2
+  },
+  {
+   "phase": 22,
+   "path_len_mm": 28.1,
+   "n_connecting_voxels": 21,
+   "min_area_connecting_mm2": 44.0,
+   "min_equiv_diam_mm": 7.5,
+   "duke_root_area_mm2": 1296.0,
+   "ct_aorta_area_mm2": 443.0,
+   "min_area_whole_path_mm2": 44.0,
+   "offset_duke_top_to_ct_mm": 25.1
+  },
+  {
+   "phase": 23,
+   "path_len_mm": 25.7,
+   "n_connecting_voxels": 19,
+   "min_area_connecting_mm2": 3.0,
+   "min_equiv_diam_mm": 2.0,
+   "duke_root_area_mm2": 1511.0,
+   "ct_aorta_area_mm2": 849.0,
+   "min_area_whole_path_mm2": 3.0,
+   "offset_duke_top_to_ct_mm": 22.7
+  },
+  {
+   "phase": 24,
+   "path_len_mm": 34.9,
+   "n_connecting_voxels": 28,
+   "min_area_connecting_mm2": 3.0,
+   "min_equiv_diam_mm": 2.0,
+   "duke_root_area_mm2": 992.0,
+   "ct_aorta_area_mm2": 901.0,
+   "min_area_whole_path_mm2": 3.0,
+   "offset_duke_top_to_ct_mm": 27.6
+  },
+  {
+   "phase": 25,
+   "path_len_mm": 29.7,
+   "n_connecting_voxels": 24,
+   "min_area_connecting_mm2": 3.0,
+   "min_equiv_diam_mm": 2.0,
+   "duke_root_area_mm2": 1107.0,
+   "ct_aorta_area_mm2": 913.0,
+   "min_area_whole_path_mm2": 3.0,
+   "offset_duke_top_to_ct_mm": 24.9
+  },
+  {
+   "phase": 26,
+   "path_len_mm": 29.7,
+   "n_connecting_voxels": 24,
+   "min_area_connecting_mm2": 3.0,
+   "min_equiv_diam_mm": 2.0,
+   "duke_root_area_mm2": 1102.0,
+   "ct_aorta_area_mm2": 910.0,
+   "min_area_whole_path_mm2": 3.0,
+   "offset_duke_top_to_ct_mm": 24.9
+  },
+  {
+   "phase": 27,
+   "path_len_mm": 30.5,
+   "n_connecting_voxels": 24,
+   "min_area_connecting_mm2": 2.0,
+   "min_equiv_diam_mm": 1.6,
+   "duke_root_area_mm2": 1097.0,
+   "ct_aorta_area_mm2": 375.0,
+   "min_area_whole_path_mm2": 2.0,
+   "offset_duke_top_to_ct_mm": 25.5
+  },
+  {
+   "phase": 28,
+   "path_len_mm": 31.5,
+   "n_connecting_voxels": 25,
+   "min_area_connecting_mm2": 11.0,
+   "min_equiv_diam_mm": 3.7,
+   "duke_root_area_mm2": 1074.0,
+   "ct_aorta_area_mm2": 1036.0,
+   "min_area_whole_path_mm2": 11.0,
+   "offset_duke_top_to_ct_mm": 25.7
+  },
+  {
+   "phase": 29,
+   "path_len_mm": 29.1,
+   "n_connecting_voxels": 23,
+   "min_area_connecting_mm2": 11.0,
+   "min_equiv_diam_mm": 3.7,
+   "duke_root_area_mm2": 1099.0,
+   "ct_aorta_area_mm2": 1040.0,
+   "min_area_whole_path_mm2": 11.0,
+   "offset_duke_top_to_ct_mm": 24.5
+  }
+ ]
+}

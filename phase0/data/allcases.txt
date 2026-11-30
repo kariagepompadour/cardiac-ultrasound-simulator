@@ -1,0 +1,67 @@
+pm0002 s=0.75 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0002 s=0.75 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0002 s=1.5 ref=False nfr=8 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=75 ESV=22 EF=71% RVEF=53% LVmyo=92 LA=97 RA=130 lab8=29mL  gates=[20, 20, 30, 40, 50, 60, 70, 80]
+pm0003 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0003 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=123 ESV=51 EF=58% RVEF=42% LVmyo=136 LA=89 RA=71 lab8=40mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0004 s=2.0 ref=False nfr=9 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=100 ESV=33 EF=67% RVEF=53% LVmyo=82 LA=74 RA=82 lab8=47mL  gates=[0, 10, 20, 30, 40, 50, 60, 80, 90]
+pm0004 s=2.0 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0005 s=0.5 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0005 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0005 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=114 ESV=39 EF=66% RVEF=49% LVmyo=89 LA=74 RA=73 lab8=10mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0006 s=0.5 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0006 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0006 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] LV EDV=68 ESV=17 EF=74% RVEF=55% LVmyo=83 LA=74 RA=91 lab8=0mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0007 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (ref/single)
+pm0007 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=140 ESV=51 EF=64% RVEF=46% LVmyo=138 LA=97 RA=103 lab8=52mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0008 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (ref/single)
+pm0008 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=123 ESV=36 EF=71% RVEF=56% LVmyo=96 LA=113 RA=94 lab8=53mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0009 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0009 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] LV EDV=119 ESV=34 EF=71% RVEF=50% LVmyo=111 LA=88 RA=89 lab8=0mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0010 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0010 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=155 ESV=67 EF=56% RVEF=37% LVmyo=153 LA=118 RA=113 lab8=47mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0011 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0011 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=106 ESV=37 EF=65% RVEF=49% LVmyo=77 LA=76 RA=78 lab8=14mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0012 s=0.5 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0012 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0012 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=141 ESV=41 EF=71% RVEF=53% LVmyo=111 LA=114 RA=118 lab8=24mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0013 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0013 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=110 ESV=31 EF=71% RVEF=56% LVmyo=99 LA=89 RA=127 lab8=46mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0014 s=0.5 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0014 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0014 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=101 ESV=40 EF=60% RVEF=53% LVmyo=93 LA=87 RA=107 lab8=9mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0015 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0015 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=107 ESV=33 EF=69% RVEF=56% LVmyo=94 LA=67 RA=78 lab8=36mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0016 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (ref/single)
+pm0016 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=199 ESV=70 EF=65% RVEF=44% LVmyo=163 LA=131 RA=136 lab8=55mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0017 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0017 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] LV EDV=88 ESV=27 EF=69% RVEF=51% LVmyo=83 LA=66 RA=61 lab8=0mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0018 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0018 s=1.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=122 ESV=31 EF=74% RVEF=46% LVmyo=145 LA=70 RA=76 lab8=47mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0020 s=0.6 ref=False nfr=5 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=121 ESV=84 EF=30% RVEF=14% LVmyo=151 LA=86 RA=117 lab8=44mL  gates=[40, 45, 55, 60, 65]
+pm0020 s=0.6 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0020 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=143 ESV=57 EF=61% RVEF=44% LVmyo=146 LA=84 RA=114 lab8=46mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0021 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (ref/single)
+pm0021 s=2.0 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=166 ESV=69 EF=58% RVEF=41% LVmyo=154 LA=118 RA=115 lab8=50mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0022 s=0.75 ref=False nfr=11 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] LV EDV=140 ESV=42 EF=70% RVEF=52% LVmyo=116 LA=74 RA=84 lab8=0mL  gates=[0, 0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0022 s=0.75 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0024 s=2.0 ref=False nfr=9 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=156 ESV=63 EF=60% RVEF=51% LVmyo=128 LA=109 RA=122 lab8=53mL  gates=[0, 10, 20, 30, 40, 50, 60, 80, 90]
+pm0024 s=2.0 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0025 s=0.5 ref=False nfr=9 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=161 ESV=51 EF=69% RVEF=50% LVmyo=149 LA=103 RA=107 lab8=66mL  gates=[0, 10, 20, 30, 40, 50, 60, 80, 90]
+pm0025 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0026 s=0.5 ref=False nfr=9 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=156 ESV=52 EF=67% RVEF=48% LVmyo=156 LA=121 RA=177 lab8=53mL  gates=[0, 10, 20, 30, 40, 50, 60, 80, 90]
+pm0026 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] (ref/single)
+pm0027 s=0.5 ref=False nfr=9 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=132 ESV=53 EF=60% RVEF=45% LVmyo=161 LA=93 RA=111 lab8=36mL  gates=[0, 10, 20, 30, 40, 50, 60, 80, 90]
+pm0027 s=0.5 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0028 s=0.33 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=122 ESV=43 EF=65% RVEF=43% LVmyo=123 LA=101 RA=122 lab8=59mL  gates=[0, 10, 20, 30, 40, 50, 60, 70, 80, 90]
+pm0028 s=0.33 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0029 s=0.33 ref=False nfr=10 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=154 ESV=46 EF=70% RVEF=53% LVmyo=171 LA=121 RA=117 lab8=60mL  gates=[0, 10, 20, 30, 40, 50, 60, 75, 80, 90]
+pm0029 s=0.33 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0030 s=0.6 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0030 s=0.6 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 9, 10] (ref/single)
+pm0030 s=1.5 ref=False nfr=17 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=87 ESV=32 EF=63% RVEF=60% LVmyo=79 LA=74 RA=71 lab8=2mL  gates=[0, 10, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100]
+pm0031 s=0.6 ref=False nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0031 s=0.6 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0031 s=1.5 ref=False nfr=17 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] LV EDV=94 ESV=32 EF=66% RVEF=49% LVmyo=97 LA=66 RA=88 lab8=60mL  gates=[0, 10, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100]
+pm0032 s=0.6 ref=False nfr=2 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0032 s=0.6 ref=True nfr=1 labels=[0, 1, 2, 3, 4, 5, 6, 8, 9, 10] (ref/single)
+pm0032 s=1.5 ref=False nfr=17 labels=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] LV EDV=116 ESV=46 EF=60% RVEF=49% LVmyo=103 LA=84 RA=96 lab8=40mL  gates=[0, 10, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 80, 90, 100]

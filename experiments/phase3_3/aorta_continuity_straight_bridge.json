@@ -1,0 +1,245 @@
+{
+ "connected_phases": 30,
+ "per_phase": [
+  {
+   "phase": 0,
+   "duke_root_vox": 53418,
+   "ct_aorta_vox": 3902,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 1,
+   "duke_root_vox": 53678,
+   "ct_aorta_vox": 3854,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 2,
+   "duke_root_vox": 54169,
+   "ct_aorta_vox": 3755,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 3,
+   "duke_root_vox": 54850,
+   "ct_aorta_vox": 3610,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 4,
+   "duke_root_vox": 55238,
+   "ct_aorta_vox": 3637,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 5,
+   "duke_root_vox": 55893,
+   "ct_aorta_vox": 3741,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 6,
+   "duke_root_vox": 56845,
+   "ct_aorta_vox": 3800,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 7,
+   "duke_root_vox": 56705,
+   "ct_aorta_vox": 3775,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 8,
+   "duke_root_vox": 56875,
+   "ct_aorta_vox": 3749,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 9,
+   "duke_root_vox": 57223,
+   "ct_aorta_vox": 3720,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 10,
+   "duke_root_vox": 57364,
+   "ct_aorta_vox": 3647,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 11,
+   "duke_root_vox": 57353,
+   "ct_aorta_vox": 3615,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 12,
+   "duke_root_vox": 57323,
+   "ct_aorta_vox": 3680,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 13,
+   "duke_root_vox": 57461,
+   "ct_aorta_vox": 3807,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 14,
+   "duke_root_vox": 57577,
+   "ct_aorta_vox": 3858,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 15,
+   "duke_root_vox": 57800,
+   "ct_aorta_vox": 3873,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 16,
+   "duke_root_vox": 57197,
+   "ct_aorta_vox": 3886,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 17,
+   "duke_root_vox": 56711,
+   "ct_aorta_vox": 3911,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 18,
+   "duke_root_vox": 56629,
+   "ct_aorta_vox": 3938,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 19,
+   "duke_root_vox": 55767,
+   "ct_aorta_vox": 3912,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 20,
+   "duke_root_vox": 55689,
+   "ct_aorta_vox": 3911,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 21,
+   "duke_root_vox": 55715,
+   "ct_aorta_vox": 3918,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 22,
+   "duke_root_vox": 55140,
+   "ct_aorta_vox": 3894,
+   "connected": true,
+   "neck_radius_mm": 0,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 23,
+   "duke_root_vox": 54887,
+   "ct_aorta_vox": 3884,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 24,
+   "duke_root_vox": 55012,
+   "ct_aorta_vox": 3895,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 25,
+   "duke_root_vox": 54869,
+   "ct_aorta_vox": 3900,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 26,
+   "duke_root_vox": 54704,
+   "ct_aorta_vox": 3898,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 27,
+   "duke_root_vox": 54502,
+   "ct_aorta_vox": 3906,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 28,
+   "duke_root_vox": 54050,
+   "ct_aorta_vox": 3884,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  },
+  {
+   "phase": 29,
+   "duke_root_vox": 53526,
+   "ct_aorta_vox": 3889,
+   "connected": true,
+   "neck_radius_mm": 1,
+   "min_gap_duke_to_ct_mm": 1.0
+  }
+ ]
+}

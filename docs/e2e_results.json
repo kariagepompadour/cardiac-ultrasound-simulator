@@ -1,0 +1,361 @@
+{
+ "checks": [
+  {
+   "name": "11 view buttons (thorax model on by default)",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "view button 1 -> A4C",
+   "pass": true,
+   "detail": "A4C"
+  },
+  {
+   "name": "status text for A4C",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 2 -> A2C",
+   "pass": true,
+   "detail": "A2C"
+  },
+  {
+   "name": "status text for A2C",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 3 -> A3C",
+   "pass": true,
+   "detail": "A3C"
+  },
+  {
+   "name": "status text for A3C",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 4 -> PLAX",
+   "pass": true,
+   "detail": "PLAX"
+  },
+  {
+   "name": "status text for PLAX",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 5 -> PSAX_AV",
+   "pass": true,
+   "detail": "PSAX_AV"
+  },
+  {
+   "name": "status text for PSAX_AV",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 23/30 phases m"
+  },
+  {
+   "name": "view button 6 -> PSAX_MV",
+   "pass": true,
+   "detail": "PSAX_MV"
+  },
+  {
+   "name": "status text for PSAX_MV",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 14/30 phases m"
+  },
+  {
+   "name": "view button 7 -> PSAX_PM",
+   "pass": true,
+   "detail": "PSAX_PM"
+  },
+  {
+   "name": "status text for PSAX_PM",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 8 -> PSAX_AP",
+   "pass": true,
+   "detail": "PSAX_AP"
+  },
+  {
+   "name": "status text for PSAX_AP",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 9 -> SC4C",
+   "pass": true,
+   "detail": "SC4C"
+  },
+  {
+   "name": "status text for SC4C",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 10 -> IVC_LONG",
+   "pass": true,
+   "detail": "IVC_LONG"
+  },
+  {
+   "name": "status text for IVC_LONG",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "view button 11 -> IVC_RA",
+   "pass": true,
+   "detail": "IVC_RA"
+  },
+  {
+   "name": "status text for IVC_RA",
+   "pass": true,
+   "detail": "Body-surface fixed probe: 30/30 phases m"
+  },
+  {
+   "name": "thorax bundle loaded and on by default",
+   "pass": true,
+   "detail": "{\"has\":true,\"on\":true,\"prov\":\"totalsegmentator_v2\",\"gz\":309076,\"raw\":9313672,\"ms\":67.39999999990687}"
+  },
+  {
+   "name": "banner names the real CT case and is not labelled placeholder (Phase 3.2 fix: the UI used to call every thorax \"placeholder\")",
+   "pass": true,
+   "detail": "⚠ Composite anatomical model: heart = Duke 4D Heart (case pm0008), thorax = TotalSegmentator v2 dataset case s0999. Not a single patient's real CT. Rib / lung /"
+  },
+  {
+   "name": "composite-model notice visible",
+   "pass": true,
+   "detail": "⚠ Composite anatomical model: heart = Duke 4D Heart (case pm0008), thorax = Tota"
+  },
+  {
+   "name": "standard-view buttons put the probe on the skin (all 11): tip within -0.2..0.6 mm of the surface, probe axis never deeper than tolerance (signed distance)",
+   "pass": true,
+   "detail": "[]"
+  },
+  {
+   "name": "free sliding / rotating / tilting never pushes the probe into the body (signed distance; the old \"air 2 mm behind\" criterion is no longer used)",
+   "pass": true,
+   "detail": "{\"bad\":[],\"n\":126,\"rejected\":9,\"maxAx\":0.48,\"maxTip\":0.48}"
+  },
+  {
+   "name": "body-surface snap failure: motion rejected, last good offsets restored, probe stays on the body",
+   "pass": true,
+   "detail": "{\"rejected\":true,\"restored\":true,\"onBody\":true}"
+  },
+  {
+   "name": "depth-offset slider disabled with thorax on",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "3D layer toggles operate",
+   "pass": true,
+   "detail": "{\"n\":6,\"v3\":true}"
+  },
+  {
+   "name": "thorax off restores the 9 heart-only views",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "thorax back on -> 11 views",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "?thorax=0 boots as the heart-only app",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "anatomy mode hides echo",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "echo mode hides anatomy",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "pause holds phase",
+   "pass": true,
+   "detail": "0.6838750000000066"
+  },
+  {
+   "name": "resume advances phase",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "HR change keeps phase",
+   "pass": true,
+   "detail": "0.9546249999999775 -> 0.9546249999999774 @140bpm"
+  },
+  {
+   "name": "manual phase slider",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "keyboard slide + rotate move the probe",
+   "pass": true,
+   "detail": "{\"dx\":5,\"dn\":0,\"dd\":0,\"rot\":5,\"tilt\":0,\"fan\":0}"
+  },
+  {
+   "name": "R resets pose",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "Japanese UI",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "data load error shown (404)",
+   "pass": true,
+   "detail": "Failed to load data: labels4d.u8.gz: HTTP 404 Retry"
+  },
+  {
+   "name": "corrupt data rejected",
+   "pass": true,
+   "detail": "Failed to load data: gzip 展開に失敗: Failed to fetch Retry"
+  },
+  {
+   "name": "structures loaded (7 leaflet surfaces: AV, PV, MV ant/post, TV ant/post/sept)",
+   "pass": true,
+   "detail": "{\"st\":true,\"n\":7}"
+  },
+  {
+   "name": "valve layer toggle works",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[forced-null] app boots, 3D reported unavailable",
+   "pass": true,
+   "detail": "WebGL2 not available"
+  },
+  {
+   "name": "[forced-null] nogl message shown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[forced-null] language switching works",
+   "pass": true,
+   "detail": "Cardiac Ultrasound Simulator (prototype, Phase 1) / 心エコーシミュレーター（試作 Phase 1）"
+  },
+  {
+   "name": "[forced-null] heart still beats",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[forced-null] echo image is rendered",
+   "pass": true,
+   "detail": "16701"
+  },
+  {
+   "name": "[forced-null] probe controls work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[forced-null] no page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[no3d-param] app boots, 3D reported unavailable",
+   "pass": true,
+   "detail": "3D disabled by ?no3d=1"
+  },
+  {
+   "name": "[no3d-param] nogl message shown",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[no3d-param] language switching works",
+   "pass": true,
+   "detail": "Cardiac Ultrasound Simulator (prototype, Phase 1) / 心エコーシミュレーター（試作 Phase 1）"
+  },
+  {
+   "name": "[no3d-param] heart still beats",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[no3d-param] echo image is rendered",
+   "pass": true,
+   "detail": "16766"
+  },
+  {
+   "name": "[no3d-param] probe controls work",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "[no3d-param] no page errors",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "benchmark button opens the benchmark dialog",
+   "pass": true,
+   "detail": ""
+  },
+  {
+   "name": "clock period within 2% of R-R at 120 bpm (fit over ~8 cycles of rAF samples)",
+   "pass": true,
+   "detail": "{\"fitted_period_ms\":500.0000000000001,\"expected_ms\":500,\"frames\":190,\"mean_frame_ms\":21.25132275132275}"
+  },
+  {
+   "name": "no page errors",
+   "pass": true,
+   "detail": ""
+  }
+ ],
+ "measured": {
+  "normal": {
+   "median_ms_full_frame": 80.8000000002794,
+   "p90_ms": 92.10000000009313,
+   "echo_engine_median_ms": 23
+  },
+  "light": {
+   "median_ms_full_frame": 41.5,
+   "p90_ms": 71.60000000009313,
+   "echo_engine_median_ms": 5.100000000093132
+  },
+  "heap_mb": 124.863468,
+  "load": {
+   "manifestMs": 61.6999999997206,
+   "gzBytes": 2545664,
+   "fetchMs": 38.10000000009313,
+   "decodeMs": 345.8000000002794,
+   "rawBytes": 96514560,
+   "hashMs": 181.70000000018626,
+   "totalMs": 627.8999999999069,
+   "hashChecked": true
+  },
+  "input_to_frame_median_ms": 2129.600000000093,
+  "cycle_period": {
+   "fitted_period_ms": 500.0000000000001,
+   "expected_ms": 500,
+   "frames": 190,
+   "mean_frame_ms": 21.25132275132275
+  }
+ },
+ "probe_sweep": {
+  "bad": [],
+  "n": 126,
+  "rejected": 9,
+  "maxAx": 0.48,
+  "maxTip": 0.48
+ }
+}

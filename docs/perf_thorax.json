@@ -1,0 +1,109 @@
+{
+ "thorax_load": {
+  "gzBytes": 327878,
+  "fetchMs": 5.199999999720603,
+  "decodeMs": 25,
+  "rawBytes": 9313672,
+  "hashMs": 14.600000000093132,
+  "totalMs": 54.60000000009313,
+  "hashChecked": true
+ },
+ "heart_load": {
+  "manifestMs": 40.39999999990687,
+  "gzBytes": 2545664,
+  "fetchMs": 70.89999999990687,
+  "decodeMs": 266.29999999981374,
+  "rawBytes": 96514560,
+  "hashMs": 168.39999999990687,
+  "totalMs": 546.2999999998137,
+  "hashChecked": true
+ },
+ "heap_mb": 137.2,
+ "heart_only": {
+  "normal": {
+   "echo_engine_ms": {
+    "median": 12.4,
+    "p90": 28.9
+   },
+   "full_2d_frame_ms": {
+    "median": 20.4,
+    "p90": 21.4
+   },
+   "lines_x_samples": [
+    192,
+    266
+   ]
+  },
+  "light": {
+   "echo_engine_ms": {
+    "median": 7.3,
+    "p90": 8.1
+   },
+   "full_2d_frame_ms": {
+    "median": 19.7,
+    "p90": 22
+   },
+   "lines_x_samples": [
+    96,
+    177
+   ]
+  },
+  "probe_input_to_frame_2d_only_ms": {
+   "median": 46.5,
+   "p90": 58.1
+  }
+ },
+ "thorax_on": {
+  "normal": {
+   "echo_engine_ms": {
+    "median": 19.8,
+    "p90": 33
+   },
+   "full_2d_frame_ms": {
+    "median": 27,
+    "p90": 30
+   },
+   "lines_x_samples": [
+    192,
+    316
+   ]
+  },
+  "light": {
+   "echo_engine_ms": {
+    "median": 7.6,
+    "p90": 10
+   },
+   "full_2d_frame_ms": {
+    "median": 14.9,
+    "p90": 16.7
+   },
+   "lines_x_samples": [
+    96,
+    211
+   ]
+  },
+  "probe_input_to_frame_2d_only_ms": {
+   "median": 43.2,
+   "p90": 54.9
+  }
+ },
+ "v3d_available": true,
+ "full_frame_with_3d_softwareGL_heart_only": {
+  "median": 46.1,
+  "p90": 53.5
+ },
+ "probe_input_to_frame_with_3d_softwareGL_heart_only": {
+  "median": 263.4,
+  "p90": 1214.4
+ },
+ "full_frame_with_3d_softwareGL_thorax_on": {
+  "median": 65.4,
+  "p90": 74.1
+ },
+ "probe_input_to_frame_with_3d_softwareGL_thorax_on": {
+  "median": 1242.6,
+  "p90": 8758.5
+ },
+ "boot_ms_page": 915,
+ "environment": "headless Chrome, SwiftShader software GL, 2-core cloud sandbox; real GPU NOT measured"
+}

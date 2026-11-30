@@ -1,0 +1,58 @@
+# Cardiac Ultrasound Simulator (prototype, Phase 3)
+
+A browser-based educational echocardiography simulator. It continuously generates B-mode-like tomograms from a **4D beating-heart model** (Duke 4D Heart labelmaps, case pm0008) according to probe position, tilt and rotation, and shows the same 4D anatomy in 3D with the scan plane in the same coordinates.
+
+> **Educational, schematic prototype - not for diagnosis.** Not yet reviewed by a cardiac-echo specialist.
+
+> **Phase 3.3 / Phase 4 (review candidate):** unknown-region label for outside the CT field of view, safe probe stop when not on skin, bone labels kept, aorta bridge, B-mode display refinements (display-only). Currently PSAX_MV passes 14/30 and PSAX_AV 23/30 phases (fixed probe). See `docs/PHASE4.md` and `docs/UNRESOLVED.md`. Specialist review not done.
+
+> **Composite anatomical model, NOT a single patient's CT:** the heart is the Duke 4D Heart (case pm0008); the thorax (skin, chest wall, ribs, costal cartilage, sternum, lungs, diaphragm, liver, aorta, IVC) comes from **one real CT case (`s0999`) of the TotalSegmentator v2 dataset** and is registered to the Duke heart (the heart is never moved or deformed). 3.6% of the Duke heart (union of 30 phases; mean 2.4%, max 3.1%) lies inside the CT's lung/bone/liver after registration; the diaphragm is estimated, the body surface/fat/muscle come from HU thresholds, vessel continuity uses bridging tubes. Acoustic windows are an educational approximation; **in this subject the parasternal short-axis views are obtained in 23/30 (aortic valve), 15/30 (mitral) and 29/30 (papillary) cardiac phases with a fixed probe, and PLAX can be rotated/tilted continuously into the PSAX levels**. Case selection and verification: `docs/PHASE3_2.md`. The previous default case is available with `?thorax=s1404`, a hand-built synthetic thorax with `?thorax=synthetic`. Valve-leaflet shapes are supplemented from textbook geometry (not CT). Not reviewed by a cardiac-echo specialist. Heart-only Phase 2 behaviour: `Thorax` checkbox off / `?thorax=0`.
+
+日本語版: [README_JA.md](README_JA.md)
+
+## Run locally
+```bash
+python3 app/serve.py          # then open http://127.0.0.1:8000/
+```
+(Opening `index.html` via `file://` does not work: the data bundle is fetched.) Needs a browser with WebGL2 for the 3D view (the echo image works without it).
+
+## Features
+- 3D heart (WebGL2 ray-marching of the label volume), probe body and scan sector in the same RAS coordinates
+- Probe: slide / elevation / beam-axis translation, rotate, tilt, fan; sector B-mode (arc-shaped range, speckle, attenuation, TGC)
+- Real-time arbitrary-plane rendering from the 4D model (not fixed pictures); beating, pause/resume, heart-rate change, manual phase
+- Anatomical label ON/OFF, echo / anatomy-section toggle, valve-annulus overlay, valve leaflets (mitral / aortic / tricuspid / pulmonic), chordae and papillary muscles shown in both the echo image and the 3D view (same meshes, any probe pose), in-app benchmark button; the 2D echo keeps working if WebGL2 is unavailable
+- **Phase 3 thorax:** the probe is constrained to the body surface (cannot enter the body; the standard-view buttons move it to a skin pose); ribs / sternum cast acoustic shadows, lungs block the beam, liver / diaphragm / IVC are imaged; 3D layers (body surface / bone / lungs / liver / vessels / heart) toggle individually, cut-away kept
+- Standard views (11): A4C, A2C, A3C, PLAX, PSAX (apex / papillary / mitral / aortic levels), **SC4C via the liver, IVC long axis, IVC-RA junction**. Some views do not hold for all 30 phases with a fixed probe (see docs/THORAX.md)
+
+Keys: `Space` pause/resume, `Q/E` rotate, `Shift+arrows` slide/elevate, `Shift+[ ]` along beam, `1-9`, `0`, `-` standard views, `R` reset, `, .` step phase, `Alt/Option + drag` on the echo image = tilt/fan.
+
+## Tests
+```bash
+./run_tests.sh               # Python (52) + JS (62: engine 15 / structures 27 / thorax 20)
+E2E=1 ./run_tests.sh         # + browser E2E (needs the server running, playwright, Chrome)
+```
+Results, measured-vs-assumed separation and limits: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md), [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/UNRESOLVED.md](docs/UNRESOLVED.md).
+
+## Docs
+[ARCHITECTURE](docs/ARCHITECTURE.md) · [DATA_SOURCES](docs/DATA_SOURCES.md) · [REVIEW_RESPONSE](docs/REVIEW_RESPONSE.md) · [PERFORMANCE](docs/PERFORMANCE.md) · [STRUCTURES](docs/STRUCTURES.md) · [THORAX](docs/THORAX.md) · [UNRESOLVED](docs/UNRESOLVED.md) · [NEXT_PHASE](docs/NEXT_PHASE.md)
+
+## Data and attribution
+Anatomy: **Duke-Heart-4DLabelmaps** (derived from PROMISE-trial CT), CC BY - Dr. W. Paul Segars, Center for Virtual Imaging Trials, Duke University. Cite: Malin EJ et al., *Med Phys* 2025;52(7):e17945, doi:10.1002/mp.17945. The bundle in `app/data/` is a processed derivative (ROI crop, SDF temporal interpolation 10 → 30 phases, 1 mm resampling). Original CT data and intermediates are not in this repository; see [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for how to re-acquire and rebuild.
+
+Thorax (default, case s0999): **TotalSegmentator v2 dataset**, CC BY 4.0 - Wasserthal J et al., *Radiology: Artificial Intelligence* 2023;5(5):e230024 (Zenodo 10047292; code: github.com/wasserth/TotalSegmentator). The `?thorax=synthetic` placeholder contains no data from it.
+
+## Related tools
+- [abdominal-ultrasound-simulator](https://github.com/kariagepompadour/abdominal-ultrasound-simulator) - the author's educational abdominal ultrasound simulator (this project reuses its operation scheme and rendering ideas; separate codebase)
+- [Echosim](https://github.com/peterdoubell/Echosim) - an in-browser echocardiography trainer with a signed-distance-field heart and closed-loop circulation (MIT). Design reference for the valve models (MIT; concepts only, no code copied; attribution kept)
+
+- [TotalSegmentator](https://github.com/wasserth/TotalSegmentator) - automatic CT segmentation (Apache-2.0); its dataset is the intended source of a real thorax here
+
+## Phase 4.1 / Phase 5 (educational, non-diagnostic)
+- Synthetic ECG strip synchronised with the cardiac cycle (not patient data; electrical and mechanical events are not assumed simultaneous), live M-mode from the current probe pose, calipers, LV dimensions / wall thickness / FS, IVC diameter, and Simpson biplane EF (manual tracing preferred; the automatic trace is a labelled reference). The 2-D result is intentionally **not** forced to match the 3-D model reference.
+- Composite anatomical model (Duke heart + CT thorax) and synthetic ECG; **not reviewed by an echocardiography specialist**. Aortic connection is still unresolved and no aortic flow is shown. See `docs/PHASE4_1.md`, `docs/PHASE5.md`, `docs/UNRESOLVED.md`.
+
+## License
+App code: MIT, Copyright (c) 2026 Kariage POMPADOUR Entertainment Corporation. External code and anatomical data keep their own licenses (see above).
+
+## Phase 5.1 (measurement validity, educational)
+Measurement checks now use the 3-D anatomy: IVSd vs LVPWd (septum vs free wall), FS only for a corresponding ED/ES pair, Simpson trace evaluation against the model with located feedback (no auto-correction), A4C/A2C pairing by probe pose and anatomy, a state lock during a measurement, acoustic-path validity (CT-unknown / shadow), and a separate M-mode state. The automatic reference contour is a model-based reference, not clinically verified; **no echocardiography specialist has reviewed it**. 2D-vs-3D volume differences are reported as they are (no correction factor). Details: `docs/PHASE5_1.md`, `docs/PHASE5_1_SIMPSON.md`; open items: `docs/UNRESOLVED.md`.

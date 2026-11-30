@@ -1,0 +1,60 @@
+Cardiac Ultrasound Simulator - test results (Phase 3.2 build, real TotalSegmentator case s0999, 2026-11-29)
+Environment: cloud Linux sandbox, node 22, headless Chrome with SOFTWARE GL (SwiftShader). Real GPU / real device: NOT tested.
+
+python3 -m pytest tests/test_data.py tests/test_thorax.py   -> 57 passed (test_data 38, test_thorax 19)
+node --test tests/engine.test.mjs                            -> 15 passed
+node --test tests/structures.test.mjs                        -> 27 passed
+node --test tests/thorax.test.mjs                            -> 23 passed (16 on the deterministic synthetic thorax + 7 on the shipped real-CT thorax)
+node tests/e2e_browser.mjs (server running)                  -> 64 checks passed, 0 failed (docs/e2e_results.json), run on the shipped real-CT thorax s0999
+node tests/perf_thorax.mjs                                   -> NOT re-run in Phase 3.2 (docs/perf_thorax.json is from the s1404 build; same grid size and engine)
+
+Added / changed in Phase 3.2 (previous Phase 3 results: Python 52, JS 62, E2E 62):
+ - Python +5: ingest aborts when ONE label has a different affine / shape; pre-overwrite per-organ per-phase report, coverage, bridges (soft tissue only), connectivity in the
+   manifest; shipped thorax overlap bounds (any-forbidden union < 6 %, max < 5 %, mean < 4 %; measured 3.6 / 3.1 / 2.4 %); vessel connectivity / FOV / input checks of the shipped
+   manifest; stage-A screening rejects an incomplete case and its score prefers low overlap and good windows.
+ - JS +3: signed-distance probe penetration (2,382 poses; none beyond tolerance, relaxed 2-mm criterion hides nothing); PLAX -> PSAX_AV -> MV -> PM -> AP continuous sweep keeps the
+   probe on the skin with the heart in view; IVC long axis is one continuous vessel in 3-D, in the plane and in the rendered image at all sampled phases. The old "air 2 mm behind the
+   probe" assertion was replaced; the PSAX test now requires >= 20/30 phases for every view except PSAX_MV.
+ - E2E +2: the weak "air within 2 mm" sliding check was replaced by signed-distance checks (11 view buttons + 135 offset poses); body-surface snap failure restores the last good
+   offsets; the banner names the real CT case (and is not labelled "placeholder").
+
+Notes / not covered:
+ - The synthetic thorax (app/data_synthetic_thorax, ?thorax=synthetic) is the deterministic reference for most thorax tests; s1404 (?thorax=s1404) is kept for comparison.
+ - The real-CT thorax tests check provenance/labelling, skin contact of the stored poses, stored-vs-fresh view statistics, registration quality bounds (before overwrite), vessel
+   continuity, probe penetration, the PLAX -> PSAX sweep and the IVC image. They do NOT assert 30/30 for every view: PSAX_AV 23, PSAX_MV 15, PSAX_PM 29, PLAX 29 are documented.
+ - The ingest pipeline is also tested on a fabricated TotalSegmentator-style case (single `heart` class), the fetcher on a mock zip and mock HTTP Range server, the ranking on a mock zip.
+ - Case selection (102-case screening, 13-case detailed evaluation) was run on the real zip; its raw results are in experiments/phase3_2/ (they are not unit tests).
+ - No test of 3D on a real GPU. No specialist review. Only ONE real CT case is shipped (13 were evaluated in detail).
+
+=== Phase 3.3 / Phase 4 (2026-11-29) ===
+Python (tests/test_data.py + tests/test_thorax.py): 59 passed
+JS: engine 15, structures 27, thorax 23, phase33 13  -> 78 passed, 0 failed
+E2E browser (tests/e2e_browser.mjs, SwiftShader): 64 PASS / 0 FAIL  (log: experiments/phase3_3/e2e_browser.log)
+E2E real-UI PLAX->PSAX sweep (tests/e2e_sweep.mjs): 17 PASS / 0 FAIL
+Fix found by E2E: the main grid's 1fr column oscillated between two widths (3D canvas <-> scan panel feedback) so buttons were never "stable";
+  now minmax(0,1fr).
+Not tested: real-GPU performance; specialist review.
+
+
+== Phase 4.1 / Phase 5 (2026-11-29) ==
+Python: 59 passed
+JS: engine 15, phase33 18, phase41 5, phase5 21, structures 27, thorax 23 (all pass)
+Browser E2E (existing): 64/64 PASS; continuous scan E2E: 17/17 PASS
+Phase 5 browser E2E (tests/e2e_phase5.mjs): 46/46 PASS
+Performance (software GL): M-mode 300 columns ~2.6 s, rAF ~23 fps while playing; real GPU not measured.
+
+
+== Phase 5.1 (2026-11-29) ==
+JS unit: engine 15, phase33 18, phase41 5, phase5 21, phase5_1 17, structures 27, thorax 23 (all pass)
+Python: 59 passed
+E2E (headless Chrome, SwiftShader): e2e_browser 64, e2e_sweep 17/17, e2e_phase5 46/46, e2e_phase5_1 34/34
+Phase 5.1 negative tests: IVSd/LVPWd swap, FS level/plane/direction mismatch, Simpson trace shifted/inflated/shrunk/partial, A4C-in-A2C-slot, ED trace in ES slot, state-lock aborts (probe, phase, resume, thorax model, standard view, probe off body), unknown region between valid end points, M-mode state separation, high-rate ECG warning.
+Note: e2e_browser (64) was last run before the final measure2.js tolerance changes (boundary shadow 20 %, annulus-plane 10 mm); it does not exercise Simpson traces.
+
+== Phase 5.1 round 2 (A1-A8, 2026-11-30) ==
+JS unit: engine 15, phase33 18, phase41 5, phase5 21, phase5_1 22, structures 27, thorax 23 (131, all pass)
+E2E: e2e_phase5_1 43/43, e2e_phase5 46/46, e2e_sweep 17/17, e2e_browser 64 (no FAIL)
+Python tests were not re-run in this round (no Python change).
+Data kit for Codex: codex_data_kit.tar.gz (runtime data, raw Duke pm0008, registration, preprocess scripts); see its README_CODEX_DATA.md.
+A4C/A2C presets replaced by Codex C8 acoustic windows (Phase 5.1c); full regression 0 FAIL.
+Phase 5.1c: A3C/PLAX/SC4C acoustic windows adopted (Codex C8_remaining); PSAX_AP rejected; full regression 0 FAIL (unit 131, e2e 43/46/17/64).
