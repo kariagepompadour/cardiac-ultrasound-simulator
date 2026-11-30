@@ -3,7 +3,7 @@
 // same pairing (QR + 6-digit confirmation code approved on the PC). The relay is app/relay.py (needs app/serve.py).
 // NOT checked on a real phone yet: axis directions may be reversed (the PC dialog has "reverse" switches for that).
 
-import { motionGuideHtml, motionPanelHtml, setLiveAngles } from './motionguide.js';
+import { motionGuideHtml, setLiveAngles } from './motionguide.js';
 
 const TXT = {
   ja: {
@@ -29,7 +29,7 @@ const TXT = {
     zNoSensor: 'センサー開始待ち', zTemp: 'タップで基準を決めて開始', zRef: '操作中（基準からの相対角）',
     tele: '基準から',
     guideSum: '📖 スマホの動かし方（図）を見る',
-    liveTitle: '📱 スマホの動き（リアルタイム）左：スマホ／右：PCのプローブ　※タイトルをつかんで移動できます',
+    liveTitle: '📱 スマホの動き（リアルタイム）※タイトルをつかんで移動できます',
     mGuide: '📖 動かし方の図を見る', mGuideClose: '閉じる',
   },
   en: {
@@ -55,7 +55,7 @@ const TXT = {
     zNoSensor: 'Waiting for sensors', zTemp: 'Tap to set the reference and start', zRef: 'Active (relative to the reference)',
     tele: 'From reference',
     guideSum: '📖 How to move the phone (diagrams)',
-    liveTitle: '📱 Phone motion (live) left: phone / right: PC probe — drag this title to move',
+    liveTitle: '📱 Phone motion (live) — drag this title to move',
     mGuide: '📖 Show the motion diagrams', mGuideClose: 'Close',
   },
 };
@@ -125,10 +125,12 @@ export function initPhoneProbe(ctx) {
   btnClose.onclick = closeDlg;
 
   // ---- live panel (bottom of the page while a phone is connected): drawings follow the phone in real time
-  const live = el('div', { style: 'display:none;position:fixed;right:12px;bottom:8px;z-index:8;width:min(560px,96vw);background:rgba(29,32,41,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px 4px' });
+  const live = el('div', { style: 'display:none;position:fixed;right:12px;bottom:8px;z-index:8;width:min(330px,94vw);background:rgba(29,32,41,.94);border:1px solid var(--line);border-radius:10px;padding:6px 10px 4px' });
   const liveTitle = el('div', { className: 'hint', style: 'text-align:left;margin:0 28px 2px 0;font-weight:700;cursor:move;touch-action:none;user-select:none' });
   const liveX = el('button', { text: '✕', style: 'position:absolute;top:4px;right:6px;padding:0 8px' });
-  const liveBody = el('div', {});
+  const liveCv = el('canvas', { width: 290, height: 200, style: 'width:100%;display:block;background:#090c10;border:1px solid #21262d;border-radius:4px' });
+  const liveBody = el('div', {}, [liveCv]);
+  if (S.beam) S.beam.addMirror(liveCv);   // the same beam schematic as in the left column, kept in view while the phone is connected
   live.append(liveTitle, liveX, liveBody); document.body.append(live);
   liveX.onclick = () => { live.style.display = 'none'; };
   // drag the panel by its title so that it never has to cover what the user is looking at
@@ -141,7 +143,7 @@ export function initPhoneProbe(ctx) {
 
   const hdrBtn = $('btnPhone');
   function labels() {
-    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideSum.textContent = tx('guideSum'); liveTitle.textContent = tx('liveTitle'); liveBody.innerHTML = motionPanelHtml(getLang()); guideBody.innerHTML = motionGuideHtml(getLang());
+    $('phoneTitle').textContent = tx('title'); descEl.textContent = tx('desc'); howEl.textContent = tx('how'); noteEl.textContent = tx('note'); guideSum.textContent = tx('guideSum'); liveTitle.textContent = tx('liveTitle'); guideBody.innerHTML = motionGuideHtml(getLang());
     $('phoneReqTxt').textContent = tx('request'); btnApprove.textContent = tx('approve'); btnReject.textContent = tx('reject');
     btnReset.textContent = tx('reset'); btnClose.textContent = tx('closeBtn'); invLabel.textContent = tx('invert');
     invBoxes.rot.sp.textContent = tx('invRot'); invBoxes.tilt.sp.textContent = tx('invTilt'); invBoxes.fan.sp.textContent = tx('invFan');
@@ -289,6 +291,8 @@ export function startMobileProbe() {
     el('div', { style: 'display:flex;justify-content:space-between;align-items:center' }, [el('b', { text: tx('mTitle'), style: 'color:#58a6ff' }), statusEl]),
     startBtn, guideBtn, codeEl, el('div', { style: 'flex:1;display:flex;flex-direction:column;gap:10px' }, [zTop, zBot]), zeroEl, teleEl]);
   document.body.append(root);
+  // the red dot of the PC schematic: bottom-left corner of the phone screen (phone held facing you)
+  document.body.append(el('div', { style: 'position:fixed;left:6px;bottom:calc(6px + env(safe-area-inset-bottom));width:20px;height:20px;border-radius:50%;background:#ff3b30;border:2px solid #fff;pointer-events:none;z-index:5' }));
   const fail = (msg) => { statusEl.textContent = msg; statusEl.style.color = '#f85149'; };
   if (!web.sid || !web.token) { fail(tx('mNoQR')); startBtn.disabled = true; return; }
 
