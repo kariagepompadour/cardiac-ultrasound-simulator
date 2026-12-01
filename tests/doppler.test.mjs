@@ -115,11 +115,15 @@ test('drawDoppler paints colour only where velocity exists and keeps bright tiss
 // ---------------------------------------------------------------- jet model (the one the app uses)
 const jet = new JetFlowModel(vol, flow);
 
+test('jet model: blood labels only - papillary muscle (11) belongs to the LV volume but never carries a jet velocity', () => {
+  for (const p of [13, 14, 15, 17, 28]) { const f = jet.field(p); for (let q = 0; q < f.n; q++) assert.notEqual(vol.data[p * vol.stride + f.idx[q]], 11); }
+});
+
 test('jet model: diastolic inflow only - no colour in systole / isovolumic phases, both jets present in early filling', () => {
   for (let p = 1; p <= 12; p++) assert.equal(jet.field(p).n, 0, `phase ${p}`);          // MVC 0.83 % .. MVO 43.3 %: nothing drawn (no systolic outflow colour)
   const f = jet.field(15); assert.ok(f.n > 10000);
   const ids = new Set(f.jet); assert.ok(ids.has(1) && ids.has(2));
-  for (let q = 0; q < f.n; q += 11) { const l = vol.data[15 * vol.stride + f.idx[q]]; assert.ok(f.jet[q] === 1 ? (l === 1 || l === 11) : l === 2, `voxel label ${l} for jet ${f.jet[q]}`); }
+  for (let q = 0; q < f.n; q += 11) { const l = vol.data[15 * vol.stride + f.idx[q]]; assert.ok(f.jet[q] === 1 ? l === 1 : l === 2, `voxel label ${l} for jet ${f.jet[q]}`); }
 });
 
 test('jet model: orifice speed = flow / effective area; the radial profile integrates to the orifice flow (flux conserved until the front)', () => {
@@ -157,4 +161,53 @@ test('overlapFraction / flow-table events: tricuspid table is nonzero only in th
   const dt = flow.reference_rr_s / 30; let vin = 0; flow.tricuspid.q_tv.forEach((q, p) => { vin += q * dt * overlapFraction(p * 100 / 30, (p + 1) * 100 / 30, ev.TVO, ev.TVC); });
   const rv = flow.tricuspid.rv_volume_ml; let inc = 0; for (let p = 0; p < 30; p++) inc += Math.max(0, rv[(p + 1) % 30] - rv[p]);
   assert.ok(Math.abs(vin - inc) < 0.01, `${vin} vs ${inc}`);                           // the whole RV volume increase passes the tricuspid valve
+});
+
+// ---------------------------------------------------------------- review follow-ups (ChatGPT review, 2026-12-01)
+test('valve gates follow the CONTINUOUS phase: a valve is shown only after its opening time (MVO 43.33 %, TVO 44.83 %) and not after closing', () => {
+  assert.deepEqual(jet.gatesAt(41.67), [false, false]);                     // frame p13 would be picked by rounding, but the valve is still closed
+  assert.deepEqual(jet.gatesAt(44.0), [true, false]);
+  assert.deepEqual(jet.gatesAt(45.0), [true, true]);
+  assert.deepEqual(jet.gatesAt(1.5), [false, true]);                         // mitral closed at 0.83 %, tricuspid at 2.33 %
+  assert.deepEqual(jet.gatesAt(3.0), [false, false]);
+  const g = sectorGeometry({ depth: 160, halfDeg: 45, nLines: 96, ds: 1.0 }), V = manifest.views.A4C, pose = makePose(V.p, V.e1, V.d), cnt = (a) => a.reduce((n, x) => n + (x !== 0), 0);
+  assert.equal(cnt(jet.scan(13, pose, g, null, [false, false])), 0);
+  const both = cnt(jet.scan(13, pose, g, null, [true, true])), mv = cnt(jet.scan(13, pose, g, null, [true, false])), tv = cnt(jet.scan(13, pose, g, null, [false, true]));
+  assert.ok(tv > 0 && mv > 0 && both === mv + tv, `p13 (partly open tricuspid): both ${both} mv ${mv} tv ${tv}`);
+});
+
+test('partly open interval: the tricuspid flow of interval p13 (valve opens at 44.83 %) is shown and feeds the jet front of the next interval', () => {
+  const T = jet.jets[1]; assert.ok(T.frac[13] > 0.5 && T.frac[13] < 0.6, `open fraction ${T.frac[13]}`);
+  assert.ok(jet.jetState(1, 13).active && Math.abs(jet.jetState(1, 13).U0 - 319.34 * 100 / 800) < 0.1);
+  assert.ok(T.vcum[13] > 0 && T.vcum[14] > T.vcum[13], 'front accumulates from the first partly open interval');
+  // open interval volume enters the front: V_eff after p13 = Q*tau*(1-exp(-h/tau))
+  const h = (flow.reference_rr_s / 30) * T.frac[13], q = T.q[13], tau = jet.cfg.tauS, mid = q * tau * (1 - Math.exp(-0.5 * h / tau));
+  assert.ok(Math.abs(T.vcum[13] - mid) < 1e-9);
+});
+
+test('acoustic shadow: the same velocity gives colour in a good window and none (or a dimmer colour) when the transmission is low', () => {
+  assert.notEqual(dopplerColor(40, { nyquist: 60, strength: 1 }), null);
+  assert.equal(dopplerColor(40, { nyquist: 60, strength: 0.02 }), null);
+  const lit = dopplerColor(40, { nyquist: 60, strength: 1 }), dim = dopplerColor(40, { nyquist: 60, strength: 0.6 });
+  assert.ok(dim[0] < lit[0]);
+  const g = sectorGeometry({ depth: 150, halfDeg: 30, nLines: 64, ds: 1.0 }), conv = new ScanConverter(200, 160, g);
+  const los = new Float32Array(g.nLines * g.nS).fill(0); for (let i = 0; i < 50; i++) los[10 * g.nS + 60 + i] = 40;
+  const mk = () => { const o = new Uint8ClampedArray(200 * 160 * 4).fill(30); for (let i = 3; i < o.length; i += 4) o[i] = 255; return o; };
+  const lit2 = drawDoppler(conv, los, g, mk(), { nyquist: 60, strength: new Float32Array(los.length).fill(1) });
+  const shadow = drawDoppler(conv, los, g, mk(), { nyquist: 60, strength: new Float32Array(los.length).fill(0.01) });
+  assert.ok(lit2 > 0 && shadow === 0);
+});
+
+test('colour bar and image share one velocity->colour mapping: low speeds are darker than high ones at the same gain', () => {
+  const lo = dopplerColor(10, { nyquist: 60, gainDb: 0 }), hi = dopplerColor(55, { nyquist: 60, gainDb: 0 });
+  assert.ok(hi[0] > lo[0] + 60, `${lo} vs ${hi}`);
+  assert.equal(dopplerColor(0.06, { nyquist: 60, gainDb: 0 }), null);          // not forced to full intensity as with a fixed +60 dB bar
+});
+
+test('displayed jet field does NOT conserve flux (clipped to the cavity / front / floor): only the analytic profile does - documented, measured here', () => {
+  const f = jet.field(14), { nx, ny, h } = vol, a = jet.jets[0].axes[14], c = jet.jets[0].centroid[14], o = [c[0] + a[0] * jet.cfg.originMm, c[1] + a[1] * jet.cfg.originMm, c[2] + a[2] * jet.cfg.originMm];
+  let flux = 0; for (let q = 0; q < f.n; q++) { if (f.jet[q] !== 1) continue; const k = f.idx[q], i = k % nx, j = ((k / nx) | 0) % ny, z = (k / (nx * ny)) | 0;
+    const s = (vol.ox + i * h - o[0]) * a[0] + (vol.oy + j * h - o[1]) * a[1] + (vol.oz + z * h - o[2]) * a[2]; if (s >= 0 && s < 1) flux += f.v[q]; }
+  const q = flux * h * h / 100;                                                        // cm/s * mm^2 -> mL/s through the 1 mm slab
+  assert.ok(q > 0.3 * jet.jets[0].q[14] && q < 0.9 * jet.jets[0].q[14], `displayed flux through the first mm: ${q.toFixed(0)} of ${jet.jets[0].q[14].toFixed(0)} mL/s`);
 });

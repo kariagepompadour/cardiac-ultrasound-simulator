@@ -24,8 +24,8 @@ export function wrapVelocity(v, nyquist, shift = 0) {
 }
 
 /** Colour of one velocity (cm/s, + = toward the probe).  Returns null when nothing is drawn (below the gain-scaled 2 cm/s floor). */
-export function dopplerColor(v, { nyquist = 60, shift = 0, gainDb = 0 } = {}) {
-  const w = wrapVelocity(v, nyquist, shift), sig = Math.abs(w) * Math.pow(10, gainDb / 20);
+export function dopplerColor(v, { nyquist = 60, shift = 0, gainDb = 0, strength = 1 } = {}) {   // strength (0..1): acoustic transmission at the sample (rib / lung shadow); scales the signal, never the velocity
+  const w = wrapVelocity(v, nyquist, shift), sig = Math.abs(w) * Math.pow(10, gainDb / 20) * strength;
   if (sig < 2) return null;
   const I = Math.min(1, sig / nyquist);
   return w > 0 ? [Math.round(90 + 165 * I), Math.round(15 + 110 * I * I), 15]           // BART: red toward the probe
@@ -128,7 +128,7 @@ export class DopplerModel {
 }
 
 /** Paint colour-flow pixels over an already drawn B-mode RGBA buffer.  priority: B-mode grey above this level keeps the tissue pixel (leaflets / walls). */
-export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0, gainDb = 0, priority = 120 } = {}) {
+export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0, gainDb = 0, priority = 120, strength = null } = {}) {   // strength: optional per-sample transmission (scan.gain, same layout as los)
   const { W, H } = conv, nS = scanDims.nS, nL = scanDims.nLines;
   let painted = 0;
   for (let idx = 0; idx < W * H; idx++) {
@@ -136,7 +136,7 @@ export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0,
     const l = Math.min(nL - 1, Math.max(0, Math.round(conv.lineF[idx]))), s = Math.min(nS - 1, Math.max(0, Math.round(conv.sampF[idx])));
     const v = los[l * nS + s]; if (v === 0) continue;
     const o = idx * 4; if (out[o] > priority) continue;
-    const c = dopplerColor(v, { nyquist, shift, gainDb }); if (!c) continue;
+    const c = dopplerColor(v, { nyquist, shift, gainDb, strength: strength ? Math.min(1, strength[l * nS + s]) : 1 }); if (!c) continue;
     out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; painted++;
   }
   return painted;
@@ -148,7 +148,7 @@ export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0,
 // valve gating from the manifest events.  The SHAPE is illustrative (not CFD): a Gaussian jet core leaves the annulus along the
 // ventricular long axis with a flat-topped radial profile exp(-(rho/R)^4) (R = sqrt(A0/(0.886 pi)): about 27 mm wide for the mitral jet),
 // widens slowly, conserves its flux Q = U0 * 0.886 pi R^2 (until the front), and its rounded front advances with the recent inflow
-// (L = 0.8 * V_eff / A0, V_eff = inflow with a 0.1 s leak, so the early-filling jet reaches about mid-ventricle and the atrial-kick jet is shorter).  Outside the jet the cavity stays
+// (L = 0.9 * V_eff / A0, V_eff = inflow with a 0.1 s leak, so the early-filling jet reaches about mid-ventricle and the atrial-kick jet is shorter).  Outside the jet the cavity stays
 // dark (no colour).  No systolic flow is drawn: the LV outflow tract is not in the A4C plane and the aorta is not connected in this data.
 // Aliasing at the Nyquist limit then produces the usual mosaic where the core is fast.
 // ----------------------------------------------------------------------------------------------------------------
@@ -165,11 +165,12 @@ export class JetFlowModel {
     if (flow.n_phases !== vol.nphase) throw new Error(`flow model: ${flow.n_phases} phases != volume ${vol.nphase}`);
     if (flow.data_sha256 && vol.manifest.data_sha256 && flow.data_sha256 !== vol.manifest.data_sha256) throw new Error('flow model: built for a different label bundle (data_sha256 mismatch)');
     this.vol = vol; this.flow = flow; const n = flow.n_phases, rr = flow.reference_rr_s, dt = rr / n, V = vol.manifest.valves;
-    this.cfg = { a0Mitral: opts.a0Mitral ?? 500, a0Tricuspid: opts.a0Tricuspid ?? 800, spread: opts.spread ?? 0.1, lengthGain: opts.lengthGain ?? 0.8, tauS: opts.tauS ?? 0.1, frontCurve: opts.frontCurve ?? 0.75, originMm: opts.originMm ?? 3, minLenMm: 10, taperFrom: 0.6 };
+    this.cfg = { a0Mitral: opts.a0Mitral ?? 500, a0Tricuspid: opts.a0Tricuspid ?? 800, spread: opts.spread ?? 0.1, lengthGain: opts.lengthGain ?? 0.9, tauS: opts.tauS ?? 0.1, frontCurve: opts.frontCurve ?? 0.75, originMm: opts.originMm ?? 3, minLenMm: 10, taperFrom: 0.6 };
     const mk = (name, a0, q, ev, centroid, apex, labels, lenMax) => {
       const open = [], frac = []; for (let p = 0; p < n; p++) { open.push(isOpenAt(p * 100 / n, ev[0], ev[1])); frac.push(overlapFraction(p * 100 / n, (p + 1) * 100 / n, ev[0], ev[1])); }
-      const vcum = new Array(n).fill(0); let start = -1; for (let p = 0; p < n; p++) if (open[p] && !open[(p + n - 1) % n]) start = p;
-      if (start >= 0) { let acc = 0; const tau = this.cfg.tauS; for (let k = 0; k < n; k++) { const p = (start + k) % n; if (!open[p]) { acc = 0; continue; } vcum[p] = acc * Math.exp(-0.5 * dt / tau) + 0.5 * q[p] * dt * frac[p]; acc = acc * Math.exp(-dt / tau) + q[p] * dt * frac[p]; } }
+      // effective inflow volume behind the front: constant open-rate flow within each (possibly partial) open interval with a first-order leak (time constant tauS)
+      const vcum = new Array(n).fill(0); let start = -1; for (let p = 0; p < n; p++) if (frac[p] > 1e-9 && !(frac[(p + n - 1) % n] > 1e-9)) start = p;
+      if (start >= 0) { let acc = 0; const tau = this.cfg.tauS; for (let k = 0; k < n; k++) { const p = (start + k) % n; if (!(frac[p] > 1e-9)) { acc = 0; continue; } const h = dt * frac[p], a = Math.exp(-h / tau), m = Math.exp(-0.5 * h / tau); vcum[p] = acc * m + q[p] * tau * (1 - m); acc = acc * a + q[p] * tau * (1 - a); } }
       const axes = centroid.map((c) => unit3([apex[0] - c[0], apex[1] - c[1], apex[2] - c[2]]));
       return { name, a0, q, open, frac, vcum, axes, centroid, labels, lenMax, r0: Math.sqrt(a0 / (0.886 * Math.PI)) };
     };
@@ -181,9 +182,11 @@ export class JetFlowModel {
     ];
     this.cache = new Array(n).fill(null); this.dense = null; this.denseId = null; this.loaded = -1; this._touched = null;
   }
+  /** Valve state at the continuous phase (% R-R): [mitral open, tricuspid open]. */
+  gatesAt(phasePct) { const ev = this.flow.events_pct_rr, tv = this.flow.tricuspid.events_pct_rr; return [isOpenAt(phasePct, ev.MVO, ev.MVC), isOpenAt(phasePct, tv.TVO, tv.TVC)]; }
   /** Jet front length (mm) and orifice peak speed (cm/s) of jet j at phase p. */
   jetState(j, p) {
-    const J = this.jets[j]; if (!J.open[p] || J.q[p] <= 0) return { active: false, L: 0, U0: 0 };
+    const J = this.jets[j]; if (!(J.frac[p] > 1e-9) || J.q[p] <= 0) return { active: false, L: 0, U0: 0 };       // the open-rate flow of a partly open interval is shown, gated at run time by the continuous phase (gatesAt)
     const L = Math.min(J.lenMax, Math.max(this.cfg.minLenMm, this.cfg.lengthGain * J.vcum[p] * 1000 / J.a0));
     return { active: true, L, U0: J.q[p] * 100 / J.a0 };
   }
@@ -204,7 +207,7 @@ export class JetFlowModel {
       for (let k = 0; k < nz; k++) { const z = oz + k * h;
         for (let j = 0; j < ny; j++) { const y = oy + j * h, row = off + (k * ny + j) * nx;
           for (let i = 0; i < nx; i++) {
-            const l = data[row + i]; if (l !== 1 && l !== 11 && l !== 2) continue;
+            const l = data[row + i]; if (l !== 1 && l !== 2) continue;        // blood only: label 11 (papillary muscle) belongs to the LV volume but carries no flow
             const jj = l === 2 ? 1 : 0; if (!st[jj].active) continue;
             const { a, o } = ctx[jj], x = ox + i * h - o[0], yy = y - o[1], zz = z - o[2], s = x * a[0] + yy * a[1] + zz * a[2];
             if (s < 0 || s > st[jj].L) continue;
@@ -226,9 +229,9 @@ export class JetFlowModel {
     this._touched = f; this.loaded = p;
   }
   /** Line-of-sight velocity (cm/s, + = toward the probe) per polar sample; each jet has its own flow axis. */
-  scan(p, pose, g, out) {
+  scan(p, pose, g, out, gates = [true, true]) {
     const vol = this.vol, n = g.nLines * g.nS; if (!out || out.length !== n) out = new Float32Array(n); else out.fill(0);
-    const f = this.field(p); if (!f.n) return out; this.load(p);
+    const f = this.field(p); if (!f.n || !(gates[0] || gates[1])) return out; this.load(p);
     const dense = this.dense, did = this.denseId, { nx, ny, nz, h, ox, oy, oz } = vol, inv = 1 / h, d = pose.d, e1 = pose.e1, pp = pose.p, ax = [this.jets[0].axes[p], this.jets[1].axes[p]];
     for (let li = 0; li < g.nLines; li++) {
       const dx = d[0] * g.cs[li] + e1[0] * g.sn[li], dy = d[1] * g.cs[li] + e1[1] * g.sn[li], dz = d[2] * g.cs[li] + e1[2] * g.sn[li], row = li * g.nS;
@@ -237,7 +240,7 @@ export class JetFlowModel {
         const r = (si + 1) * g.ds;
         const i = Math.round((pp[0] + dx * r - ox) * inv), j = Math.round((pp[1] + dy * r - oy) * inv), k = Math.round((pp[2] + dz * r - oz) * inv);
         if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) continue;
-        const o = (k * ny + j) * nx + i, v = dense[o]; if (v !== 0) out[row + si] = v * toward[did[o] - 1];
+        const o = (k * ny + j) * nx + i, v = dense[o]; if (v !== 0 && gates[did[o] - 1]) out[row + si] = v * toward[did[o] - 1];
       }
     }
     return out;

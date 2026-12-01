@@ -12,6 +12,6 @@ for (const p of (ph.length ? ph.map(Number) : [2, 6, 10, 14, 16, 22, 28])) {
   st.update(p / vol.nphase);
   const scan = eng.render(p, pose, g, { speckle: true, bg: true, structs: st }), img = new Uint8ClampedArray(W * H * 4);
   conv.drawEcho(scan, img, { gainDb: -4, dr: 48 });
-  const los = dop.scan(p, pose, g), n = drawDoppler(conv, los, g, img, { nyquist: 60, shift: 0, gainDb: 0 });
+  const los = dop.scan(p, pose, g), n = drawDoppler(conv, los, g, img, { nyquist: 60, shift: 0, gainDb: 0, strength: scan.gain });
   writePNG(path.join(out, `dop_${view}_p${String(p).padStart(2, '0')}.png`), W, H, img); console.log(view, 'p' + p, 'coloured px', n);
 }

@@ -24,7 +24,7 @@ const TXT = {
     helpBtn: '操作', echoHint: '走査像：Alt(Option)＋ドラッグでチルト／ファン（スマホは1本指ドラッグ）。詳しくは右上の「操作」。',
     keys: 'キー：↑↓ チルト ・ ←→ ファン ・ Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
     dop: 'カラードップラー（模式）', dopNy: 'ナイキスト', dopBase: '基線', dopGain: 'カラーゲイン', dopUnavail: 'カラードップラー用の流れデータ(flow_model.json)を読み込めませんでした：', dopToward: 'プローブに向かう', dopAway: 'プローブから遠ざかる',
-    dopNote: 'カラードップラーは【模式的な流れ】です（実測ではありません）。拡張期の僧帽弁流入と三尖弁流入だけを、弁輪から心尖に向かうジェットとして描きます（流量は心室ラベルの容積変化と弁の開閉タイミング由来。ジェットの形は説明用の仮定）。収縮期の駆出・弁逆流・狭窄・心室内の渦・左房側の流れは表現していません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返し、弁口付近でモザイクになります。専門医による妥当性確認は未実施です。',
+    dopNote: 'カラードップラーは【模式的な流れ】です（実測ではありません）。拡張期の僧帽弁流入と三尖弁流入だけを、弁輪から心尖に向かうジェットとして描きます（流量は心室ラベルの容積変化と弁の開閉タイミング由来。ジェットの形は説明用の仮定）。収縮期の駆出・弁逆流・狭窄・心室内の渦・左房側の流れは表現していません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返し、弁口付近でモザイクになります。流速・ジェットの長さは75 bpm換算で、心拍数を変えても cm/s は変わりません（再生時間だけが変わります）。肋骨・肺の音響陰影の中では色が弱くなります。専門医による妥当性確認は未実施です。',
     loading: '読み込み中…', load_manifest: 'manifest を読み込み中', load_labels: '4Dラベルをダウンロード中', load_decode: '展開中', load_verify: '整合性を検証中',
     errload: 'データの読み込みに失敗しました：', errfile: 'このページはローカルサーバー経由で開いてください（例：python3 serve.py → http://127.0.0.1:8000/）。',
     retry: '再試行', frame: 'フレーム', of: '/', beat_paused: '停止中', mmUnit: 'mm',
@@ -49,7 +49,7 @@ const TXT = {
     helpBtn: 'Controls', echoHint: 'Scan image: Alt(Option)+drag = tilt/fan (touch: one-finger drag). See "Controls" at the top right.',
     keys: 'Keys: ↑↓ tilt · ←→ fan · Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
     dop: 'Colour Doppler (schematic)', dopNy: 'Nyquist', dopBase: 'Baseline', dopGain: 'Colour gain', dopUnavail: 'Could not load the flow table for colour Doppler (flow_model.json): ', dopToward: 'toward the probe', dopAway: 'away from the probe',
-    dopNote: 'Colour Doppler is a SCHEMATIC flow (not measured). Only diastolic mitral and tricuspid inflow are drawn, as jets running from the annulus toward the apex (flow rates come from the ventricular label volumes and the valve timing; the jet shape is an illustrative assumption). Systolic ejection, regurgitation, stenosis, intraventricular vortices and atrial-side flow are not modelled. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit, giving a mosaic near the orifice. Not yet reviewed by a cardiac-echo specialist.',
+    dopNote: 'Colour Doppler is a SCHEMATIC flow (not measured). Only diastolic mitral and tricuspid inflow are drawn, as jets running from the annulus toward the apex (flow rates come from the ventricular label volumes and the valve timing; the jet shape is an illustrative assumption). Systolic ejection, regurgitation, stenosis, intraventricular vortices and atrial-side flow are not modelled. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit, giving a mosaic near the orifice. Speeds and jet lengths are for 75 bpm: changing the heart rate changes only the playback time, not the cm/s. Colour fades inside rib / lung acoustic shadows. Not yet reviewed by a cardiac-echo specialist.',
     loading: 'Loading…', load_manifest: 'Loading manifest', load_labels: 'Downloading 4D labels', load_decode: 'Decompressing', load_verify: 'Verifying integrity',
     errload: 'Failed to load data: ', errfile: 'Open this page through a local server (e.g. python3 serve.py → http://127.0.0.1:8000/).',
     retry: 'Retry', frame: 'frame', of: '/', beat_paused: 'paused', mmUnit: 'mm',
@@ -212,7 +212,11 @@ function renderFrame() {
   const wantEcho = S.mode !== 'ana', wantAna = S.mode !== 'echo';
   if (wantEcho) {
     S.conv.drawEcho(scan, S.imgE.data, { gainDb: -4 + S.gain, dr: S.dr });
-    if (S.dop.on && S.dop.model) { S.dop.buf = S.dop.model.scan(idx, pose, S.geom, S.dop.buf); S.dop.painted = drawDoppler(S.conv, S.dop.buf, S.geom, S.imgE.data, { nyquist: S.dop.ny, shift: S.dop.base, gainDb: S.dop.gain }); }
+    if (S.dop.on && S.dop.model) {                 // flow interval = the one containing the continuous phase; valve gates from the continuous phase (anatomy uses the nearest frame)
+      const nph = A.vol.nphase, di = Math.min(nph - 1, Math.floor(phi * nph + 1e-9)), gates = S.dop.model.gatesAt(phi * 100);
+      S.dop.buf = S.dop.model.scan(di, pose, S.geom, S.dop.buf, gates);
+      S.dop.painted = drawDoppler(S.conv, S.dop.buf, S.geom, S.imgE.data, { nyquist: S.dop.ny, shift: S.dop.base, gainDb: S.dop.gain, strength: scan.gain });
+    }
     $('cEcho').getContext('2d').putImageData(S.imgE, 0, 0);
   }
   if (wantAna) { S.conv.drawAnatomy(scan, S.imgA.data); $('cAna').getContext('2d').putImageData(S.imgA, 0, 0); }
@@ -266,7 +270,7 @@ function drawOverlays(scan, pose, idx) {
     }
     if (ovId === 'oEcho' && S.dop.on && S.dop.model) {         // colour bar (BART, Nyquist window) + schematic notice
       const bx = ov.width - 26, by = 22, bh = 110, N = S.dop.ny, sh = S.dop.base;
-      for (let y = 0; y < bh; y++) { const v = sh + N - (y + 0.5) / bh * 2 * N, c = dopplerColor(v, { nyquist: N, shift: sh, gainDb: 60 }); ctx.fillStyle = c ? `rgb(${c[0]},${c[1]},${c[2]})` : '#000'; ctx.fillRect(bx, by + y, 12, 1); }
+      for (let y = 0; y < bh; y++) { const v = sh + N - (y + 0.5) / bh * 2 * N, c = dopplerColor(v, { nyquist: N, shift: sh, gainDb: S.dop.gain }); ctx.fillStyle = c ? `rgb(${c[0]},${c[1]},${c[2]})` : '#000'; ctx.fillRect(bx, by + y, 12, 1); }
       ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.strokeRect(bx - 0.5, by - 0.5, 13, bh + 1);
       ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
       ctx.fillText(`+${sh + N}`, bx - 3, by + 8); ctx.fillText(String(sh - N), bx - 3, by + bh); ctx.fillText('cm/s', bx + 12, by - 8);

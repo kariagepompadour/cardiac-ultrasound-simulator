@@ -31,7 +31,7 @@ The PC page can pair with a smartphone and use its orientation sensor as the pro
 
 ## Tests
 ```bash
-./run_tests.sh               # Python (52) + JS (76 of 79 pass: engine 15 / structures 27 / thorax 20 / doppler 14; 3 known mitral-related failures, see docs/UNRESOLVED.md)
+./run_tests.sh               # Python (52) + JS (82 of 85 pass: engine 15 / structures 27 / thorax 20 / doppler 20; 3 known mitral-related failures, see docs/UNRESOLVED.md)
 E2E=1 ./run_tests.sh         # + browser E2E (needs the server running, playwright, Chrome)
 ```
 Results, measured-vs-assumed separation and limits: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md), [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/UNRESOLVED.md](docs/UNRESOLVED.md).

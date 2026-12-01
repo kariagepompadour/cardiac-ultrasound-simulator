@@ -85,6 +85,7 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 
 ## カラードップラー（2026-12-01） / Colour Doppler
 - 模式的な流れ（拡張期の僧帽弁・三尖弁流入のジェット。収縮期は色なし）を実装（`app/js/doppler.js`、`docs/DOPPLER.md`）。**実機（スマホ・実GPU）・専門医による確認は未実施**。
-- 単体テストは JS 79件中76件通過（既知の僧帽弁関連3件は変わらず）。`tests/doppler.test.mjs` は Python 参照実装（`preprocess/flow_model/c9c_reproduce.py`）の数値と一致を確認。
+- 単体テストは JS 85件中82件通過（既知の僧帽弁関連3件は変わらず）。`tests/doppler.test.mjs` は Python 参照実装（`preprocess/flow_model/c9c_reproduce.py`）の数値と一致を確認。
+- ChatGPT によるレビュー（2026-12-01）：流量表は独立再計算と一致。指摘のうち、開弁境界の時刻（連続位相で判定・部分開放区間の流量を表示）、乳頭筋ラベル11への色、音響陰影、カラーバーの階調は修正済み。画面の速度場は流量保存を課していない旨を `docs/DOPPLER.md` に明記。残：E/Aやジェット長の正常値としての根拠は未確認（現設定は模式パラメータ）、DukeのCC BYの版と元PROMISE試験の条件、公開デモでの全断面の目視・実機性能。
 - 未解決：ジェットの長さ・幅・広がりは説明用の仮定（実測・CFDではない）／A様ピーク（周期端の流入増加）の立ち下がりがない／左房側の流れ・心室内の渦・収縮期駆出なし／大動脈・肺動脈は未対応／Codex C9b/C9c の文献表記の訂正（Kawel-Boehm→Rajiah PS ほか、BSE 2024、減速時間の出典）と Eriksen-Volnes・Mitchell 2019・Zoghbi 2009 の内容確認が残る。
 - 胸郭モードの標準A4Cプリセット（C8で位置を変更）でも色は走査線ごとの入射角で計算される。プローブ位置で色の明るさ・向きが変わることは意図した挙動。
