@@ -30,7 +30,7 @@ const HELP = {
     notes: [
       'Mac のトラックパッドは、スクロール量に応じて角度が変わります（1イベント最大3°。指を離したあとの慣性は無視します）。',
       'タッチ操作は、パソコン上のタッチ模擬でしか確認していません。実機の感触は未確認です。',
-      'この画面は教育用の試作です。診断には使えません。心エコー専門医・循環器医による検証は受けていません。',
+      'この画面は教育用の試作です。診断には使えません。臨床的な妥当性の検証は行っていません。',
     ],
   },
   en: {
@@ -54,7 +54,7 @@ const HELP = {
     notes: [
       'On a Mac trackpad the angle follows how far you scroll (max 3° per event; inertia after lifting the fingers is ignored).',
       'Touch controls have only been checked with emulated touch on a desktop browser, not on a real phone.',
-      'This is an educational prototype, not for diagnosis. It has NOT been validated by echocardiographers or cardiologists.',
+      'This is an educational prototype, not for diagnosis. It has not been clinically validated.',
     ],
   },
 };

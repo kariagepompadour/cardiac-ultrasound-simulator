@@ -1,7 +1,7 @@
 # Deploying the prototype on Render / Renderで公開する手順
 
-Status: development-stage educational prototype. **Not validated by echocardiographers or cardiologists. Not for diagnosis.**
-状態：開発段階の教育用試作です。**心エコー専門医・循環器医による検証は受けていません。診断には使えません。**
+Status: development-stage educational prototype. **Not clinically validated. Not for diagnosis.**
+状態：開発段階の教育用試作です。**臨床的な妥当性の検証は行っていません。診断には使えません。**
 
 ## What runs / 何が動くか
 

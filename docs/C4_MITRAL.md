@@ -1,6 +1,6 @@
 # Mitral leaflets — cause analysis of "posterior leaflet longer than anterior" (Phase 5.1c, from Codex C4_detail)
 
-Status: **diagnosis done, shipped geometry NOT changed.** An opt-in parameter `GEOM.mitral.coaptBow` (default 0 = identical to shipped) and the tool `tests/tools/mitral_leaflet_diag.mjs` were added. Not reviewed by an echocardiographer; the mesh is a supplemented (not dataset) structure.
+Status: **diagnosis done, shipped geometry NOT changed.** An opt-in parameter `GEOM.mitral.coaptBow` (default 0 = identical to shipped) and the tool `tests/tools/mitral_leaflet_diag.mjs` were added. Not clinically validated; the mesh is a supplemented (not dataset) structure.
 
 ## What was checked (30 phases, shipped model)
 | question | finding |
@@ -28,7 +28,7 @@ Reading: bow ≈ 0.4–0.5 gives open-phase lengths in the range of the guidelin
 The cost is that the image-based `MV_coaptation` check (contact ≥ 4 px, extent ≥ 3 mm in the 2D section) fails at one or two closed phases in A3C/PLAX: moving the line changes how the sealed leaflets are cut by those planes. **The thresholds were not relaxed and the geometry was not adopted**, because the right line position, the 3D leaflet shape and the contact criterion should be checked together (ideally by someone who knows the valve) rather than tuned to pass.
 
 ## Open items
-- decide the target closure-line position (0.40–0.45 of AP from the posterior hinge is suggested by the literature ratio; needs a specialist's view);
+- decide the target closure-line position (0.40–0.45 of AP from the posterior hinge is suggested by the literature ratio; needs a clinician's view);
 - re-examine the `MV_coaptation` criterion for a bowed line (is the failure a real loss of coaptation or the detector?);
 - check chordae attachments (material points of the leaflet meshes) and papillary geometry with the new lengths; PSAX_MV auto-judgement is not a goal of this change;
 - reproduce with `node tests/tools/mitral_leaflet_diag.mjs 0 0.3 0.4`.
@@ -67,4 +67,4 @@ Unit tests after adoption: pytest 59 passed; node 62/65. Failing (NOT edited, aw
   40 (PSAX_MV fish-mouth; the view plane needs re-aiming). These need the owner's decision.
 - Correction: BSE guideline (PMC8495880) does list anterior leaflet 18–24 mm and posterior 11–14 mm. Numeric normal
   values for E-F slope / DE amplitude were not verified.
-- Not validated by an echocardiographer / cardiologist. Educational prototype, not for diagnosis.
+- Not clinically validated. Educational prototype, not for diagnosis.

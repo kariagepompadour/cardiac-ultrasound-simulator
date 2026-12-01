@@ -5,14 +5,14 @@
 Numbering is continuous. Items superseded by later work are listed only in the last section ("Corrections of old statements").
 
 ## A. 重要（利用者が誤解しやすい点） / Important
-1. **専門医レビュー未実施**。画像・断面・計測値の妥当性は私（Claude）の判断と受入基準のみ。 / Specialist review NOT done.
+1. **臨床的な妥当性の検証は未実施**（体系的な外部レビューはまだありません）。2026-12-01、友人の循環器専門医（日本循環器学会）の先生が、教材として見た感想を寄せてくれました：標準断面・プローブ操作・カラードプラ（A4C拡張早期）・弁尖/腱索/乳頭筋の表現・計測機能は教材として問題なく、改善が必要な点はなし。指摘は「実画像のようなぼけがない」「実際のプローブ操作とスマホ操作は異なる（注意書きを追加）」の2点で、どちらも教育用としては許容とのお考え。友人としての率直な感想であり、体系的な臨床検証とは別のものです（検証の代わりとして扱わない）。
 2. **実GPU・実機での性能は未測定**（30 fps目標は未検証）。サンドボックスのソフトウェアGLのみ（PERFORMANCE.md）。 / Real-GPU performance not measured.
 3. **合成モデル**：Duke 4D Heart（pm0008、無加工）＋TotalSegmentator v2の実CT 1症例（s0999）の胸郭を相似変換で重ねたもの。単一患者のCTではない。 / Composite model, not a single patient's CT.
 4. **心電図は合成波形**（P/QRS/T）。Dukeの心周期・弁イベント・LV容積と時間を合わせているが、電気的活動と機械的収縮が同時とは仮定していない（QRS→収縮開始、T波終末≈大動脈弁閉鎖＋20 ms）。実患者の心電図ではない。 / Synthetic ECG.
 5. **大動脈全体の血流は未実装・非表示**（下記 11）。大動脈の流れを正確なものとして表示しない。 / No aortic flow is shown.
 6. **計測は教育目的・非診断**。2D Simpson法のEF/容積は、3Dラベル由来の参照値とは**一致させていない**（後述 20）。 / Educational, non-diagnostic.
 
-6b. **僧帽弁の開閉（Phase 5.2、2026-11-30）**：弁尖モデルのパラメータを更新（前尖約22 mm／後尖約14 mm、閉鎖線は後尖側から約0.41、拡張期の弁口は輪の約64％）。2D断面では弁尖は細い2本の線で、「機能している弁」と読めるかは目視評価が必要（専門医・知人の意見待ち）。A3CはPLAXとほぼ同じ窓（プローブ約11 mm差・断面約4°差）で、心尖部アプローチではない。PSAX_MVは拡張期のfish-mouthが成立しない（0/16）。単体テスト3件が未解決（docs/C4_MITRAL.md参照）。 / Mitral open/close updated; 2-D leaflets are thin lines; A3C ~ PLAX window; PSAX_MV has no diastolic fish-mouth; 3 unit tests pending decision.
+6b. **僧帽弁の開閉（Phase 5.2、2026-11-30）**：弁尖モデルのパラメータを更新（前尖約22 mm／後尖約14 mm、閉鎖線は後尖側から約0.41、拡張期の弁口は輪の約64％）。2D断面では弁尖は細い2本の線で、「機能している弁」と読めるかは目視評価が必要（臨床医・知人の意見待ち）。A3CはPLAXとほぼ同じ窓（プローブ約11 mm差・断面約4°差）で、心尖部アプローチではない。PSAX_MVは拡張期のfish-mouthが成立しない（0/16）。単体テスト3件が未解決（docs/C4_MITRAL.md参照）。 / Mitral open/close updated; 2-D leaflets are thin lines; A3C ~ PLAX window; PSAX_MV has no diastolic fish-mouth; 3 unit tests pending decision.
 
 ## B. データ・解剖 / Data and anatomy
 7. 単一心臓症例（pm0008）。他症例での標準断面自動計画は未検証。取り込み監査では29症例中13症例が条件を満たした。
@@ -53,7 +53,7 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 
 
 ## Phase 5.1 で残る点（2026-11-29）
-- 専門医（心エコー）による医学的妥当性の確認は未実施。許容値はすべて教育用。
+- 臨床的な妥当性の検証は未実施。許容値はすべて教育用。
 - 標準A4C/A2Cのプローブ位置は肋骨・肺の陰影を受ける。A4Cは横へ約10〜15 mm、A2Cは ED/ES 両方を通す窓が約-8〜-12 mmと狭い（標準プリセットの最適化は Codex C8）。
 - 2D対3Dの差（EF 77.1 % vs 70.9 %）の主因は二断面楕円近似と心尖短縮。各要因の単独寄与、および輪郭が囲む面積が同一面の内腔面積より約6 %小さい点は未解明（`docs/PHASE5_1_SIMPSON.md`）。
 - 「後壁」と「A4C側壁」は、この心臓ではA4CとPLAXの面内方向が約15°以内で近いため区別できない。
@@ -81,7 +81,7 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 - **古い記述の訂正**：上の 26（同期）と 27（GitHub作成・デプロイは「レビュー後」）は当時のもの。現在は非公開リポジトリ作成済みで、Render にデプロイ済み。一部の文書にはフェーズ番号の古い言及が残っている。 / Items 26-27 are outdated; some docs still carry old phase numbers.
 - **ライセンス確認**：Duke 4D Heart の CC BY と著作者表示・引用の指定を、配布元 README で確認済み（2026-11-30、`docs/DATA_SOURCES.md`）。未確認：CC BY のバージョン番号（README に記載なし）、元の PROMISE 試験データ側の条件、TotalSegmentator データセットのライセンス表記の再確認。 / Duke CC BY verified at source; CC BY version, PROMISE-trial terms and a re-check of the TotalSegmentator dataset license are not yet confirmed.
 - **`experiments/` フォルダ**（約179ファイル）は開発過程の記録で、公開前に残すか整理するか未決定。 / `experiments/` (about 179 files) kept as development records; keep-or-prune undecided before going public.
-- 引き続き：心エコー専門医・循環器医による妥当性の確認は**未実施**。診断には使えません。 / Specialist validation still NOT done; not for diagnosis.
+- 引き続き：臨床的な妥当性の検証は**未実施**。診断には使えません。 / Clinical validation still NOT done; not for diagnosis.
 
 ## カラードップラー（2026-12-01） / Colour Doppler
 - 模式的な流れ（拡張期の僧帽弁・三尖弁流入のジェット。収縮期は色なし）を実装（`app/js/doppler.js`、`docs/DOPPLER.md`）。**実機（スマホ・実GPU）・専門医による確認は未実施**。

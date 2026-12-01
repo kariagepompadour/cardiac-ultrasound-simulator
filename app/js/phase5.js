@@ -10,7 +10,7 @@ import { Structures } from './structures.js';
 const TX = {
   ja: {
     tools: '操作モード', free: '自由走査', measure: 'Bモード計測', mmode: 'Mモード', simpson: 'Simpson法 EF',
-    edu: '教育用・非診断用。合成解剖モデル（Duke心臓＋CT胸郭）と合成心電図を使用。心エコー専門医による確認は未実施です。Duke心臓とCT胸郭の大動脈は連結していないため、大動脈径・上行大動脈の形状・大動脈血流の評価は提供しません。',
+    edu: '教育用・非診断用。合成解剖モデル（Duke心臓＋CT胸郭）と合成心電図を使用。臨床的な妥当性の検証は行っていません。Duke心臓とCT胸郭の大動脈は連結していないため、大動脈径・上行大動脈の形状・大動脈血流の評価は提供しません。',
     ecgOverlap: '警告：この心拍数・時間設定では、T波の終わりが次拍のP波の開始より後ろになります（生理的範囲を超えた設定）。教育用の合成波形であり、実際の波形とは異なります。', ecgOn: '心電図を表示', ecgNote: '合成心電図は教育用の波形で、実患者の測定データではありません。電気的事象と機械的事象は同時ではありません（T波終末は大動脈弁閉鎖の約20 ms後と仮定）。',
     mHint: 'Mモード：Bモード上をクリック／ドラッグして走査線を選びます（黄色の破線）。Mモードは現在のプローブ位置とこの走査線から生成されます。',
     mDepth: '深度 (mm)', mTime: '時間（心電図と同じ時間軸）',
@@ -30,7 +30,7 @@ const TX = {
   },
   en: {
     tools: 'Mode', free: 'Free scan', measure: 'B-mode measure', mmode: 'M-mode', simpson: 'Simpson EF',
-    edu: 'Educational, non-diagnostic. Uses a composite anatomical model (Duke heart + CT thorax) and a synthetic ECG. Not reviewed by an echocardiography specialist. The aorta of the Duke heart is not connected to the CT thorax, so no aortic diameter, ascending-aorta shape or aortic flow is offered.',
+    edu: 'Educational, non-diagnostic. Uses a composite anatomical model (Duke heart + CT thorax) and a synthetic ECG. Not clinically validated. The aorta of the Duke heart is not connected to the CT thorax, so no aortic diameter, ascending-aorta shape or aortic flow is offered.',
     ecgOverlap: 'Warning: with this heart rate / timing mode the end of the T wave falls after the onset of the next P wave (beyond the physiological range of the synthetic model). The waveform is educational and not realistic here.', ecgOn: 'Show ECG', ecgNote: 'The synthetic ECG is an educational waveform, not patient data. Electrical and mechanical events are not simultaneous (T-wave end assumed ~20 ms after aortic closure).',
     mHint: 'M-mode: click / drag on the B-mode image to choose the scan line (yellow dashed). The M-mode is generated from the current probe pose and this line.',
     mDepth: 'Depth (mm)', mTime: 'Time (same axis as the ECG)',
@@ -79,9 +79,9 @@ const fmtReason = (r, lang) => {
   return t.replace(/\{(\w+)\}/g, (m, k) => (p[k] !== undefined ? p[k] : m));
 };
 
-Object.assign(TX.ja, { ideal: 'モデル断面（理想）', autoNote: '自動参照輪郭はモデルに基づく参照値で、専門医が確認した臨床的な正解画像ではありません。', sIdeal: 'モデル断面の理想輪郭を挿入（参照）', sFeed: 'トレースの評価（教育用フィードバック。自動修正はしません）', sMetrics: '心内膜からの距離：平均 {mean} / 95% {p95} / 最大 {max} mm・囲んだ内腔 {recall}%・内腔外 {leak}%', sTolNote: '許容範囲はモデル解像度（1 mm）と画像の性質から決めた教育用の値で、臨床の普遍的な基準ではありません。', sWarn: '注意', sOk: '評価：問題なし（教育用基準）', sInc: '含まれた他の組織：{t}',
+Object.assign(TX.ja, { ideal: 'モデル断面（理想）', autoNote: '自動参照輪郭はモデルに基づく参照値で、臨床的に検証された正解画像ではありません。', sIdeal: 'モデル断面の理想輪郭を挿入（参照）', sFeed: 'トレースの評価（教育用フィードバック。自動修正はしません）', sMetrics: '心内膜からの距離：平均 {mean} / 95% {p95} / 最大 {max} mm・囲んだ内腔 {recall}%・内腔外 {leak}%', sTolNote: '許容範囲はモデル解像度（1 mm）と画像の性質から決めた教育用の値で、臨床の普遍的な基準ではありません。', sWarn: '注意', sOk: '評価：問題なし（教育用基準）', sInc: '含まれた他の組織：{t}',
   lockNote: '計測中は断面・心周期・モデルが固定されます（変わると未確定の計測は中止）。', pairNote: '2D/3D差の要因は docs/PHASE5_1_SIMPSON.md', fsWhy: 'FSを有効にできない理由', ivsLvpw: '中隔/後壁の判定' });
-Object.assign(TX.en, { ideal: 'model cut (ideal)', autoNote: 'The automatic reference contour is a model-based reference value, not a clinically verified correct image (no specialist review).', sIdeal: 'Insert ideal contour of the model cut (reference)', sFeed: 'Trace evaluation (educational feedback; nothing is corrected automatically)', sMetrics: 'distance to the endocardium: mean {mean} / 95 % {p95} / max {max} mm · enclosed cavity {recall} % · non-cavity {leak} %', sTolNote: 'Tolerances are educational values derived from the model resolution (1 mm) and the image properties, not universal clinical criteria.', sWarn: 'Note', sOk: 'Evaluation: no problem found (educational criteria)', sInc: 'other tissue included: {t}',
+Object.assign(TX.en, { ideal: 'model cut (ideal)', autoNote: 'The automatic reference contour is a model-based reference value, not a clinically verified correct image (not clinically validated).', sIdeal: 'Insert ideal contour of the model cut (reference)', sFeed: 'Trace evaluation (educational feedback; nothing is corrected automatically)', sMetrics: 'distance to the endocardium: mean {mean} / 95 % {p95} / max {max} mm · enclosed cavity {recall} % · non-cavity {leak} %', sTolNote: 'Tolerances are educational values derived from the model resolution (1 mm) and the image properties, not universal clinical criteria.', sWarn: 'Note', sOk: 'Evaluation: no problem found (educational criteria)', sInc: 'other tissue included: {t}',
   lockNote: 'While measuring, the plane, cardiac phase and model are locked (an unfinished measurement is cancelled if they change).', pairNote: 'Causes of the 2D/3D difference: docs/PHASE5_1_SIMPSON.md', fsWhy: 'Why FS is not valid', ivsLvpw: 'Septum / posterior wall check' });
 const rtext = (r, lng) => fmtReason(r, lng);
 const KINDS = { caliper: { key: 'tCal' }, LVIDd: { key: 'tLVIDd', role: 'ED', axis: 'lv', tissue: 'cavity' }, LVIDs: { key: 'tLVIDs', role: 'ES', axis: 'lv', tissue: 'cavity' }, IVSd: { key: 'tIVSd', role: 'ED', axis: 'lv', tissue: 'wall' }, LVPWd: { key: 'tLVPWd', role: 'ED', axis: 'lv', tissue: 'wall' }, IVC: { key: 'tIVC', axis: 'ivc', tissue: 'ivc' } };

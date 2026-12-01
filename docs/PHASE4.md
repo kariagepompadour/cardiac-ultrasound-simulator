@@ -1,6 +1,6 @@
 # Phase 3.3 / Phase 4 report
 
-Status: review candidate. **No commit / push / public deploy has been done.** Specialist (echocardiographer) review has **not** been done.
+Status: review candidate. **No commit / push / public deploy has been done.** Clinical validation has **not** been done.
 The thorax is TotalSegmentator v2 case s0999 plus the Duke 4D heart (pm0008), joined by a similarity transform. It is a composite, not a single-patient CT.
 
 ## Phase 3.3 (summary)
@@ -69,4 +69,4 @@ No 3D engine change (no real-GPU measurement yet). Performance on a real GPU is 
 | Real-GPU performance | not measured |
 
 ## Unresolved (also in UNRESOLVED.md)
-aorta composite inconsistency (~20 mm offset, thin neck) and its effect on PLAX/A3C not quantified; PSAX_MV 14/30 and PSAX_AV 23/30; real-GPU performance; specialist review.
+aorta composite inconsistency (~20 mm offset, thin neck) and its effect on PLAX/A3C not quantified; PSAX_MV 14/30 and PSAX_AV 23/30; real-GPU performance; clinical review.

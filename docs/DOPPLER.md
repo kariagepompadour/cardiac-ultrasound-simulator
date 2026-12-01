@@ -1,7 +1,7 @@
 # カラードップラー（模式・教育用） / Colour Doppler (schematic, educational)
 
-**これは実測の血流ではありません。診断には使えません。心エコー専門医による妥当性確認は未実施です。**
-**This is NOT measured flow. Not for diagnosis. It has not been reviewed by a cardiac-echo specialist.**
+**これは実測の血流ではありません。診断には使えません。心エコー臨床的な妥当性の検証は行っていません。**
+**This is NOT measured flow. Not for diagnosis. It has not been clinically validated.**
 
 ## 何を表示するか / What it shows
 - 拡張期の **僧帽弁流入（左房→左室）** と **三尖弁流入（右房→右室）** を、弁輪から心尖へ向かう **ジェット** として描きます。A4C では2本の赤いジェットが見えます。
