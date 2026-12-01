@@ -84,7 +84,7 @@ const $ = (id) => document.getElementById(id);
 
 // ------------------------------------------------------------------ state
 const S = {
-  show3d: true, app: null, mode: 'echo', viewKey: 'A4C', base: null, off: { dx: 0, dn: 0, dd: 0, rot: 0, tilt: 0, fan: 0 },
+  show3d: true, app: null, mode: 'echo', viewKey: 'PLAX', base: null, off: { dx: 0, dn: 0, dd: 0, rot: 0, tilt: 0, fan: 0 },
   dop: { on: false, vortex: true, ny: 60, base: 0, gain: 0, model: null, err: null, buf: null, painted: 0 },
   useThorax: false, thorax: null, lastGood: null, depth: 160, halfDeg: 45, gain: 0, dr: 48, dirty: true, showLabels: false, showAnnulus: true, speckle: true, bg: true, low: params.get('quality') === 'low',
 };
@@ -410,7 +410,7 @@ async function boot() {
   else { $('c3d').style.display = 'none'; $('o3d').style.display = 'none'; const m = document.createElement('div'); m.id = 'nogl'; m.style.cssText = 'padding:14px;color:#ffd34d;line-height:1.5'; m.dataset.i18n = 'nogl'; m.textContent = t('nogl'); $('stack3d').appendChild(m); document.querySelectorAll('#rowLayers, #q3d, #chkRings, #chkValves, #chkNames3d, #chkPlane').forEach(el => { const r = el.closest('.row') || el; el.disabled = true; r.style.opacity = 0.4; }); window.__no3d = v3d.reason; }
   bindUI(); $('chkDop').disabled = !S.dop.model; S.dopSync(); S.p5 = initPhase5({ S, $, lang: () => lang, curPose, markDirty: () => { S.dirty = true; } }); { const cc = $('cycleCard'), ew = $('ecgWrap'); if (cc && ew) { cc.style.margin = '6px 0 0'; ew.parentNode.insertBefore(cc, ew); } } $('chkThorax').checked = S.useThorax; $('chkThorax').disabled = !S.thorax; applyLang(); updateBanner(); buildViewButtons();
   $('viewPair').after($('rowDop'), $('dopNote'));           // directly under the scan image (phase 5 inserts its own blocks after it)
-  setView('A4C');
+  { const v = new URLSearchParams(location.search).get('view'); setView(v && S.app.manifest.views[v] ? v : 'PLAX'); }       // first button of the standard exam order; ?view=A4C opens another view
   if (params.get('view')) setView(params.get('view'));
   if (params.get('mode')) S.setMode(params.get('mode'));
   if (params.get('dop') === '1' && S.dop.model) { $('chkDop').checked = true; S.dop.on = true; S.dopSync(); }

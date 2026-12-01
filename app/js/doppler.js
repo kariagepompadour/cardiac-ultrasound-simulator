@@ -28,8 +28,10 @@ export function dopplerColor(v, { nyquist = 60, shift = 0, gainDb = 0, strength 
   const w = wrapVelocity(v, nyquist, shift), sig = Math.abs(w) * Math.pow(10, gainDb / 20) * strength;
   if (sig < 2) return null;
   const I = Math.min(1, sig / nyquist);
-  return w > 0 ? [Math.round(90 + 165 * I), Math.round(15 + 110 * I * I), 15]           // BART: red toward the probe
-    : [15, Math.round(30 + 110 * I * I), Math.round(110 + 145 * I)];                 // blue away
+  // BART map as on scanners: dark red -> red -> orange -> yellow toward the probe; dark blue -> blue -> cyan away (brighter = faster)
+  const u = Math.min(1, I / 0.5), t = Math.min(1, Math.max(0, (I - 0.3) / 0.6));
+  return w > 0 ? [Math.round(90 + 165 * u), Math.round(15 + 25 * u + 190 * t), Math.round(15 + 30 * t)]
+    : [Math.round(15 + 25 * t), Math.round(30 + 40 * u + 165 * t), Math.round(110 + 145 * u)];
 }
 
 export class DopplerModel {
