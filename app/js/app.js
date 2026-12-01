@@ -9,6 +9,7 @@ import { initPhase5 } from './phase5.js';
 import { initBeamSchema } from './beamschema.js';
 import { initInput } from './input.js';
 import { initPhoneProbe, startMobileProbe } from './phoneprobe.js';
+import { DopplerModel, drawDoppler, dopplerColor } from './doppler.js';
 
 // ------------------------------------------------------------------ i18n
 const TXT = {
@@ -22,6 +23,8 @@ const TXT = {
     reset: '基準姿勢に戻す (R)', spk: 'スペックル', bg: '背景テクスチャ（非解剖）', low: '軽量描画',
     helpBtn: '操作', echoHint: '走査像：Alt(Option)＋ドラッグでチルト／ファン（スマホは1本指ドラッグ）。詳しくは右上の「操作」。',
     keys: 'キー：↑↓ チルト ・ ←→ ファン ・ Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
+    dop: 'カラードップラー（模式）', dopNy: 'ナイキスト', dopBase: '基線', dopGain: 'カラーゲイン', dopUnavail: 'カラードップラー用の流れデータ(flow_model.json)を読み込めませんでした：', dopToward: 'プローブに向かう', dopAway: 'プローブから遠ざかる',
+    dopNote: 'カラードップラーは連続の式に基づく【模式的な流れ】です（実測ではありません）。左室の僧帽弁流入（拡張期）と左室からの駆出（収縮期）のみで、弁逆流・狭窄などの異常は含みません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返します。血流は「弁尖の向き」ではなく僧帽弁輪→心尖の軸方向に流れる単純化で、左室流出路・心室内の渦は表現していません。専門医による妥当性確認は未実施です。',
     loading: '読み込み中…', load_manifest: 'manifest を読み込み中', load_labels: '4Dラベルをダウンロード中', load_decode: '展開中', load_verify: '整合性を検証中',
     errload: 'データの読み込みに失敗しました：', errfile: 'このページはローカルサーバー経由で開いてください（例：python3 serve.py → http://127.0.0.1:8000/）。',
     retry: '再試行', frame: 'フレーム', of: '/', beat_paused: '停止中', mmUnit: 'mm',
@@ -45,6 +48,8 @@ const TXT = {
     reset: 'Reset pose (R)', spk: 'Speckle', bg: 'Background texture (non-anatomical)', low: 'Light rendering',
     helpBtn: 'Controls', echoHint: 'Scan image: Alt(Option)+drag = tilt/fan (touch: one-finger drag). See "Controls" at the top right.',
     keys: 'Keys: ↑↓ tilt · ←→ fan · Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
+    dop: 'Colour Doppler (schematic)', dopNy: 'Nyquist', dopBase: 'Baseline', dopGain: 'Colour gain', dopUnavail: 'Could not load the flow table for colour Doppler (flow_model.json): ', dopToward: 'toward the probe', dopAway: 'away from the probe',
+    dopNote: 'Colour Doppler is a SCHEMATIC flow derived from the continuity equation (not measured). It covers LV mitral inflow (diastole) and LV ejection (systole) only; no regurgitation, stenosis or other abnormal flow. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit. Flow is simplified to run along the mitral-annulus-to-apex axis; the LV outflow tract and intraventricular vortices are not modelled. Not yet reviewed by a cardiac-echo specialist.',
     loading: 'Loading…', load_manifest: 'Loading manifest', load_labels: 'Downloading 4D labels', load_decode: 'Decompressing', load_verify: 'Verifying integrity',
     errload: 'Failed to load data: ', errfile: 'Open this page through a local server (e.g. python3 serve.py → http://127.0.0.1:8000/).',
     retry: 'Retry', frame: 'frame', of: '/', beat_paused: 'paused', mmUnit: 'mm',
@@ -80,6 +85,7 @@ const $ = (id) => document.getElementById(id);
 // ------------------------------------------------------------------ state
 const S = {
   show3d: true, app: null, mode: 'echo', viewKey: 'A4C', base: null, off: { dx: 0, dn: 0, dd: 0, rot: 0, tilt: 0, fan: 0 },
+  dop: { on: false, ny: 60, base: 0, gain: 0, model: null, err: null, buf: null, painted: 0 },
   useThorax: false, thorax: null, lastGood: null, depth: 160, halfDeg: 45, gain: 0, dr: 48, dirty: true, showLabels: false, showAnnulus: true, speckle: true, bg: true, low: params.get('quality') === 'low',
 };
 const perf = { echoMs: [], drawMs: [], d3Ms: [], frameT: [], renders: 0, bench: params.get('bench') === '1' };
@@ -96,6 +102,7 @@ function applyLang() {
   if (S.beam) S.beam.refresh();
   if (S.phone) S.phone.refresh();
   if ($('echoHint')) $('echoHint').textContent = t('echoHint');
+  if (S.dopSync) S.dopSync();
 }
 function updateBanner() {
   const n = lang === 'ja' ? S.app.manifest.notices_ja : NOTICES_EN;
@@ -202,7 +209,11 @@ function renderFrame() {
   S.vis = S.useThorax ? heartVisibility(scan, S.geom) : null;
   const t1 = performance.now();
   const wantEcho = S.mode !== 'ana', wantAna = S.mode !== 'echo';
-  if (wantEcho) { S.conv.drawEcho(scan, S.imgE.data, { gainDb: -4 + S.gain, dr: S.dr }); $('cEcho').getContext('2d').putImageData(S.imgE, 0, 0); }
+  if (wantEcho) {
+    S.conv.drawEcho(scan, S.imgE.data, { gainDb: -4 + S.gain, dr: S.dr });
+    if (S.dop.on && S.dop.model) { S.dop.buf = S.dop.model.scan(idx, pose, S.geom, S.dop.buf); S.dop.painted = drawDoppler(S.conv, S.dop.buf, S.geom, S.imgE.data, { nyquist: S.dop.ny, shift: S.dop.base, gainDb: S.dop.gain }); }
+    $('cEcho').getContext('2d').putImageData(S.imgE, 0, 0);
+  }
   if (wantAna) { S.conv.drawAnatomy(scan, S.imgA.data); $('cAna').getContext('2d').putImageData(S.imgA, 0, 0); }
   { let uf = 0; if (scan.unk) { if (wantEcho) uf = S.conv.drawUnknown(scan, S.imgE.data); if (wantAna) uf = Math.max(uf, S.conv.drawUnknown(scan, S.imgA.data)); if (uf > 0) { if (wantEcho) $('cEcho').getContext('2d').putImageData(S.imgE, 0, 0); if (wantAna) $('cAna').getContext('2d').putImageData(S.imgA, 0, 0); } }
     const un = $('unkNote'); if (un) { const show = uf > 0.003; un.hidden = !show; if (show) un.textContent = lang === 'ja' ? `青い斜線＝伝播経路が不明な領域（CT撮影範囲外、またはその奥）。画像の ${(uf * 100).toFixed(0)}% は有効な走査像ではありません。` : `Blue hatch = acoustic path unknown (outside the CT field of view, or behind it). ${(uf * 100).toFixed(0)}% of the sector is not a valid scan image.`; } }
@@ -251,6 +262,16 @@ function drawOverlays(scan, pose, idx) {
           const [x, y] = conv.mmToPx(X, Y); ctx.fillStyle = cols[k]; ctx.beginPath(); ctx.arc(x, y, 4 - Math.abs(n) * 0.6, 0, 7); ctx.fill();
         }
       }
+    }
+    if (ovId === 'oEcho' && S.dop.on && S.dop.model) {         // colour bar (BART, Nyquist window) + schematic notice
+      const bx = ov.width - 26, by = 22, bh = 110, N = S.dop.ny, sh = S.dop.base;
+      for (let y = 0; y < bh; y++) { const v = sh + N - (y + 0.5) / bh * 2 * N, c = dopplerColor(v, { nyquist: N, shift: sh, gainDb: 60 }); ctx.fillStyle = c ? `rgb(${c[0]},${c[1]},${c[2]})` : '#000'; ctx.fillRect(bx, by + y, 12, 1); }
+      ctx.strokeStyle = 'rgba(255,255,255,.6)'; ctx.strokeRect(bx - 0.5, by - 0.5, 13, bh + 1);
+      ctx.fillStyle = 'rgba(255,255,255,.9)'; ctx.font = '10px system-ui'; ctx.textAlign = 'right';
+      ctx.fillText(`+${sh + N}`, bx - 3, by + 8); ctx.fillText(String(sh - N), bx - 3, by + bh); ctx.fillText('cm/s', bx + 12, by - 8);
+      ctx.fillStyle = '#ff9a8a'; ctx.fillText(t('dopToward'), bx + 12, by + bh + 12); ctx.fillStyle = '#8ab4ff'; ctx.fillText(t('dopAway'), bx + 12, by + bh + 24);
+      ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,211,77,0.95)'; ctx.font = '11px system-ui';
+      ctx.fillText(lang === 'ja' ? 'カラードップラー：模式的な流れ（実測ではない）' : 'Colour Doppler: schematic flow (not measured)', 8, conv.H - 36);
     }
     // overlay text: phase + non-anatomical warning
     ctx.textAlign = 'left'; ctx.fillStyle = 'rgba(255,255,255,0.85)'; ctx.font = '12px ui-monospace,Menlo,monospace';
@@ -334,6 +355,17 @@ function bindUI() {
   for (const k of ['rot', 'tilt', 'fan', 'dx', 'dn', 'dd']) $(k).oninput = (e) => { S.off[k] = +e.target.value; S.dirty = true; updateReadouts(); };
   $('depth').oninput = (e) => { S.depth = +e.target.value; buildGeometry(); S.dirty = true; updateReadouts(); };
   $('gain').oninput = (e) => { S.gain = +e.target.value; S.dirty = true; updateReadouts(); };
+  const dopSync = () => {
+    const N = S.dop.ny; S.dop.base = Math.max(-(N - 5), Math.min(N - 5, S.dop.base)); $('dopBase').min = -(N - 5); $('dopBase').max = N - 5; $('dopBase').value = S.dop.base;
+    $('dopNyv').textContent = N + ' cm/s'; $('dopBasev').textContent = (S.dop.base >= 0 ? '+' : '') + S.dop.base + ' cm/s'; $('dopGainv').textContent = (S.dop.gain >= 0 ? '+' : '') + S.dop.gain + ' dB';
+    for (const id of ['dopNy', 'dopBase', 'dopGain']) $(id).disabled = !S.dop.model || !S.dop.on;
+    $('dopNote').hidden = !S.dop.on && !S.dop.err; $('dopNote').textContent = S.dop.err ? t('dopUnavail') + S.dop.err : t('dopNote'); S.dirty = true;
+  };
+  S.dopSync = dopSync;
+  $('chkDop').onchange = (e) => { S.dop.on = e.target.checked && !!S.dop.model; if (e.target.checked && !S.dop.model) e.target.checked = false; dopSync(); };
+  $('dopNy').oninput = (e) => { S.dop.ny = +e.target.value; dopSync(); };
+  $('dopBase').oninput = (e) => { S.dop.base = +e.target.value; dopSync(); };
+  $('dopGain').oninput = (e) => { S.dop.gain = +e.target.value; dopSync(); };
   $('btnReset').onclick = () => setView(S.viewKey);
   const stepPhase = (dir) => { const n = S.app.vol.nphase; S.clock.setPhase(((phaseIndex(S.clock.phase, n) + dir + n) % n) / n); S.dirty = true; };
   const setDepth = (mm) => { S.depth = mm; $('depth').value = mm; buildGeometry(); S.dirty = true; updateReadouts(); };
@@ -361,6 +393,7 @@ async function boot() {
   const { manifest, vol, info } = bundle;
   S.clock = new PhaseClock({ hr: 75, mode: 'percent', esPct: 40 });
   S.engine = new ScanEngine(vol);
+  try { const fr = await fetch('./data/flow_model.json'); if (!fr.ok) throw new Error('HTTP ' + fr.status); S.dop.model = new DopplerModel(vol, await fr.json()); } catch (e) { console.warn('flow model unavailable', e); S.dop.err = String(e.message || e); }
   S.structs = new Structures(manifest);
   S.app = { manifest, vol, loadInfo: info, v3d: null };
   if (tb && params.get('thorax') !== '0') { S.thorax = tb.thorax; S.thorax.info = tb.info; S.useThorax = true; S.depth = 190; }
@@ -369,12 +402,14 @@ async function boot() {
   S.app.v3d = v3d; v3d.structs = S.structs; if (v3d.ok && S.thorax) v3d.setThorax(S.thorax);
   if (v3d.ok) { setNames3d(); v3d.setSize(Math.min(560, Math.floor(window.innerWidth * 0.45)), 520); buildLayerToggles(v3d); buildThoraxToggles(v3d); }
   else { $('c3d').style.display = 'none'; $('o3d').style.display = 'none'; const m = document.createElement('div'); m.id = 'nogl'; m.style.cssText = 'padding:14px;color:#ffd34d;line-height:1.5'; m.dataset.i18n = 'nogl'; m.textContent = t('nogl'); $('stack3d').appendChild(m); document.querySelectorAll('#rowLayers, #q3d, #chkRings, #chkValves, #chkNames3d, #chkPlane').forEach(el => { const r = el.closest('.row') || el; el.disabled = true; r.style.opacity = 0.4; }); window.__no3d = v3d.reason; }
-  bindUI(); S.p5 = initPhase5({ S, $, lang: () => lang, curPose, markDirty: () => { S.dirty = true; } }); { const cc = $('cycleCard'), ew = $('ecgWrap'); if (cc && ew) { cc.style.margin = '6px 0 0'; ew.parentNode.insertBefore(cc, ew); } } $('chkThorax').checked = S.useThorax; $('chkThorax').disabled = !S.thorax; applyLang(); updateBanner(); buildViewButtons();
+  bindUI(); $('chkDop').disabled = !S.dop.model; S.dopSync(); S.p5 = initPhase5({ S, $, lang: () => lang, curPose, markDirty: () => { S.dirty = true; } }); { const cc = $('cycleCard'), ew = $('ecgWrap'); if (cc && ew) { cc.style.margin = '6px 0 0'; ew.parentNode.insertBefore(cc, ew); } } $('chkThorax').checked = S.useThorax; $('chkThorax').disabled = !S.thorax; applyLang(); updateBanner(); buildViewButtons();
+  $('viewPair').after($('rowDop'), $('dopNote'));           // directly under the scan image (phase 5 inserts its own blocks after it)
   setView('A4C');
   if (params.get('view')) setView(params.get('view'));
   if (params.get('mode')) S.setMode(params.get('mode'));
+  if (params.get('dop') === '1' && S.dop.model) { $('chkDop').checked = true; S.dop.on = true; S.dopSync(); }
   if (params.get('tool')) S.p5.setTool(params.get('tool'));
-  window.__sim = { S, perf, setThoraxMode, setView, setOff, renderFrame, fps, engine: S.engine, manifest, vol, makePose, applyOffsets, curPose, phaseIndex, loadInfo: info, ready: true, labelsOn: (b) => { S.showLabels = b; S.dirty = true; } };
+  window.__sim = { S, doppler: S.dop, perf, setThoraxMode, setView, setOff, renderFrame, fps, engine: S.engine, manifest, vol, makePose, applyOffsets, curPose, phaseIndex, loadInfo: info, ready: true, labelsOn: (b) => { S.showLabels = b; S.dirty = true; } };
   requestAnimationFrame((n) => { last = n; loop(n); });
 }
 if (params.get('probe') === 'local') startMobileProbe();   // opened from the phone-pairing QR: only the blind-probe screen, no data download

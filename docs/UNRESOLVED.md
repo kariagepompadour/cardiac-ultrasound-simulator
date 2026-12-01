@@ -82,3 +82,9 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 - **ライセンス確認**：Duke 4D Heart の CC BY と著作者表示・引用の指定を、配布元 README で確認済み（2026-11-30、`docs/DATA_SOURCES.md`）。未確認：CC BY のバージョン番号（README に記載なし）、元の PROMISE 試験データ側の条件、TotalSegmentator データセットのライセンス表記の再確認。 / Duke CC BY verified at source; CC BY version, PROMISE-trial terms and a re-check of the TotalSegmentator dataset license are not yet confirmed.
 - **`experiments/` フォルダ**（約179ファイル）は開発過程の記録で、公開前に残すか整理するか未決定。 / `experiments/` (about 179 files) kept as development records; keep-or-prune undecided before going public.
 - 引き続き：心エコー専門医・循環器医による妥当性の確認は**未実施**。診断には使えません。 / Specialist validation still NOT done; not for diagnosis.
+
+## カラードップラー（2026-12-01） / Colour Doppler
+- 模式的な左室内の流れ（僧帽弁流入・駆出）を実装（`app/js/doppler.js`、`docs/DOPPLER.md`）。**実機（スマホ・実GPU）・専門医による確認は未実施**。
+- 単体テストは JS 74件中71件通過（既知の僧帽弁関連3件は変わらず）。`tests/doppler.test.mjs` は Python 参照実装（`preprocess/flow_model/c9c_reproduce.py`）の数値と一致を確認。
+- 未解決：A様ピーク（周期端の流入増加）の立ち下がりがない／弁近傍断面の面積下限（500 mm²、弁輪から5断面一定＋8断面で漸減）は表示上の仮定／流れは僧帽弁輪→心尖の軸方向のみ（左室流出路・渦なし）／大動脈・右心系は未対応／Codex C9b/C9c の文献表記の訂正（Kawel-Boehm→Rajiah PS ほか、BSE 2024、減速時間の出典）と Eriksen-Volnes・Mitchell 2019・Zoghbi 2009 の内容確認が残る。
+- 胸郭モードの標準A4Cプリセット（C8で位置を変更）でも色は走査線ごとの入射角で計算される。プローブ位置で色の明るさ・向きが変わることは意図した挙動。

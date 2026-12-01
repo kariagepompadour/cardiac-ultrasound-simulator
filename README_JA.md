@@ -31,7 +31,7 @@ PC画面とスマートフォンをペアリングし、スマホの向きセン
 
 ## テスト
 ```bash
-./run_tests.sh               # Python 52件 + JS 65件中62件が通過（engine 15 / structures 27 / thorax 20。僧帽弁関連の既知の失敗3件は docs/UNRESOLVED.md）
+./run_tests.sh               # Python 52件 + JS 74件中71件が通過（engine 15 / structures 27 / thorax 20 / doppler 9。僧帽弁関連の既知の失敗3件は docs/UNRESOLVED.md）
 E2E=1 ./run_tests.sh         # ＋ブラウザE2E（サーバー起動・playwright・Chromeが必要）
 ```
 結果・実測と仮定の区別・限界： [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md)、[docs/PERFORMANCE.md](docs/PERFORMANCE.md)、[docs/UNRESOLVED.md](docs/UNRESOLVED.md)。
@@ -61,3 +61,6 @@ E2E=1 ./run_tests.sh         # ＋ブラウザE2E（サーバー起動・playwri
 
 ## Phase 5.1（計測の妥当性・教育用）
 計測の判定に3D解剖を使います：IVSd/LVPWd（中隔と自由壁）の区別、対応するED/ESのペアのみFS、Simpsonトレースをモデルと比較して位置つきでフィードバック（自動修正なし）、A4C/A2Cをプローブ姿勢と解剖で判定、計測中の状態固定、音響経路の検証（CT未知・陰影）、M-modeの状態分離。自動参照輪郭は「モデルに基づく参照」で、臨床的に検証されたものではなく、**心エコー専門医による確認は未実施**です。2D対3Dの体積差は補正せずそのまま表示します。詳細は `docs/PHASE5_1.md`、`docs/PHASE5_1_SIMPSON.md`、未解決事項は `docs/UNRESOLVED.md`。
+
+## カラードップラー（模式・教育用）
+走査像の下の「カラードップラー（模式）」にチェックを入れると、左室に流れの色（拡張期の僧帽弁流入と収縮期の駆出。赤＝プローブに向かう／青＝遠ざかる、BART）を重ねます。ナイキスト限界での折り返し、基線シフト、カラーゲインを調整できます。この流れは、左室ラベル容積に連続の式を当てはめて作った**模式的な場（弁の開閉タイミングはデータ由来）**で、実測ではありません。弁逆流・狭窄などの異常血流は表現しておらず、**心エコー専門医による確認は未実施**です。詳細と限界は `docs/DOPPLER.md`。
