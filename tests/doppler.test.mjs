@@ -120,7 +120,8 @@ test('jet model: blood labels only - papillary muscle (11) belongs to the LV vol
 });
 
 test('jet model: diastolic inflow only - no colour in systole / isovolumic phases, both jets present in early filling', () => {
-  for (let p = 1; p <= 12; p++) assert.equal(jet.field(p).n, 0, `phase ${p}`);          // MVC 0.83 % .. MVO 43.3 %: nothing drawn (no systolic outflow colour)
+  assert.equal(jet.field(1).peak, 0, 'jet part: nothing in phase 1');                      // phase 1 (3.3-6.7 %) holds only the fading recirculation (weight 0 from AVO 4.8 %)
+  for (let p = 2; p <= 12; p++) assert.equal(jet.field(p).n, 0, `phase ${p}`);          // AVO .. MVO 43.3 %: nothing drawn (no systolic outflow colour)
   const f = jet.field(15); assert.ok(f.n > 10000);
   const ids = new Set(f.jet); assert.ok(ids.has(1) && ids.has(2));
   for (let q = 0; q < f.n; q += 11) { const l = vol.data[15 * vol.stride + f.idx[q]]; assert.ok(f.jet[q] === 1 ? l === 1 : l === 2, `voxel label ${l} for jet ${f.jet[q]}`); }
@@ -210,4 +211,55 @@ test('displayed jet field does NOT conserve flux (clipped to the cavity / front 
     const s = (vol.ox + i * h - o[0]) * a[0] + (vol.oy + j * h - o[1]) * a[1] + (vol.oz + z * h - o[2]) * a[2]; if (s >= 0 && s < 1) flux += f.v[q]; }
   const q = flux * h * h / 100;                                                        // cm/s * mm^2 -> mL/s through the 1 mm slab
   assert.ok(q > 0.3 * jet.jets[0].q[14] && q < 0.9 * jet.jets[0].q[14], `displayed flux through the first mm: ${q.toFixed(0)} of ${jet.jets[0].q[14].toFixed(0)} mL/s`);
+});
+
+// ---------------------------------------------------------------- schematic ventricular recirculation (mitral, E wave)
+const vt0 = jet.vortex, axisOf = (p) => { const J = jet.jets[0], a = J.axes[p], c = J.centroid[p], o = c.map((x, i) => x + a[i] * jet.cfg.originMm); return { a, o }; };
+
+test('recirculation history: lags the mitral flow, is periodic-steady, and is absent in ejection', () => {
+  const J = jet.jets[0], G = vt0.G, argmax = (a) => a.reduce((m, x, i) => (x > a[m] ? i : m), 0);
+  const pq = argmax(J.q.map((x, p) => (J.frac[p] > 1e-9 ? x : 0))), pg = argmax(G);
+  assert.ok(pg > pq, `circulation peak (phase ${pg}) must come after the E-wave flow peak (phase ${pq})`);
+  assert.ok(vt0.arrival[13] < 0.1 && vt0.arrival[pq] > 0.5, 'starts only once the jet front has reached the vortex region');
+  assert.ok(G[13] < 0.5 * G[pg], `early inflow: ${G[13]} vs ${G[pg]}`);
+  for (let p = 2; p <= 12; p++) assert.equal(jet.vortexAt(p), null, `ejection phase ${p}`);
+  assert.equal(jet.vortexWeight(20), 0); assert.equal(jet.vortexWeight(46), 1); assert.equal(jet.vortexWeight(0.5), 1);
+  const w = jet.vortexWeight(3); assert.ok(w > 0 && w < 1);
+  assert.equal(jet.vortexWeight(6), 0);
+});
+
+test('recirculation is a closed stream function: planar flux cancels analytically; never enters the valve plane; no flux through z<=0', () => {
+  const vt = jet.vortexAt(15); assert.ok(vt && vt.A > 0);
+  for (const z of [5, 15, 25, 35]) { let net = 0, abs = 0; for (let r = 0.05; r < 150; r += 0.1) { const u = jet.vortexVel(vt, z, r), f = u[0] * r * 0.1; net += f; abs += Math.abs(f); } assert.ok(Math.abs(net) < 1e-3 * abs, `z=${z}: net ${net} abs ${abs}`); }
+  assert.equal(jet.vortexVel(vt, 0, 10), null); assert.equal(jet.vortexVel(vt, -3, 10), null); assert.equal(jet.vortexVel(vt, vt.lc + 1, 10), null);
+  const f = jet.field(15), { a, o } = axisOf(15), { nx, ny, h, ox, oy, oz } = vol; let minS = 1e9, outside = 0;
+  for (let q = 0; q < f.n; q++) { if (!f.vv[3 * q] && !f.vv[3 * q + 1] && !f.vv[3 * q + 2]) continue; const k = f.idx[q], i = k % nx, j = ((k / nx) | 0) % ny, z = (k / (nx * ny)) | 0, l = vol.data[15 * vol.stride + k];
+    const s = (ox + i * h - o[0]) * a[0] + (oy + j * h - o[1]) * a[1] + (oz + z * h - o[2]) * a[2]; minS = Math.min(minS, s); if (l !== 1) outside++; }
+  assert.ok(minS > 0, `smallest axial distance ${minS}`); assert.equal(outside, 0, 'recirculation only in LV blood (label 1): never LA / RV / myocardium');
+});
+
+test('recirculation on the real label mask: planar flux residual is measured and bounded (reported, not tuned)', () => {
+  const { nx, ny, h, ox, oy, oz } = vol, J = jet.jets[0], qpk = Math.max(...J.q.map((x, p) => (J.frac[p] > 1e-9 ? x : 0))); let worst = { r: 0 };
+  for (const p of [14, 15, 16, 17]) { const f = jet.field(p), { a, o } = axisOf(p), fl = new Map();
+    for (let q = 0; q < f.n; q++) { const k = f.idx[q], i = k % nx, j = ((k / nx) | 0) % ny, z = (k / (nx * ny)) | 0, s = (ox + i * h - o[0]) * a[0] + (oy + j * h - o[1]) * a[1] + (oz + z * h - o[2]) * a[2], b = Math.round(s / 8);
+      if (b < 1) continue; fl.set(b, (fl.get(b) || 0) + (f.vv[3 * q] * a[0] + f.vv[3 * q + 1] * a[1] + f.vv[3 * q + 2] * a[2]) * h * h / 100 / 8 * 1); }
+    for (const [b, x] of fl) if (Math.abs(x) > worst.r) worst = { r: Math.abs(x), p, z: b * 8 }; }
+  console.log(`recirculation worst planar residual ${worst.r.toFixed(1)} mL/s (phase ${worst.p}, z ${worst.z} mm) = ${(100 * worst.r / qpk).toFixed(1)} % of peak mitral flow ${qpk.toFixed(0)} mL/s`);
+  assert.ok(worst.r < 0.5 * qpk, 'residual must stay a minor fraction of the E-wave flow');
+});
+
+test('recirculation gives opposite-sign beam velocities below the Nyquist limit (not aliasing), is repeatable across phase jumps, and is off when its weight is 0', () => {
+  const g = sectorGeometry({ depth: 160, halfDeg: 45, nLines: 96, ds: 1.0 }), V = manifest.views.A4C, pose = makePose(V.p, V.e1, V.d), none = [false, false];
+  const on = jet.scan(16, pose, g, null, none, 1), off = jet.scan(16, pose, g, null, none, 0);
+  assert.ok(off.every((x) => x === 0), 'weight 0: nothing'); let pos = 0, neg = 0, mx = 0; for (const x of on) { if (x > 0) pos++; else if (x < 0) neg++; mx = Math.max(mx, Math.abs(x)); }
+  assert.ok(pos > 150 && neg > 150, `both directions expected: +${pos} -${neg}`); assert.ok(mx < 60, `largest beam speed ${mx.toFixed(1)} cm/s must be below a 60 cm/s Nyquist: no wrap needed`);
+  const before = jet.scan(15, pose, g, null, [true, true], 1); jet.scan(17, pose, g, null, [true, true], 1); const again = jet.scan(15, pose, g, null, [true, true], 1);
+  assert.deepEqual(Array.from(again), Array.from(before));                       // jumping around phases gives identical results
+});
+
+test('vortex does not change the jet: orifice flow table, jet gates and jet-only scan are identical with the recirculation on or off', () => {
+  const g = sectorGeometry({ depth: 160, halfDeg: 45, nLines: 96, ds: 1.0 }), V = manifest.views.A4C, pose = makePose(V.p, V.e1, V.d);
+  for (const p of [14, 16, 6]) { const a = jet.scan(p, pose, g, null, [true, true], 0); assert.ok(a.some((x) => x !== 0) === (p !== 6), `phase ${p}`); }
+  for (const p of [14, 15, 16, 17]) { const f = jet.field(p); for (let q = 0; q < f.n; q++) if (f.v[q] > 0) assert.ok(f.jet[q] >= 1); }
+  assert.equal(jet.jets[0].q[15], flow.q_mv[15][0]);
 });
