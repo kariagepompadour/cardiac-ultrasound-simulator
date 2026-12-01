@@ -84,7 +84,7 @@ Numbering is continuous. Items superseded by later work are listed only in the l
 - 引き続き：心エコー専門医・循環器医による妥当性の確認は**未実施**。診断には使えません。 / Specialist validation still NOT done; not for diagnosis.
 
 ## カラードップラー（2026-12-01） / Colour Doppler
-- 模式的な左室内の流れ（僧帽弁流入・駆出）を実装（`app/js/doppler.js`、`docs/DOPPLER.md`）。**実機（スマホ・実GPU）・専門医による確認は未実施**。
-- 単体テストは JS 74件中71件通過（既知の僧帽弁関連3件は変わらず）。`tests/doppler.test.mjs` は Python 参照実装（`preprocess/flow_model/c9c_reproduce.py`）の数値と一致を確認。
-- 未解決：A様ピーク（周期端の流入増加）の立ち下がりがない／弁近傍断面の面積下限（500 mm²、弁輪から5断面一定＋8断面で漸減）は表示上の仮定／流れは僧帽弁輪→心尖の軸方向のみ（左室流出路・渦なし）／大動脈・右心系は未対応／Codex C9b/C9c の文献表記の訂正（Kawel-Boehm→Rajiah PS ほか、BSE 2024、減速時間の出典）と Eriksen-Volnes・Mitchell 2019・Zoghbi 2009 の内容確認が残る。
+- 模式的な流れ（拡張期の僧帽弁・三尖弁流入のジェット。収縮期は色なし）を実装（`app/js/doppler.js`、`docs/DOPPLER.md`）。**実機（スマホ・実GPU）・専門医による確認は未実施**。
+- 単体テストは JS 79件中76件通過（既知の僧帽弁関連3件は変わらず）。`tests/doppler.test.mjs` は Python 参照実装（`preprocess/flow_model/c9c_reproduce.py`）の数値と一致を確認。
+- 未解決：ジェットの長さ・幅・広がりは説明用の仮定（実測・CFDではない）／A様ピーク（周期端の流入増加）の立ち下がりがない／左房側の流れ・心室内の渦・収縮期駆出なし／大動脈・肺動脈は未対応／Codex C9b/C9c の文献表記の訂正（Kawel-Boehm→Rajiah PS ほか、BSE 2024、減速時間の出典）と Eriksen-Volnes・Mitchell 2019・Zoghbi 2009 の内容確認が残る。
 - 胸郭モードの標準A4Cプリセット（C8で位置を変更）でも色は走査線ごとの入射角で計算される。プローブ位置で色の明るさ・向きが変わることは意図した挙動。

@@ -141,3 +141,105 @@ export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0,
   }
   return painted;
 }
+
+// ----------------------------------------------------------------------------------------------------------------
+// Jet-type colour-flow model (used by the app).  Diastolic inflow only: a mitral jet (LA -> LV) and a tricuspid jet (RA -> RV).
+// The orifice flow comes from the label-volume curves (mitral: table bin 0 of the section model; tricuspid: RV volume increase),
+// valve gating from the manifest events.  The SHAPE is illustrative (not CFD): a Gaussian jet core leaves the annulus along the
+// ventricular long axis with a flat-topped radial profile exp(-(rho/R)^4) (R = sqrt(A0/(0.886 pi)): about 27 mm wide for the mitral jet),
+// widens slowly, conserves its flux Q = U0 * 0.886 pi R^2 (until the front), and its rounded front advances with the recent inflow
+// (L = 0.8 * V_eff / A0, V_eff = inflow with a 0.1 s leak, so the early-filling jet reaches about mid-ventricle and the atrial-kick jet is shorter).  Outside the jet the cavity stays
+// dark (no colour).  No systolic flow is drawn: the LV outflow tract is not in the A4C plane and the aorta is not connected in this data.
+// Aliasing at the Nyquist limit then produces the usual mosaic where the core is fast.
+// ----------------------------------------------------------------------------------------------------------------
+export function overlapFraction(start, end, opened, closed) {
+  const segs = opened <= closed ? [[opened, closed]] : [[opened, 100], [0, closed]];
+  return segs.reduce((a, [x, y]) => a + Math.max(0, Math.min(end, y) - Math.max(start, x)), 0) / (end - start);
+}
+const unit3 = (a) => { const n = Math.hypot(a[0], a[1], a[2]); return [a[0] / n, a[1] / n, a[2] / n]; };
+
+export class JetFlowModel {
+  constructor(vol, flow, opts = {}) {
+    if (!flow || flow.format !== 'cardiac-lv-flow-table') throw new Error('flow model: unknown format');
+    if (!flow.tricuspid || !Array.isArray(flow.tricuspid.q_tv) || flow.tricuspid.q_tv.length !== flow.n_phases) throw new Error('flow model: tricuspid table missing');
+    if (flow.n_phases !== vol.nphase) throw new Error(`flow model: ${flow.n_phases} phases != volume ${vol.nphase}`);
+    if (flow.data_sha256 && vol.manifest.data_sha256 && flow.data_sha256 !== vol.manifest.data_sha256) throw new Error('flow model: built for a different label bundle (data_sha256 mismatch)');
+    this.vol = vol; this.flow = flow; const n = flow.n_phases, rr = flow.reference_rr_s, dt = rr / n, V = vol.manifest.valves;
+    this.cfg = { a0Mitral: opts.a0Mitral ?? 500, a0Tricuspid: opts.a0Tricuspid ?? 800, spread: opts.spread ?? 0.1, lengthGain: opts.lengthGain ?? 0.8, tauS: opts.tauS ?? 0.1, frontCurve: opts.frontCurve ?? 0.75, originMm: opts.originMm ?? 3, minLenMm: 10, taperFrom: 0.6 };
+    const mk = (name, a0, q, ev, centroid, apex, labels, lenMax) => {
+      const open = [], frac = []; for (let p = 0; p < n; p++) { open.push(isOpenAt(p * 100 / n, ev[0], ev[1])); frac.push(overlapFraction(p * 100 / n, (p + 1) * 100 / n, ev[0], ev[1])); }
+      const vcum = new Array(n).fill(0); let start = -1; for (let p = 0; p < n; p++) if (open[p] && !open[(p + n - 1) % n]) start = p;
+      if (start >= 0) { let acc = 0; const tau = this.cfg.tauS; for (let k = 0; k < n; k++) { const p = (start + k) % n; if (!open[p]) { acc = 0; continue; } vcum[p] = acc * Math.exp(-0.5 * dt / tau) + 0.5 * q[p] * dt * frac[p]; acc = acc * Math.exp(-dt / tau) + q[p] * dt * frac[p]; } }
+      const axes = centroid.map((c) => unit3([apex[0] - c[0], apex[1] - c[1], apex[2] - c[2]]));
+      return { name, a0, q, open, frac, vcum, axes, centroid, labels, lenMax, r0: Math.sqrt(a0 / (0.886 * Math.PI)) };
+    };
+    const A = vol.manifest.views_info.apex, ev = flow.events_pct_rr, mc = V.mitral.interpolated.centroid, tc = V.tricuspid.interpolated.centroid;
+    const lenMv = Math.hypot(A[0] - mc[0][0], A[1] - mc[0][1], A[2] - mc[0][2]), tp = flow.tricuspid.apex_ras_mm, lenTv = Math.hypot(tp[0] - tc[0][0], tp[1] - tc[0][1], tp[2] - tc[0][2]);
+    this.jets = [
+      mk('mitral', this.cfg.a0Mitral, flow.q_mv.map((r) => r[0]), [ev.MVO, ev.MVC], mc, A, new Set([1, 11]), 0.95 * lenMv),
+      mk('tricuspid', this.cfg.a0Tricuspid, flow.tricuspid.q_tv, [flow.tricuspid.events_pct_rr.TVO, flow.tricuspid.events_pct_rr.TVC], tc, tp, new Set([2]), 0.95 * lenTv),
+    ];
+    this.cache = new Array(n).fill(null); this.dense = null; this.denseId = null; this.loaded = -1; this._touched = null;
+  }
+  /** Jet front length (mm) and orifice peak speed (cm/s) of jet j at phase p. */
+  jetState(j, p) {
+    const J = this.jets[j]; if (!J.open[p] || J.q[p] <= 0) return { active: false, L: 0, U0: 0 };
+    const L = Math.min(J.lenMax, Math.max(this.cfg.minLenMm, this.cfg.lengthGain * J.vcum[p] * 1000 / J.a0));
+    return { active: true, L, U0: J.q[p] * 100 / J.a0 };
+  }
+  /** Speed (cm/s, + = along the jet axis toward the ventricular apex) of jet j at axial distance s and radial distance rho (mm). */
+  profile(j, p, s, rho) {
+    const st = this.jetState(j, p); if (!st.active || s < 0 || s > st.L) return 0;
+    const J = this.jets[j], R = J.r0 + this.cfg.spread * s, se = s + Math.min(this.cfg.frontCurve * rho * rho / J.r0, 0.35 * st.L), x = se / st.L, tf = this.cfg.taperFrom;   // rounded front: the edges lag the core
+    if (x >= 1) return 0;
+    const front = x < tf ? 1 : 0.5 * (1 + Math.cos(Math.PI * (x - tf) / (1 - tf))), q = rho / R;
+    return st.U0 * (J.r0 / R) ** 2 * front * Math.exp(-(q * q) * (q * q));
+  }
+  field(p) {
+    if (this.cache[p]) return this.cache[p];
+    const vol = this.vol, { nx, ny, nz, h, ox, oy, oz } = vol, off = p * vol.stride, data = vol.data, st = this.jets.map((_, j) => this.jetState(j, p));
+    let cap = 1 << 15, ids = new Int32Array(cap), val = new Float32Array(cap), jid = new Uint8Array(cap), n = 0, peak = 0;
+    if (st.some((x) => x.active)) {
+      const ctx = this.jets.map((J, j) => { const a = J.axes[p], c = J.centroid[p], o = [c[0] + a[0] * this.cfg.originMm, c[1] + a[1] * this.cfg.originMm, c[2] + a[2] * this.cfg.originMm]; return { a, o, L: st[j].L, }; });
+      for (let k = 0; k < nz; k++) { const z = oz + k * h;
+        for (let j = 0; j < ny; j++) { const y = oy + j * h, row = off + (k * ny + j) * nx;
+          for (let i = 0; i < nx; i++) {
+            const l = data[row + i]; if (l !== 1 && l !== 11 && l !== 2) continue;
+            const jj = l === 2 ? 1 : 0; if (!st[jj].active) continue;
+            const { a, o } = ctx[jj], x = ox + i * h - o[0], yy = y - o[1], zz = z - o[2], s = x * a[0] + yy * a[1] + zz * a[2];
+            if (s < 0 || s > st[jj].L) continue;
+            const rx = x - s * a[0], ry = yy - s * a[1], rz = zz - s * a[2], rho = Math.hypot(rx, ry, rz), v = this.profile(jj, p, s, rho);
+            if (v < 0.5) continue;
+            if (n === cap) { cap *= 2; const i2 = new Int32Array(cap); i2.set(ids); ids = i2; const v2 = new Float32Array(cap); v2.set(val); val = v2; const j2 = new Uint8Array(cap); j2.set(jid); jid = j2; }
+            ids[n] = (k * ny + j) * nx + i; val[n] = v; jid[n] = jj + 1; if (v > peak) peak = v; n++;
+          }
+        }
+      }
+    }
+    return (this.cache[p] = { idx: ids.slice(0, n), v: val.slice(0, n), jet: jid.slice(0, n), n, peak, L: st.map((x) => x.L), U0: st.map((x) => x.U0) });
+  }
+  load(p) {
+    if (this.loaded === p) return;
+    if (!this.dense) { this.dense = new Float32Array(this.vol.stride); this.denseId = new Uint8Array(this.vol.stride); }
+    if (this._touched) { const t = this._touched; for (let q = 0; q < t.n; q++) { this.dense[t.idx[q]] = 0; this.denseId[t.idx[q]] = 0; } }
+    const f = this.field(p); for (let q = 0; q < f.n; q++) { this.dense[f.idx[q]] = f.v[q]; this.denseId[f.idx[q]] = f.jet[q]; }
+    this._touched = f; this.loaded = p;
+  }
+  /** Line-of-sight velocity (cm/s, + = toward the probe) per polar sample; each jet has its own flow axis. */
+  scan(p, pose, g, out) {
+    const vol = this.vol, n = g.nLines * g.nS; if (!out || out.length !== n) out = new Float32Array(n); else out.fill(0);
+    const f = this.field(p); if (!f.n) return out; this.load(p);
+    const dense = this.dense, did = this.denseId, { nx, ny, nz, h, ox, oy, oz } = vol, inv = 1 / h, d = pose.d, e1 = pose.e1, pp = pose.p, ax = [this.jets[0].axes[p], this.jets[1].axes[p]];
+    for (let li = 0; li < g.nLines; li++) {
+      const dx = d[0] * g.cs[li] + e1[0] * g.sn[li], dy = d[1] * g.cs[li] + e1[1] * g.sn[li], dz = d[2] * g.cs[li] + e1[2] * g.sn[li], row = li * g.nS;
+      const toward = [-(ax[0][0] * dx + ax[0][1] * dy + ax[0][2] * dz), -(ax[1][0] * dx + ax[1][1] * dy + ax[1][2] * dz)];
+      for (let si = 0; si < g.nS; si++) {
+        const r = (si + 1) * g.ds;
+        const i = Math.round((pp[0] + dx * r - ox) * inv), j = Math.round((pp[1] + dy * r - oy) * inv), k = Math.round((pp[2] + dz * r - oz) * inv);
+        if (i < 0 || j < 0 || k < 0 || i >= nx || j >= ny || k >= nz) continue;
+        const o = (k * ny + j) * nx + i, v = dense[o]; if (v !== 0) out[row + si] = v * toward[did[o] - 1];
+      }
+    }
+    return out;
+  }
+}

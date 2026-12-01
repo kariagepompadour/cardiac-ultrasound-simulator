@@ -9,7 +9,7 @@ import { initPhase5 } from './phase5.js';
 import { initBeamSchema } from './beamschema.js';
 import { initInput } from './input.js';
 import { initPhoneProbe, startMobileProbe } from './phoneprobe.js';
-import { DopplerModel, drawDoppler, dopplerColor } from './doppler.js';
+import { JetFlowModel, drawDoppler, dopplerColor } from './doppler.js';
 
 // ------------------------------------------------------------------ i18n
 const TXT = {
@@ -24,7 +24,7 @@ const TXT = {
     helpBtn: '操作', echoHint: '走査像：Alt(Option)＋ドラッグでチルト／ファン（スマホは1本指ドラッグ）。詳しくは右上の「操作」。',
     keys: 'キー：↑↓ チルト ・ ←→ ファン ・ Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
     dop: 'カラードップラー（模式）', dopNy: 'ナイキスト', dopBase: '基線', dopGain: 'カラーゲイン', dopUnavail: 'カラードップラー用の流れデータ(flow_model.json)を読み込めませんでした：', dopToward: 'プローブに向かう', dopAway: 'プローブから遠ざかる',
-    dopNote: 'カラードップラーは連続の式に基づく【模式的な流れ】です（実測ではありません）。左室の僧帽弁流入（拡張期）と左室からの駆出（収縮期）のみで、弁逆流・狭窄などの異常は含みません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返します。血流は「弁尖の向き」ではなく僧帽弁輪→心尖の軸方向に流れる単純化で、左室流出路・心室内の渦は表現していません。専門医による妥当性確認は未実施です。',
+    dopNote: 'カラードップラーは【模式的な流れ】です（実測ではありません）。拡張期の僧帽弁流入と三尖弁流入だけを、弁輪から心尖に向かうジェットとして描きます（流量は心室ラベルの容積変化と弁の開閉タイミング由来。ジェットの形は説明用の仮定）。収縮期の駆出・弁逆流・狭窄・心室内の渦・左房側の流れは表現していません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返し、弁口付近でモザイクになります。専門医による妥当性確認は未実施です。',
     loading: '読み込み中…', load_manifest: 'manifest を読み込み中', load_labels: '4Dラベルをダウンロード中', load_decode: '展開中', load_verify: '整合性を検証中',
     errload: 'データの読み込みに失敗しました：', errfile: 'このページはローカルサーバー経由で開いてください（例：python3 serve.py → http://127.0.0.1:8000/）。',
     retry: '再試行', frame: 'フレーム', of: '/', beat_paused: '停止中', mmUnit: 'mm',
@@ -49,7 +49,7 @@ const TXT = {
     helpBtn: 'Controls', echoHint: 'Scan image: Alt(Option)+drag = tilt/fan (touch: one-finger drag). See "Controls" at the top right.',
     keys: 'Keys: ↑↓ tilt · ←→ fan · Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
     dop: 'Colour Doppler (schematic)', dopNy: 'Nyquist', dopBase: 'Baseline', dopGain: 'Colour gain', dopUnavail: 'Could not load the flow table for colour Doppler (flow_model.json): ', dopToward: 'toward the probe', dopAway: 'away from the probe',
-    dopNote: 'Colour Doppler is a SCHEMATIC flow derived from the continuity equation (not measured). It covers LV mitral inflow (diastole) and LV ejection (systole) only; no regurgitation, stenosis or other abnormal flow. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit. Flow is simplified to run along the mitral-annulus-to-apex axis; the LV outflow tract and intraventricular vortices are not modelled. Not yet reviewed by a cardiac-echo specialist.',
+    dopNote: 'Colour Doppler is a SCHEMATIC flow (not measured). Only diastolic mitral and tricuspid inflow are drawn, as jets running from the annulus toward the apex (flow rates come from the ventricular label volumes and the valve timing; the jet shape is an illustrative assumption). Systolic ejection, regurgitation, stenosis, intraventricular vortices and atrial-side flow are not modelled. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit, giving a mosaic near the orifice. Not yet reviewed by a cardiac-echo specialist.',
     loading: 'Loading…', load_manifest: 'Loading manifest', load_labels: 'Downloading 4D labels', load_decode: 'Decompressing', load_verify: 'Verifying integrity',
     errload: 'Failed to load data: ', errfile: 'Open this page through a local server (e.g. python3 serve.py → http://127.0.0.1:8000/).',
     retry: 'Retry', frame: 'frame', of: '/', beat_paused: 'paused', mmUnit: 'mm',
@@ -393,7 +393,7 @@ async function boot() {
   const { manifest, vol, info } = bundle;
   S.clock = new PhaseClock({ hr: 75, mode: 'percent', esPct: 40 });
   S.engine = new ScanEngine(vol);
-  try { const fr = await fetch('./data/flow_model.json'); if (!fr.ok) throw new Error('HTTP ' + fr.status); S.dop.model = new DopplerModel(vol, await fr.json()); } catch (e) { console.warn('flow model unavailable', e); S.dop.err = String(e.message || e); }
+  try { const fr = await fetch('./data/flow_model.json'); if (!fr.ok) throw new Error('HTTP ' + fr.status); S.dop.model = new JetFlowModel(vol, await fr.json()); } catch (e) { console.warn('flow model unavailable', e); S.dop.err = String(e.message || e); }
   S.structs = new Structures(manifest);
   S.app = { manifest, vol, loadInfo: info, v3d: null };
   if (tb && params.get('thorax') !== '0') { S.thorax = tb.thorax; S.thorax.info = tb.info; S.useThorax = true; S.depth = 190; }

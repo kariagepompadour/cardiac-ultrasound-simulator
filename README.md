@@ -31,7 +31,7 @@ The PC page can pair with a smartphone and use its orientation sensor as the pro
 
 ## Tests
 ```bash
-./run_tests.sh               # Python (52) + JS (71 of 74 pass: engine 15 / structures 27 / thorax 20 / doppler 9; 3 known mitral-related failures, see docs/UNRESOLVED.md)
+./run_tests.sh               # Python (52) + JS (76 of 79 pass: engine 15 / structures 27 / thorax 20 / doppler 14; 3 known mitral-related failures, see docs/UNRESOLVED.md)
 E2E=1 ./run_tests.sh         # + browser E2E (needs the server running, playwright, Chrome)
 ```
 Results, measured-vs-assumed separation and limits: [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md), [docs/PERFORMANCE.md](docs/PERFORMANCE.md), [docs/UNRESOLVED.md](docs/UNRESOLVED.md).
@@ -63,4 +63,4 @@ App code: MIT, Copyright (c) 2026 Kariage POMPADOUR Entertainment Corporation. E
 Measurement checks now use the 3-D anatomy: IVSd vs LVPWd (septum vs free wall), FS only for a corresponding ED/ES pair, Simpson trace evaluation against the model with located feedback (no auto-correction), A4C/A2C pairing by probe pose and anatomy, a state lock during a measurement, acoustic-path validity (CT-unknown / shadow), and a separate M-mode state. The automatic reference contour is a model-based reference, not clinically verified; **no echocardiography specialist has reviewed it**. 2D-vs-3D volume differences are reported as they are (no correction factor). Details: `docs/PHASE5_1.md`, `docs/PHASE5_1_SIMPSON.md`; open items: `docs/UNRESOLVED.md`.
 
 ## Colour Doppler (schematic, educational)
-Tick "Colour Doppler (schematic)" under the echo image to overlay a colour-flow map on the left ventricle: mitral inflow in diastole and LV ejection in systole (red = toward the probe, blue = away, BART), with Nyquist aliasing, baseline shift and colour gain controls. The flow is a **schematic field derived from the continuity equation applied to the LV label volume** (valve timing from the data bundle), not a measurement; abnormal flow (regurgitation, stenosis) is not modelled, and no echocardiography specialist has reviewed it. Details and limitations: `docs/DOPPLER.md`.
+Tick "Colour Doppler (schematic)" under the echo image to overlay colour flow on the diastolic mitral and tricuspid inflow jets (red = toward the probe, blue = away, BART), with Nyquist aliasing, baseline shift and colour gain controls. The flow rates come from the ventricular label volumes and the valve timing of the data bundle; the **jet shape is an illustrative assumption**, not a measurement or CFD. Systolic ejection and abnormal flow (regurgitation, stenosis) are not modelled, and no echocardiography specialist has reviewed it. Details and limitations: `docs/DOPPLER.md`.

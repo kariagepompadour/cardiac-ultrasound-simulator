@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadBundle } from './tools/node_bundle.mjs';
-import { DopplerModel, isOpenAt, wrapVelocity, dopplerColor, drawDoppler } from '../app/js/doppler.js';
+import { DopplerModel, JetFlowModel, overlapFraction, isOpenAt, wrapVelocity, dopplerColor, drawDoppler } from '../app/js/doppler.js';
 import { sectorGeometry, makePose, v3, ScanConverter } from '../app/js/engine.js';
 
 const flow = JSON.parse(fs.readFileSync(path.resolve('app/data/flow_model.json'), 'utf8'));
@@ -110,4 +110,51 @@ test('drawDoppler paints colour only where velocity exists and keeps bright tiss
   const n = drawDoppler(conv, los, g, out, { nyquist: 60 }); assert.ok(n > 0);
   const bright = new Uint8ClampedArray(200 * 160 * 4).fill(200); assert.equal(drawDoppler(conv, los, g, bright, { nyquist: 60 }), 0);
   assert.equal(drawDoppler(conv, new Float32Array(g.nLines * g.nS), g, new Uint8ClampedArray(200 * 160 * 4), { nyquist: 60 }), 0);
+});
+
+// ---------------------------------------------------------------- jet model (the one the app uses)
+const jet = new JetFlowModel(vol, flow);
+
+test('jet model: diastolic inflow only - no colour in systole / isovolumic phases, both jets present in early filling', () => {
+  for (let p = 1; p <= 12; p++) assert.equal(jet.field(p).n, 0, `phase ${p}`);          // MVC 0.83 % .. MVO 43.3 %: nothing drawn (no systolic outflow colour)
+  const f = jet.field(15); assert.ok(f.n > 10000);
+  const ids = new Set(f.jet); assert.ok(ids.has(1) && ids.has(2));
+  for (let q = 0; q < f.n; q += 11) { const l = vol.data[15 * vol.stride + f.idx[q]]; assert.ok(f.jet[q] === 1 ? (l === 1 || l === 11) : l === 2, `voxel label ${l} for jet ${f.jet[q]}`); }
+});
+
+test('jet model: orifice speed = flow / effective area; the radial profile integrates to the orifice flow (flux conserved until the front)', () => {
+  for (const [j, p] of [[0, 14], [0, 28], [1, 15], [1, 28]]) {
+    const st = jet.jetState(j, p), J = jet.jets[j]; assert.ok(st.active);
+    assert.ok(Math.abs(st.U0 - J.q[p] * 100 / J.a0) < 1e-9);
+    for (const [s, tol] of [[0, 0.02], [0.3 * st.L, 0.15]]) {                              // the rounded front trims the jet edges, so the flux only falls gradually toward the front
+      let flux = 0; const dr = 0.05; for (let r = dr / 2; r < 80; r += dr) flux += jet.profile(j, p, s, r) * 2 * Math.PI * r * dr;       // cm/s * mm^2
+      const q = flux / 100;                                                                 // mL/s
+      assert.ok(Math.abs(q - J.q[p]) < tol * J.q[p], `jet ${j} p${p} s=${s}: ${q} vs ${J.q[p]}`);
+    }
+  }
+});
+
+test('jet model: peak speeds are plausible (< 100 cm/s) and the front length follows recent inflow (E jet longer than the atrial-kick jet, never past the ventricle)', () => {
+  let pk = 0; for (let p = 0; p < 30; p++) pk = Math.max(pk, jet.field(p).peak);
+  assert.ok(pk > 60 && pk < 100, `peak ${pk}`);
+  const L = (p) => jet.jetState(0, p).L;
+  assert.ok(L(14) < L(15) && L(15) < L(16), 'jet front advances during early filling');
+  assert.ok(L(28) < 0.6 * L(17), `atrial-kick jet (${L(28)}) shorter than the E jet (${L(17)})`);
+  for (let p = 0; p < 30; p++) for (let j = 0; j < 2; j++) assert.ok(jet.jetState(j, p).L <= jet.jets[j].lenMax + 1e-9);
+});
+
+test('jet model: line of sight from the apex is toward the probe (red) for both jets; the tricuspid jet has its own axis', () => {
+  const g = sectorGeometry({ depth: 160, halfDeg: 45, nLines: 96, ds: 1.0 }), V = manifest.views.A4C, pose = makePose(V.p, V.e1, V.d);
+  const los = jet.scan(15, pose, g); let pos = 0, neg = 0; for (const x of los) { if (x > 0) pos++; else if (x < 0) neg++; }
+  assert.ok(pos > 100 && neg < 0.05 * pos, `A4C diastole pos ${pos} neg ${neg}`);
+  assert.ok(jet.jets[0].axes[15].some((x, i) => Math.abs(x - jet.jets[1].axes[15][i]) > 0.02), 'mitral and tricuspid axes differ');
+  const sys = jet.scan(6, pose, g); assert.ok(sys.every((x) => x === 0), 'systole: no colour');
+});
+
+test('overlapFraction / flow-table events: tricuspid table is nonzero only in the TV open window', () => {
+  const ev = flow.tricuspid.events_pct_rr; assert.ok(ev.TVO > ev.TVC);
+  flow.tricuspid.q_tv.forEach((q, p) => { const f = overlapFraction(p * 100 / 30, (p + 1) * 100 / 30, ev.TVO, ev.TVC); if (f === 0) assert.equal(q, 0); });
+  const dt = flow.reference_rr_s / 30; let vin = 0; flow.tricuspid.q_tv.forEach((q, p) => { vin += q * dt * overlapFraction(p * 100 / 30, (p + 1) * 100 / 30, ev.TVO, ev.TVC); });
+  const rv = flow.tricuspid.rv_volume_ml; let inc = 0; for (let p = 0; p < 30; p++) inc += Math.max(0, rv[(p + 1) % 30] - rv[p]);
+  assert.ok(Math.abs(vin - inc) < 0.01, `${vin} vs ${inc}`);                           // the whole RV volume increase passes the tricuspid valve
 });
