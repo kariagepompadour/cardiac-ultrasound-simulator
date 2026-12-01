@@ -12,7 +12,7 @@ const errs = []; p.on('pageerror', e => errs.push(e.message)); p.on('console', m
 await p.goto(URL + '?mode=both'); await p.waitForFunction(() => window.__sim?.ready, null, { timeout: 60000 }); await p.waitForTimeout(1500);
 
 // standard-view buttons: 9 buttons, each switches view and reports status; screenshot each (echo + anatomy)
-const keys = ['A4C', 'A2C', 'A3C', 'PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'SC4C', 'IVC_LONG', 'IVC_RA'];
+const keys = ['PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'A4C', 'A2C', 'A3C', 'SC4C', 'IVC_LONG', 'IVC_RA'];
 ok('11 view buttons (thorax model on by default)', (await p.locator('#viewBtns button').count()) === 11);
 for (let i = 0; i < 11; i++) {
   await p.locator('#viewBtns button').nth(i).click(); await p.waitForTimeout(500);

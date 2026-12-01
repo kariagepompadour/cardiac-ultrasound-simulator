@@ -135,7 +135,7 @@ export function initInput(ctx) {
     else if (k === 'ArrowRight') { setOff('fan', S.off.fan + 2); e.preventDefault(); }
     else if (e.shiftKey && (k === '{' || k === '[')) setOff('dd', S.off.dd - 5);
     else if (e.shiftKey && (k === '}' || k === ']')) setOff('dd', S.off.dd + 5);
-    else if (k >= '1' && k <= '9') { const ks = ['A4C', 'A2C', 'A3C', 'PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'SC4C']; setView(ks[+k - 1]); }
+    else if (k >= '1' && k <= '9') { const ks = ['PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'A4C', 'A2C', 'A3C', 'SC4C']; setView(ks[+k - 1]); }
     else if (k === '0') setView('IVC_LONG'); else if (k === '-') setView('IVC_RA');
     else if ((k === ',' || k === '.') && !S.clock.playing) stepPhase(k === '.' ? 1 : -1);
   });

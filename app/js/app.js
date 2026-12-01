@@ -170,7 +170,8 @@ function updateReadouts() {
 }
 function buildViewButtons() {
   const box = $('viewBtns'); box.innerHTML = '';
-  const order = ['A4C', 'A2C', 'A3C', 'PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'SC4C', 'IVC_LONG', 'IVC_RA'];
+  // order follows the usual TTE examination sequence: parasternal (long axis, short axes base -> apex), apical (4C -> 2C -> 3C), subcostal (4C, IVC)
+  const order = ['PLAX', 'PSAX_AV', 'PSAX_MV', 'PSAX_PM', 'PSAX_AP', 'A4C', 'A2C', 'A3C', 'SC4C', 'IVC_LONG', 'IVC_RA'];
   order.forEach((k, i) => {
     const v = viewDef(k); if (!v) return;
     const b = document.createElement('button'); b.dataset.key = k;
