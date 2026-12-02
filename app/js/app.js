@@ -24,6 +24,7 @@ const TXT = {
     helpBtn: '操作', echoHint: '走査像：Alt(Option)＋ドラッグでチルト／ファン（スマホは1本指ドラッグ）。詳しくは右上の「操作」。',
     keys: 'キー：↑↓ チルト ・ ←→ ファン ・ Space 拍動の停止/再開 ・ Q/E 回転 ・ Shift+矢印 横/仰角方向に移動 ・ Shift+[ ] ビーム方向 ・ 1〜9 標準断面 ・ R 基準姿勢 ・ , . 位相コマ送り（停止中）。エコー像上で Alt(Option)+ドラッグ：チルト/ファン。',
     caseSel: '症例', caseNormal: '正常', caseHide: '答えを隠す', caseTrue: '3Dモデルの真値', caseHidden: '（答えを隠しています）', dopNA: 'カラードップラーは、正常例のみ対応しています（病態の症例では表示しません）。',
+    dopMR: '僧帽弁逆流', mr0: 'なし', mr1: '軽度', mr2: '中等度', mr3: '高度',
     dop: 'カラードップラー（模式）', dopVortex: '左室内の巻き込み', dopNy: 'ナイキスト', dopBase: '基線', dopGain: 'カラーゲイン', dopUnavail: 'カラードップラー用の流れデータ(flow_model.json)を読み込めませんでした：', dopToward: 'プローブに向かう', dopAway: 'プローブから遠ざかる',
     dopNote: 'カラードップラーは【模式的な流れ】です（実測ではありません）。拡張期の僧帽弁流入と三尖弁流入だけを、弁輪から心尖に向かうジェットとして描きます（流量は心室ラベルの容積変化と弁の開閉タイミング由来。ジェットの形は説明用の仮定）。収縮期の駆出・弁逆流・狭窄・心室内の渦・左房側の流れは表現していません。速度は走査線方向の成分（青＝遠ざかる／赤＝向かう、BART）。ナイキスト限界を超えると折り返し、弁口付近でモザイクになります。流速・ジェットの長さは75 bpm換算で、心拍数を変えても cm/s は変わりません（再生時間だけが変わります）。肋骨・肺の音響陰影の中では色が弱くなります。左室内の巻き込み（渦）は、正常左室の拡張期にみられる血流の巻き込みを模式的に表示したもので、位置・強さは本症例の実測値ではありません（僧帽弁側のみ、チェックで消せます）。臨床的な妥当性の検証は行っていません。',
     loading: '読み込み中…', load_manifest: 'manifest を読み込み中', load_labels: '4Dラベルをダウンロード中', load_decode: '展開中', load_verify: '整合性を検証中',
@@ -50,6 +51,7 @@ const TXT = {
     helpBtn: 'Controls', echoHint: 'Scan image: Alt(Option)+drag = tilt/fan (touch: one-finger drag). See "Controls" at the top right.',
     keys: 'Keys: ↑↓ tilt · ←→ fan · Space pause/resume beat · Q/E rotate · Shift+arrows slide/elevate · Shift+[ ] along beam · 1-9 standard views · R reset · , . step phase (paused). Alt(Option)+drag on the echo image: tilt/fan.',
     caseSel: 'Case', caseNormal: 'Normal', caseHide: 'Hide the answer', caseTrue: '3-D model reference', caseHidden: '(answer hidden)', dopNA: 'Colour Doppler is available for the normal case only.',
+    dopMR: 'Mitral regurgitation', mr0: 'None', mr1: 'Mild', mr2: 'Moderate', mr3: 'Severe',
     dop: 'Colour Doppler (schematic)', dopVortex: 'Ventricular recirculation', dopNy: 'Nyquist', dopBase: 'Baseline', dopGain: 'Colour gain', dopUnavail: 'Could not load the flow table for colour Doppler (flow_model.json): ', dopToward: 'toward the probe', dopAway: 'away from the probe',
     dopNote: 'Colour Doppler is a SCHEMATIC flow (not measured). Only diastolic mitral and tricuspid inflow are drawn, as jets running from the annulus toward the apex (flow rates come from the ventricular label volumes and the valve timing; the jet shape is an illustrative assumption). Systolic ejection, regurgitation, stenosis, intraventricular vortices and atrial-side flow are not modelled. Velocity is the component along the scan line (blue = away, red = toward, BART); it aliases beyond the Nyquist limit, giving a mosaic near the orifice. Speeds and jet lengths are for 75 bpm: changing the heart rate changes only the playback time, not the cm/s. Colour fades inside rib / lung acoustic shadows. The left-ventricular recirculation (vortex) is a schematic display of the inflow roll-up seen in a normal LV in diastole; its position and strength are not measured values of this case (mitral side only; can be switched off). Not clinically validated.',
     loading: 'Loading…', load_manifest: 'Loading manifest', load_labels: 'Downloading 4D labels', load_decode: 'Decompressing', load_verify: 'Verifying integrity',
@@ -366,11 +368,12 @@ function bindUI() {
   const dopSync = () => {
     const N = S.dop.ny; S.dop.base = Math.max(-(N - 5), Math.min(N - 5, S.dop.base)); $('dopBase').min = -(N - 5); $('dopBase').max = N - 5; $('dopBase').value = S.dop.base;
     $('dopNyv').textContent = N + ' cm/s'; $('dopBasev').textContent = (S.dop.base >= 0 ? '+' : '') + S.dop.base + ' cm/s'; $('dopGainv').textContent = (S.dop.gain >= 0 ? '+' : '') + S.dop.gain + ' dB';
-    for (const id of ['dopNy', 'dopBase', 'dopGain', 'chkVortex']) $(id).disabled = !S.dop.model || !S.dop.on;
+    for (const id of ['dopNy', 'dopBase', 'dopGain', 'chkVortex', 'selMR']) $(id).disabled = !S.dop.model || !S.dop.on;
     $('dopNote').hidden = !S.dop.on && !S.dop.err; $('dopNote').textContent = S.dop.err ? (S.dop.caseNA ? t('dopNA') : t('dopUnavail') + S.dop.err) : t('dopNote'); S.dirty = true;
   };
   S.dopSync = dopSync;
   $('chkDop').onchange = (e) => { S.dop.on = e.target.checked && !!S.dop.model; if (e.target.checked && !S.dop.model) e.target.checked = false; dopSync(); };
+  $('selMR').onchange = (e) => { if (S.dop.model) S.dop.model.setMR(+e.target.value); S.dirty = true; };
   $('chkVortex').onchange = (e) => { S.dop.vortex = e.target.checked; S.dirty = true; };
   $('dopNy').oninput = (e) => { S.dop.ny = +e.target.value; dopSync(); };
   $('dopBase').oninput = (e) => { S.dop.base = +e.target.value; dopSync(); };
@@ -433,6 +436,7 @@ async function boot() {
   { const v = new URLSearchParams(location.search).get('view'); setView(v && S.app.manifest.views[v] ? v : 'PLAX'); }       // first button of the standard exam order; ?view=A4C opens another view
   if (params.get('view')) setView(params.get('view'));
   if (params.get('mode')) S.setMode(params.get('mode'));
+  if (params.get('mr') && S.dop.model) { const m = Math.max(0, Math.min(3, +params.get('mr') || 0)); S.dop.model.setMR(m); $('selMR').value = m; }
   if (params.get('dop') === '1' && S.dop.model) { $('chkDop').checked = true; S.dop.on = true; S.dopSync(); }
   if (params.get('tool')) S.p5.setTool(params.get('tool'));
   window.__sim = { S, doppler: S.dop, perf, setThoraxMode, setView, setOff, renderFrame, fps, engine: S.engine, manifest, vol, makePose, applyOffsets, curPose, phaseIndex, loadInfo: info, ready: true, labelsOn: (b) => { S.showLabels = b; S.dirty = true; } };

@@ -31,7 +31,7 @@ PC画面とスマートフォンをペアリングし、スマホの向きセン
 
 ## テスト
 ```bash
-./run_tests.sh               # Python 52件 + JS 90件中87件が通過（engine 15 / structures 27 / thorax 20 / doppler 25。僧帽弁関連の既知の失敗3件は docs/UNRESOLVED.md）
+./run_tests.sh               # Python 52件 + JS 92件中89件が通過（engine 15 / structures 27 / thorax 20 / doppler 27。僧帽弁関連の既知の失敗3件は docs/UNRESOLVED.md）
 E2E=1 ./run_tests.sh         # ＋ブラウザE2E（サーバー起動・playwright・Chromeが必要）
 ```
 結果・実測と仮定の区別・限界： [docs/REVIEW_RESPONSE.md](docs/REVIEW_RESPONSE.md)、[docs/PERFORMANCE.md](docs/PERFORMANCE.md)、[docs/UNRESOLVED.md](docs/UNRESOLVED.md)。

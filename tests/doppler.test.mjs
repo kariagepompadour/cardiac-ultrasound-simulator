@@ -263,3 +263,21 @@ test('vortex does not change the jet: orifice flow table, jet gates and jet-only
   for (const p of [14, 15, 16, 17]) { const f = jet.field(p); for (let q = 0; q < f.n; q++) if (f.v[q] > 0) assert.ok(f.jet[q] >= 1); }
   assert.equal(jet.jets[0].q[15], flow.q_mv[15][0]);
 });
+
+test('mitral regurgitation (schematic): off by default; systolic jet only into the left atrium (label 3); extent grows mild < moderate < severe; diastole has none', () => {
+  const m = new JetFlowModel(vol, flow); assert.equal(m.mrLevel, 0); assert.equal(m.jets.length, 2); assert.equal(m.gatesAt(20).length, 2);
+  const cnt = (mm, p) => { const f = mm.field(p); let k = 0; for (let q = 0; q < f.n; q++) if (f.jet[q] === 3) k++; return k; };
+  assert.equal(cnt(m, 6), 0);
+  const c = [];
+  for (const lv of [1, 2, 3]) { m.setMR(lv); assert.equal(m.jets.length, 3); c.push(cnt(m, 6)); assert.equal(cnt(m, 20), 0, 'no regurgitation in diastole'); assert.deepEqual(m.gatesAt(20), [false, false, true]); assert.deepEqual(m.gatesAt(60), [true, true, false]);
+    const f = m.field(6), lab = vol.data; for (let q = 0; q < f.n; q++) if (f.jet[q] === 3) assert.equal(lab[6 * vol.stride + f.idx[q]], 3, 'regurgitant voxels are atrial blood'); }
+  assert.ok(c[0] > 100 && c[0] < c[1] && c[1] < c[2], `extent ${c}`);
+  m.setMR(0); assert.equal(m.jets.length, 2); assert.equal(cnt(m, 6), 0);
+});
+
+test('mitral regurgitation does not change the mitral inflow jet or the tricuspid jet', () => {
+  const m = new JetFlowModel(vol, flow), g = sectorGeometry({ depth: 160, halfDeg: 45, nLines: 96, ds: 1.0 }), V = manifest.views.A4C, pose = makePose(V.p, V.e1, V.d);
+  const base = Array.from(m.scan(16, pose, g, null, [true, true], 0)); m.setMR(3);
+  assert.deepEqual(Array.from(m.scan(16, pose, g, null, [true, true, false], 0)), base);
+  const sys = m.scan(6, pose, g, null, [false, false, true], 0); assert.ok(sys.some((x) => x !== 0), 'systolic regurgitant signal');
+});

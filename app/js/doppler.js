@@ -179,6 +179,7 @@ export class JetFlowModel {
       return { name, a0, q, open, frac, vcum, axes, centroid, labels, lenMax, r0: Math.sqrt(a0 / (0.886 * Math.PI)) };
     };
     const A = vol.manifest.views_info.apex, ev = flow.events_pct_rr, mc = V.mitral.interpolated.centroid, tc = V.tricuspid.interpolated.centroid;
+    this._mk = mk; this._mr = { A, ev, mc };
     const lenMv = Math.hypot(A[0] - mc[0][0], A[1] - mc[0][1], A[2] - mc[0][2]), tp = flow.tricuspid.apex_ras_mm, lenTv = Math.hypot(tp[0] - tc[0][0], tp[1] - tc[0][1], tp[2] - tc[0][2]);
     this.jets = [
       mk('mitral', this.cfg.a0Mitral, flow.q_mv.map((r) => r[0]), [ev.MVO, ev.MVC], mc, A, new Set([1, 11]), 0.95 * lenMv),
@@ -186,6 +187,20 @@ export class JetFlowModel {
     ];
     this.cache = new Array(n).fill(null); this.slot = null; this.loaded = -1; this._touched = null;
     this._buildVortexHistory();
+    this.mrLevel = 0; this.setMR(opts.mr || 0);
+  }
+  /** Schematic mitral regurgitation (0 none, 1 mild, 2 moderate, 3 severe): a systolic jet from the mitral valve into the left atrium (label 3).
+   *  Orifice area, peak speed and jet length are teaching values chosen so that the jet area stays below / around / above the usual 20 % / 40 % of the atrium; NOT measured data. */
+  setMR(level) {
+    const P = [null, { a0: 10, v0: 500, len: 14 }, { a0: 25, v0: 500, len: 28 }, { a0: 50, v0: 520, len: 45 }], pr = P[level] || null, n = this.flow.n_phases;
+    this.mrLevel = pr ? level : 0; this.jets.length = 2;
+    if (pr) {
+      const { A, ev, mc } = this._mr, span = ((ev.MVO - ev.MVC) % 100 + 100) % 100, q = [];
+      for (let p = 0; p < n; p++) { const pct = (p + 0.5) * 100 / n, x = (((pct - ev.MVC) % 100 + 100) % 100) / span; q.push(x >= 0 && x <= 1 ? pr.v0 * pr.a0 / 100 * (0.5 + 0.5 * Math.sin(Math.PI * x)) : 0); }
+      const away = [2 * mc[0][0] - A[0], 2 * mc[0][1] - A[1], 2 * mc[0][2] - A[2]];     // a point on the atrial side: the jet runs from the valve away from the apex
+      this.jets.push(this._mk('mr', pr.a0, q, [ev.MVC, ev.MVO], mc, away, new Set([3]), pr.len));
+    }
+    this.cache.fill(null); this.slot = null; this.loaded = -1; this._touched = null;
   }
   /** Circulation strength G[p] (0..1, interval midpoints) from the mitral open-rate history: it starts only after the jet front has reached the vortex region, rises with the flow (tauRise)
    *  and decays (tauFall) after the flow falls or the valve closes. Solved to the periodic state, so any phase gives the same value (pause / step / jump). */
@@ -214,7 +229,7 @@ export class JetFlowModel {
     return [vt.A * w * E * (2 - 2 * r * (r - vt.rc) / (vt.sg * vt.sg)), -vt.A * dw * E];
   }
   /** Valve state at the continuous phase (% R-R): [mitral open, tricuspid open]. */
-  gatesAt(phasePct) { const ev = this.flow.events_pct_rr, tv = this.flow.tricuspid.events_pct_rr; return [isOpenAt(phasePct, ev.MVO, ev.MVC), isOpenAt(phasePct, tv.TVO, tv.TVC)]; }
+  gatesAt(phasePct) { const ev = this.flow.events_pct_rr, tv = this.flow.tricuspid.events_pct_rr, mo = isOpenAt(phasePct, ev.MVO, ev.MVC); const g = [mo, isOpenAt(phasePct, tv.TVO, tv.TVC)]; if (this.jets.length > 2) g.push(!mo); return g; }
   /** Jet front length (mm) and orifice peak speed (cm/s) of jet j at phase p. */
   jetState(j, p) {
     const J = this.jets[j]; if (!(J.frac[p] > 1e-9) || J.q[p] <= 0) return { active: false, L: 0, U0: 0 };       // the open-rate flow of a partly open interval is shown, gated at run time by the continuous phase (gatesAt)
@@ -238,8 +253,8 @@ export class JetFlowModel {
       for (let k = 0; k < nz; k++) { const z = oz + k * h;
         for (let j = 0; j < ny; j++) { const y = oy + j * h, row = off + (k * ny + j) * nx;
           for (let i = 0; i < nx; i++) {
-            const l = data[row + i]; if (l !== 1 && l !== 2) continue;        // blood only: label 11 (papillary muscle) belongs to the LV volume but carries no flow
-            const jj = l === 2 ? 1 : 0, jetOn = st[jj].active, vOn = jj === 0 && vt !== null; if (!jetOn && !vOn) continue;
+            const l = data[row + i]; if (l !== 1 && l !== 2 && !(l === 3 && this.jets.length > 2)) continue;        // blood only: label 11 (papillary muscle) belongs to the LV volume but carries no flow
+            const jj = l === 3 ? 2 : l === 2 ? 1 : 0, jetOn = st[jj].active, vOn = jj === 0 && vt !== null; if (!jetOn && !vOn) continue;
             const { a, o } = ctx[jj], x = ox + i * h - o[0], yy = y - o[1], zz = z - o[2], s = x * a[0] + yy * a[1] + zz * a[2];
             const inJet = jetOn && s >= 0 && s <= st[jj].L, inVor = vOn && s > 0 && s < vt.lc; if (!inJet && !inVor) continue;
             const rx = x - s * a[0], ry = yy - s * a[1], rz = zz - s * a[2], rho = Math.hypot(rx, ry, rz);
@@ -265,11 +280,11 @@ export class JetFlowModel {
   /** Line-of-sight velocity (cm/s, + = toward the probe) per polar sample. Jets use their own axis and valve gate; the recirculation (a full 3-D vector) is projected on the beam and weighted by vw (see vortexWeight). */
   scan(p, pose, g, out, gates = [true, true], vw = 0) {
     const vol = this.vol, n = g.nLines * g.nS; if (!out || out.length !== n) out = new Float32Array(n); else out.fill(0);
-    const f = this.field(p); if (!f.n || !(gates[0] || gates[1] || (vw > 0 && f.hasVortex))) return out; this.load(p);
-    const slot = this.slot, { nx, ny, nz, h, ox, oy, oz } = vol, inv = 1 / h, d = pose.d, e1 = pose.e1, pp = pose.p, ax = [this.jets[0].axes[p], this.jets[1].axes[p]], useV = vw > 0 && f.hasVortex;
+    const f = this.field(p); if (!f.n || !(gates[0] || gates[1] || gates[2] || (vw > 0 && f.hasVortex))) return out; this.load(p);
+    const slot = this.slot, { nx, ny, nz, h, ox, oy, oz } = vol, inv = 1 / h, d = pose.d, e1 = pose.e1, pp = pose.p, ax = this.jets.map((J) => J.axes[p]), useV = vw > 0 && f.hasVortex;
     for (let li = 0; li < g.nLines; li++) {
       const dx = d[0] * g.cs[li] + e1[0] * g.sn[li], dy = d[1] * g.cs[li] + e1[1] * g.sn[li], dz = d[2] * g.cs[li] + e1[2] * g.sn[li], row = li * g.nS;
-      const toward = [-(ax[0][0] * dx + ax[0][1] * dy + ax[0][2] * dz), -(ax[1][0] * dx + ax[1][1] * dy + ax[1][2] * dz)];
+      const toward = ax.map((a) => -(a[0] * dx + a[1] * dy + a[2] * dz));
       for (let si = 0; si < g.nS; si++) {
         const r = (si + 1) * g.ds;
         const i = Math.round((pp[0] + dx * r - ox) * inv), j = Math.round((pp[1] + dy * r - oy) * inv), k = Math.round((pp[2] + dz * r - oz) * inv);
