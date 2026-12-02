@@ -1,5 +1,7 @@
 # Cardiac Ultrasound Simulator (prototype)
 
+<p align="center"><img src="docs/images/poster_en.jpeg" width="480" alt="Cardiac Ultrasound Simulator - use your phone as a probe"></p>
+
 A browser-based educational echocardiography simulator. It continuously generates B-mode-like tomograms from a **4D beating-heart model** (Duke 4D Heart labelmaps, case pm0008) according to probe position, tilt and rotation, and shows the same 4D anatomy in 3D with the scan plane in the same coordinates.
 
 > **Development-stage educational prototype - not for diagnosis.** The valve leaflets and the timing of valve opening/closing are schematic (supplemented from textbook geometry, not measured from CT), and the heart/thorax is a composite of two datasets, not a single patient. Not clinically validated. Some internal unit tests still fail (see `docs/C4_MITRAL.md`, `docs/UNRESOLVED.md`). Feedback on the beating motion and mitral valve opening/closing is welcome.
