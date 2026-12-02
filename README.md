@@ -1,16 +1,27 @@
 # Cardiac Ultrasound Simulator (prototype)
 
-<p align="center"><img src="docs/images/poster_en.jpeg" width="480" alt="Cardiac Ultrasound Simulator - use your phone as a probe"></p>
+<table>
+<tr>
+<td valign="top" width="480">
+
+日本語版: [README_JA.md](README_JA.md)
 
 A browser-based educational echocardiography simulator. It continuously generates B-mode-like tomograms from a **4D beating-heart model** (Duke 4D Heart labelmaps, case pm0008) according to probe position, tilt and rotation, and shows the same 4D anatomy in 3D with the scan plane in the same coordinates.
+
+**Live demo:** https://cardiac-ultrasound-simulator.onrender.com - hosted on a free plan, so the first load after idle can take about a minute.
+
+</td>
+<td valign="top" width="320">
+
+<img src="docs/images/poster_en.jpeg" width="320" alt="Cardiac Ultrasound Simulator - use your phone as a probe">
+
+</td>
+</tr>
+</table>
 
 > **Development-stage educational prototype - not for diagnosis.** The valve leaflets and the timing of valve opening/closing are schematic (supplemented from textbook geometry, not measured from CT), and the heart/thorax is a composite of two datasets, not a single patient. Not clinically validated. Some internal unit tests still fail (see `docs/C4_MITRAL.md`, `docs/UNRESOLVED.md`). Feedback on the beating motion and mitral valve opening/closing is welcome.
 
 > **Composite anatomical model, NOT a single patient's CT:** the heart is the Duke 4D Heart (case pm0008); the thorax (skin, chest wall, ribs, costal cartilage, sternum, lungs, diaphragm, liver, aorta, IVC) comes from **one real CT case (`s0999`) of the TotalSegmentator v2 dataset** and is registered to the Duke heart (the heart is never moved or deformed). 3.6% of the Duke heart (union of 30 phases; mean 2.4%, max 3.1%) lies inside the CT's lung/bone/liver after registration; the diaphragm is estimated, the body surface/fat/muscle come from HU thresholds, vessel continuity uses bridging tubes. Acoustic windows are an educational approximation; **in this subject the parasternal short-axis views are obtained in only some of the cardiac phases with a fixed probe (the fraction differs by level and has not been re-measured after the latest mitral-valve change), and PLAX can be rotated/tilted continuously into the PSAX levels**. Case selection and verification: `docs/PHASE3_2.md`. The previous default case is available with `?thorax=s1404`, a hand-built synthetic thorax with `?thorax=synthetic`. Valve-leaflet shapes are supplemented from textbook geometry (not CT). Not clinically validated. Heart-only Phase 2 behaviour: `Thorax` checkbox off / `?thorax=0`.
-
-日本語版: [README_JA.md](README_JA.md)
-
-**Live demo:** https://cardiac-ultrasound-simulator.onrender.com - hosted on a free plan, so the first load after idle can take about a minute.
 
 ## Run locally
 ```bash
