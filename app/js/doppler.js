@@ -24,6 +24,13 @@ export function wrapVelocity(v, nyquist, shift = 0) {
 }
 
 /** Colour of one velocity (cm/s, + = toward the probe).  Returns null when nothing is drawn (below the gain-scaled 2 cm/s floor). */
+function hash3(a, b, c, sd) { let h = Math.imul(a, 374761393) ^ Math.imul(b, 668265263) ^ Math.imul(c, 1274126177) ^ Math.imul(sd | 0, 2147483629); h = Math.imul(h ^ (h >>> 13), 1274126177); h ^= h >>> 16; return (h >>> 0) / 4294967295 * 2 - 1; }
+/** Deterministic smooth value noise in [-1, 1] (same input, same output; no random state). */
+export function vnoise(x, y, z, sd) {
+  const x0 = Math.floor(x), y0 = Math.floor(y), z0 = Math.floor(z), fx = x - x0, fy = y - y0, fz = z - z0, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), w = fz * fz * (3 - 2 * fz);
+  const L = (a, b, t) => a + (b - a) * t, c = (i, j, k) => hash3(x0 + i, y0 + j, z0 + k, sd);
+  return L(L(L(c(0, 0, 0), c(1, 0, 0), u), L(c(0, 1, 0), c(1, 1, 0), u), v), L(L(c(0, 0, 1), c(1, 0, 1), u), L(c(0, 1, 1), c(1, 1, 1), u), v), w);
+}
 export function dopplerColor(v, { nyquist = 60, shift = 0, gainDb = 0, strength = 1 } = {}) {   // strength (0..1): acoustic transmission at the sample (rib / lung shadow); scales the signal, never the velocity
   const w = wrapVelocity(v, nyquist, shift), sig = Math.abs(w) * Math.pow(10, gainDb / 20) * strength;
   if (sig < 2) return null;
@@ -130,7 +137,7 @@ export class DopplerModel {
 }
 
 /** Paint colour-flow pixels over an already drawn B-mode RGBA buffer.  priority: B-mode grey above this level keeps the tissue pixel (leaflets / walls). */
-export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0, gainDb = 0, priority = 120, strength = null } = {}) {   // strength: optional per-sample transmission (scan.gain, same layout as los)
+export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0, gainDb = 0, priority = 120, strength = null, variance = null } = {}) {   // strength: optional per-sample transmission (scan.gain, same layout as los)
   const { W, H } = conv, nS = scanDims.nS, nL = scanDims.nLines;
   let painted = 0;
   for (let idx = 0; idx < W * H; idx++) {
@@ -139,6 +146,8 @@ export function drawDoppler(conv, los, scanDims, out, { nyquist = 60, shift = 0,
     const v = los[l * nS + s]; if (v === 0) continue;
     const o = idx * 4; if (out[o] > priority) continue;
     const c = dopplerColor(v, { nyquist, shift, gainDb, strength: strength ? Math.min(1, strength[l * nS + s]) : 1 }); if (!c) continue;
+    const tv = variance ? variance[l * nS + s] : 0;
+    if (tv > 0) { const hp = (Math.imul(idx, 2654435761) >>> 0) / 4294967296, m = tv * (0.3 + 0.7 * hp); c[1] = Math.min(255, c[1] + Math.round(200 * m)); c[0] = Math.round(c[0] * (1 - 0.3 * m)); }   // variance (turbulence): green is added, as on scanners
     out[o] = c[0]; out[o + 1] = c[1]; out[o + 2] = c[2]; painted++;
   }
   return painted;
@@ -192,13 +201,13 @@ export class JetFlowModel {
   /** Schematic mitral regurgitation (0 none, 1 mild, 2 moderate, 3 severe): a systolic jet from the mitral valve into the left atrium (label 3).
    *  Orifice area, peak speed and jet length are teaching values chosen so that the jet area stays below / around / above the usual 20 % / 40 % of the atrium; NOT measured data. */
   setMR(level) {
-    const P = [null, { a0: 10, v0: 500, len: 14 }, { a0: 25, v0: 500, len: 28 }, { a0: 50, v0: 520, len: 45 }], pr = P[level] || null, n = this.flow.n_phases;
+    const P = [null, { a0: 10, v0: 500, len: 16, turb: 0.5 }, { a0: 25, v0: 500, len: 30, turb: 0.75 }, { a0: 50, v0: 520, len: 46, turb: 1 }], pr = P[level] || null, n = this.flow.n_phases;
     this.mrLevel = pr ? level : 0; this.jets.length = 2;
     if (pr) {
       const { A, ev, mc } = this._mr, span = ((ev.MVO - ev.MVC) % 100 + 100) % 100, q = [];
       for (let p = 0; p < n; p++) { const pct = (p + 0.5) * 100 / n, x = (((pct - ev.MVC) % 100 + 100) % 100) / span; q.push(x >= 0 && x <= 1 ? pr.v0 * pr.a0 / 100 * (0.5 + 0.5 * Math.sin(Math.PI * x)) : 0); }
       const away = [2 * mc[0][0] - A[0], 2 * mc[0][1] - A[1], 2 * mc[0][2] - A[2]];     // a point on the atrial side: the jet runs from the valve away from the apex
-      this.jets.push(this._mk('mr', pr.a0, q, [ev.MVC, ev.MVO], mc, away, new Set([3]), pr.len));
+      const jm = this._mk('mr', pr.a0, q, [ev.MVC, ev.MVO], mc, away, new Set([3]), pr.len); jm.spread = 0.28; this.mrTurb = pr.turb; this.jets.push(jm);
     }
     this.cache.fill(null); this.slot = null; this.loaded = -1; this._touched = null;
   }
@@ -239,7 +248,7 @@ export class JetFlowModel {
   /** Speed (cm/s, + = along the jet axis toward the ventricular apex) of jet j at axial distance s and radial distance rho (mm). */
   profile(j, p, s, rho) {
     const st = this.jetState(j, p); if (!st.active || s < 0 || s > st.L) return 0;
-    const J = this.jets[j], R = J.r0 + this.cfg.spread * s, se = s + Math.min(this.cfg.frontCurve * rho * rho / J.r0, 0.35 * st.L), x = se / st.L, tf = this.cfg.taperFrom;   // rounded front: the edges lag the core
+    const J = this.jets[j], R = J.r0 + (J.spread ?? this.cfg.spread) * s, se = s + Math.min(this.cfg.frontCurve * rho * rho / J.r0, 0.35 * st.L), x = se / st.L, tf = this.cfg.taperFrom;   // rounded front: the edges lag the core
     if (x >= 1) return 0;
     const front = x < tf ? 1 : 0.5 * (1 + Math.cos(Math.PI * (x - tf) / (1 - tf))), q = rho / R;
     return st.U0 * (J.r0 / R) ** 2 * front * Math.exp(-(q * q) * (q * q));
@@ -247,7 +256,7 @@ export class JetFlowModel {
   field(p) {
     if (this.cache[p]) return this.cache[p];
     const vol = this.vol, { nx, ny, nz, h, ox, oy, oz } = vol, off = p * vol.stride, data = vol.data, st = this.jets.map((_, j) => this.jetState(j, p)), vt = this.vortexAt(p);
-    let cap = 1 << 15, ids = new Int32Array(cap), val = new Float32Array(cap), jid = new Uint8Array(cap), vv = new Float32Array(3 * cap), n = 0, peak = 0, hasVortex = false;
+    let cap = 1 << 15, ids = new Int32Array(cap), val = new Float32Array(cap), jid = new Uint8Array(cap), tba = new Float32Array(cap), vv = new Float32Array(3 * cap), n = 0, peak = 0, hasVortex = false;
     if (st.some((x) => x.active) || vt) {
       const ctx = this.jets.map((J, j) => { const a = J.axes[p], c = J.centroid[p], o = [c[0] + a[0] * this.cfg.originMm, c[1] + a[1] * this.cfg.originMm, c[2] + a[2] * this.cfg.originMm]; return { a, o }; });
       for (let k = 0; k < nz; k++) { const z = oz + k * h;
@@ -258,17 +267,18 @@ export class JetFlowModel {
             const { a, o } = ctx[jj], x = ox + i * h - o[0], yy = y - o[1], zz = z - o[2], s = x * a[0] + yy * a[1] + zz * a[2];
             const inJet = jetOn && s >= 0 && s <= st[jj].L, inVor = vOn && s > 0 && s < vt.lc; if (!inJet && !inVor) continue;
             const rx = x - s * a[0], ry = yy - s * a[1], rz = zz - s * a[2], rho = Math.hypot(rx, ry, rz);
-            let v = inJet ? this.profile(jj, p, s, rho) : 0; if (v < 0.5) v = 0;
+            const mr = jj === 2, ne = mr ? vnoise(i / 4, j / 4, k / 4, 5) : 0; let v = inJet ? this.profile(jj, p, s, mr ? rho * (1 + 0.45 * ne) : rho) : 0; if (v < 0.5) v = 0; let tb = 0;
+            if (mr && v > 0) { tb = Math.min(1, this.mrTurb * (0.25 + 0.75 * Math.min(1, s / Math.max(1, st[2].L)))); v *= 1 + 0.9 * tb * vnoise(i / 1.8, j / 1.8, k / 1.8, p * 7 + 1); }   // schematic turbulence: deterministic velocity scatter + variance, growing downstream
             let wx = 0, wy = 0, wz = 0;
             if (inVor) { const u = this.vortexVel(vt, s, rho); wx = u[0] * a[0] + u[1] * rx; wy = u[0] * a[1] + u[1] * ry; wz = u[0] * a[2] + u[1] * rz; if (Math.hypot(wx, wy, wz) < 0.5) { wx = wy = wz = 0; } }
             if (v === 0 && wx === 0 && wy === 0 && wz === 0) continue;
-            if (n === cap) { cap *= 2; const i2 = new Int32Array(cap); i2.set(ids); ids = i2; const v2 = new Float32Array(cap); v2.set(val); val = v2; const j2 = new Uint8Array(cap); j2.set(jid); jid = j2; const w2 = new Float32Array(3 * cap); w2.set(vv); vv = w2; }
-            ids[n] = (k * ny + j) * nx + i; val[n] = v; jid[n] = jj + 1; vv[3 * n] = wx; vv[3 * n + 1] = wy; vv[3 * n + 2] = wz; if (wx !== 0 || wy !== 0 || wz !== 0) hasVortex = true; if (v > peak) peak = v; n++;
+            if (n === cap) { cap *= 2; const i2 = new Int32Array(cap); i2.set(ids); ids = i2; const v2 = new Float32Array(cap); v2.set(val); val = v2; const j2 = new Uint8Array(cap); j2.set(jid); jid = j2; const t2 = new Float32Array(cap); t2.set(tba); tba = t2; const w2 = new Float32Array(3 * cap); w2.set(vv); vv = w2; }
+            ids[n] = (k * ny + j) * nx + i; val[n] = v; jid[n] = jj + 1; tba[n] = tb; vv[3 * n] = wx; vv[3 * n + 1] = wy; vv[3 * n + 2] = wz; if (wx !== 0 || wy !== 0 || wz !== 0) hasVortex = true; if (v > peak) peak = v; n++;
           }
         }
       }
     }
-    return (this.cache[p] = { idx: ids.slice(0, n), v: val.slice(0, n), vv: vv.slice(0, 3 * n), hasVortex, jet: jid.slice(0, n), n, peak, L: st.map((x) => x.L), U0: st.map((x) => x.U0) });
+    return (this.cache[p] = { idx: ids.slice(0, n), v: val.slice(0, n), vv: vv.slice(0, 3 * n), hasVortex, jet: jid.slice(0, n), tb: tba.slice(0, n), n, peak, L: st.map((x) => x.L), U0: st.map((x) => x.U0) });
   }
   load(p) {
     if (this.loaded === p) return;
@@ -280,6 +290,7 @@ export class JetFlowModel {
   /** Line-of-sight velocity (cm/s, + = toward the probe) per polar sample. Jets use their own axis and valve gate; the recirculation (a full 3-D vector) is projected on the beam and weighted by vw (see vortexWeight). */
   scan(p, pose, g, out, gates = [true, true], vw = 0) {
     const vol = this.vol, n = g.nLines * g.nS; if (!out || out.length !== n) out = new Float32Array(n); else out.fill(0);
+    if (!this.varBuf || this.varBuf.length !== n) this.varBuf = new Float32Array(n); else this.varBuf.fill(0);
     const f = this.field(p); if (!f.n || !(gates[0] || gates[1] || gates[2] || (vw > 0 && f.hasVortex))) return out; this.load(p);
     const slot = this.slot, { nx, ny, nz, h, ox, oy, oz } = vol, inv = 1 / h, d = pose.d, e1 = pose.e1, pp = pose.p, ax = this.jets.map((J) => J.axes[p]), useV = vw > 0 && f.hasVortex;
     for (let li = 0; li < g.nLines; li++) {
@@ -292,7 +303,7 @@ export class JetFlowModel {
         const q = slot[(k * ny + j) * nx + i] - 1; if (q < 0) continue;
         const jd = f.jet[q] - 1; let v = gates[jd] ? f.v[q] * toward[jd] : 0;
         if (useV && jd === 0) v -= vw * (f.vv[3 * q] * dx + f.vv[3 * q + 1] * dy + f.vv[3 * q + 2] * dz);
-        out[row + si] = v;
+        out[row + si] = v; if (jd === 2 && gates[2]) this.varBuf[row + si] = f.tb[q];
       }
     }
     return out;

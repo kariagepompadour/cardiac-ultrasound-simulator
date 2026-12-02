@@ -220,7 +220,7 @@ function renderFrame() {
     if (S.dop.on && S.dop.model) {                 // flow interval = the one containing the continuous phase; valve gates from the continuous phase (anatomy uses the nearest frame)
       const nph = A.vol.nphase, di = Math.min(nph - 1, Math.floor(phi * nph + 1e-9)), gates = S.dop.model.gatesAt(phi * 100);
       S.dop.buf = S.dop.model.scan(di, pose, S.geom, S.dop.buf, gates, S.dop.vortex ? S.dop.model.vortexWeight(phi * 100) : 0);
-      S.dop.painted = drawDoppler(S.conv, S.dop.buf, S.geom, S.imgE.data, { nyquist: S.dop.ny, shift: S.dop.base, gainDb: S.dop.gain, strength: scan.gain });
+      S.dop.painted = drawDoppler(S.conv, S.dop.buf, S.geom, S.imgE.data, { nyquist: S.dop.ny, shift: S.dop.base, gainDb: S.dop.gain, strength: scan.gain, variance: S.dop.model.mrLevel ? S.dop.model.varBuf : null });
     }
     $('cEcho').getContext('2d').putImageData(S.imgE, 0, 0);
   }
