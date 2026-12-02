@@ -1,0 +1,50 @@
+{
+ "anterior-mi": {
+  "id": "anterior-mi",
+  "ja": "前壁梗塞（LAD領域の低収縮）",
+  "en": "Anterior MI (LAD-territory hypokinesis)",
+  "territory": "LAD",
+  "remote_zone_fraction": 0.3,
+  "lost_motion_s": 0.903,
+  "dilation_offset_mm": 0.0,
+  "truth": {
+   "edv_ml": 122.4,
+   "esv_ml": 73.5,
+   "sv_ml": 48.9,
+   "ef_pct": 40.0
+  },
+  "note": "schematic teaching model; valves/annulus/papillary motion remain normal; colour Doppler not supported for this case; not for diagnosis"
+ },
+ "inferior-mi": {
+  "id": "inferior-mi",
+  "ja": "下壁梗塞（RCA領域の低収縮）",
+  "en": "Inferior MI (RCA-territory hypokinesis)",
+  "territory": "RCA",
+  "remote_zone_fraction": 0.3,
+  "lost_motion_s": 0.858,
+  "dilation_offset_mm": 0.0,
+  "truth": {
+   "edv_ml": 122.4,
+   "esv_ml": 63.5,
+   "sv_ml": 59.0,
+   "ef_pct": 48.2
+  },
+  "note": "schematic teaching model; valves/annulus/papillary motion remain normal; colour Doppler not supported for this case; not for diagnosis"
+ },
+ "dilated-cm": {
+  "id": "dilated-cm",
+  "ja": "拡張型心筋症（全周性の低収縮と左室拡大）",
+  "en": "Dilated cardiomyopathy",
+  "territory": "ALL",
+  "remote_zone_fraction": 0.0,
+  "lost_motion_s": 0.547,
+  "dilation_offset_mm": 13.08,
+  "truth": {
+   "edv_ml": 270.3,
+   "esv_ml": 196.5,
+   "sv_ml": 73.9,
+   "ef_pct": 27.3
+  },
+  "note": "schematic teaching model; valves/annulus/papillary motion remain normal; colour Doppler not supported for this case; not for diagnosis"
+ }
+}
