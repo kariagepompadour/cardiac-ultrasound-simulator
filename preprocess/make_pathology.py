@@ -8,7 +8,7 @@ from scipy import ndimage as ndi
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'app', 'data')
 CASES = {
-    'anterior-mi': dict(ja='前壁梗塞（LAD領域の低収縮）', en='Anterior MI (LAD-territory hypokinesis)', territory='LAD', ef=None, edv=None, remote=0.55, s_fixed=0.6),
+    'anterior-mi': dict(ja='前壁梗塞（LAD領域の低収縮）', en='Anterior MI (LAD-territory hypokinesis)', territory='LAD', ef=None, edv=None, remote=0.55, s_fixed=0.66),
     'inferior-mi': dict(ja='下壁梗塞（RCA領域の低収縮）', en='Inferior MI (RCA-territory hypokinesis)', territory='RCA', ef=46.1, edv=None, remote=0.3),
     'dilated-cm': dict(ja='拡張型心筋症（全周性の低収縮と左室拡大）', en='Dilated cardiomyopathy', territory='ALL', ef=22.5, edv=270.0),
 }
