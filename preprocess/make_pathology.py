@@ -8,7 +8,7 @@ from scipy import ndimage as ndi
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DATA = os.path.join(ROOT, 'app', 'data')
 CASES = {
-    'anterior-mi': dict(ja='前壁梗塞（LAD領域の低収縮）', en='Anterior MI (LAD-territory hypokinesis)', territory='LAD', ef=38.3, edv=None, remote=0.3),
+    'anterior-mi': dict(ja='前壁梗塞（LAD領域の低収縮）', en='Anterior MI (LAD-territory hypokinesis)', territory='LAD', ef=None, edv=None, remote=0.4, s_fixed=0.8),
     'inferior-mi': dict(ja='下壁梗塞（RCA領域の低収縮）', en='Inferior MI (RCA-territory hypokinesis)', territory='RCA', ef=46.1, edv=None, remote=0.3),
     'dilated-cm': dict(ja='拡張型心筋症（全周性の低収縮と左室拡大）', en='Dilated cardiomyopathy', territory='ALL', ef=22.5, edv=270.0),
 }
@@ -86,7 +86,8 @@ def main(only=None):
         edv = vol_of((d0, d0), w, 0.0, oc)
         lo, hi = 0.0, 0.95
         ef_at = lambda s: 100 * (1 - vol_of((d0, ds), w, s, oc) / edv)
-        if ef_at(hi) > cs['ef']: s = hi
+        if cs.get('s_fixed') is not None: s = cs['s_fixed']   # milder, fixed strength: the territory keeps part of its motion (no akinesis)
+        elif ef_at(hi) > cs['ef']: s = hi
         else:
             for _ in range(14):
                 mid = 0.5 * (lo + hi)

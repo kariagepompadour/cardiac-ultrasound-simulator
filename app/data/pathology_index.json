@@ -4,14 +4,14 @@
   "ja": "前壁梗塞（LAD領域の低収縮）",
   "en": "Anterior MI (LAD-territory hypokinesis)",
   "territory": "LAD",
-  "remote_zone_fraction": 0.3,
-  "lost_motion_s": 0.903,
+  "remote_zone_fraction": 0.4,
+  "lost_motion_s": 0.8,
   "dilation_offset_mm": 0.0,
   "truth": {
    "edv_ml": 122.4,
-   "esv_ml": 73.5,
-   "sv_ml": 48.9,
-   "ef_pct": 40.0
+   "esv_ml": 69.6,
+   "sv_ml": 52.8,
+   "ef_pct": 43.1
   },
   "note": "schematic teaching model; valves/annulus/papillary motion remain normal; colour Doppler not supported for this case; not for diagnosis"
  },
