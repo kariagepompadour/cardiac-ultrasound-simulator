@@ -13,6 +13,9 @@
   header h1 { font-size:15px; margin:0; font-weight:600; }
   header .sp { flex:1; }
   button, select { background:#2a2f3d; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px 9px; font:inherit; cursor:pointer; }
+  a.hdr-link { background:#2a2f3d; color:var(--txt); border:1px solid var(--line); border-radius:6px; padding:4px 9px; text-decoration:none; white-space:nowrap; display:inline-flex; align-items:center; }
+  a.hdr-link:hover { background:#353b4d; }
+  @media (max-width: 700px) { .hdr-txt { display:none; } }
   button:hover { background:#353b4d; } button.on { background:#1d5f78; border-color:var(--acc); }
   button:disabled { opacity:.45; cursor:default; }
   #banner { padding:6px 14px; background:#3a2f12; color:var(--warn); border-bottom:1px solid #5a4a1a; font-size:12px; }
@@ -52,6 +55,8 @@
   <button id="btnAbout" data-i18n="about">出典・ライセンス</button>
   <select id="selCase" title="症例"></select>
   <select id="lang"><option value="ja">日本語</option><option value="en">English</option></select>
+  <a id="readme-link" class="hdr-link" href="https://github.com/kariagepompadour/cardiac-ultrasound-simulator/blob/master/README_JA.md" target="_blank" rel="noopener" title="使い方・解説（GitHub）">📖<span class="hdr-txt"> README</span></a>
+  <a id="feedback-link" class="hdr-link" href="https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform" target="_blank" rel="noopener" title="不具合・ご意見を送る（Googleフォーム）">📮<span class="hdr-txt"> 不具合報告</span></a>
 </header>
 <div id="banner"></div>
 <div id="caseBar" class="card" hidden style="margin:6px 12px;padding:8px 12px;font-size:13px"><b id="caseName"></b> <span id="caseTruth" style="margin-left:10px"></span> <label style="margin-left:12px"><input type="checkbox" id="chkHideAns"> <span data-i18n="caseHide">答えを隠す</span></label><div id="caseNote" style="font-size:11px;color:var(--dim);margin-top:4px"></div></div>

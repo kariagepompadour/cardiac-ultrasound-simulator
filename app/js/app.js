@@ -100,6 +100,15 @@ function applyLang() {
   document.documentElement.lang = lang;
   document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (TXT[lang][k]) el.textContent = TXT[lang][k]; });
   $('keys').textContent = t('keys'); $('lang').value = lang;
+  const rl = $('readme-link'), fb = $('feedback-link');
+  if (rl) {
+    rl.href = 'https://github.com/kariagepompadour/cardiac-ultrasound-simulator/blob/master/' + (lang === 'ja' ? 'README_JA.md' : 'README.md');
+    rl.title = lang === 'ja' ? '使い方・解説（GitHub）' : 'How to use & background (GitHub)';
+  }
+  if (fb) {
+    fb.querySelector('.hdr-txt').textContent = lang === 'ja' ? ' 不具合報告' : ' Feedback';
+    fb.title = lang === 'ja' ? '不具合・ご意見を送る（Googleフォーム）' : 'Send a bug report or feedback (Google Form)';
+  }
   if (S.app) { buildViewButtons(); updateBanner(); updateReadouts(); }
   if (S.p5) S.p5.applyLang();
   if (S.input) S.input.refresh();
@@ -325,7 +334,44 @@ function updateHud() {
 }
 
 // ------------------------------------------------------------------ interaction
+// ------------------------------------------------------------------ bug report / feedback form (prefills the first field with the app state; no personal data)
+const FEEDBACK_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLSeFubPbCMs8x3hFxMKXE5KsN56Ke3uGzG4L-SAMbI5nE-nPog/viewform';
+const FEEDBACK_ENTRY_STATE = 'entry.1799182697';   // 「アプリと状況（自動入力）」欄
+function openFeedbackForm(ev) {
+  let text;
+  try {
+    const onOff = (v) => v ? 'ON' : 'OFF';
+    const ua = navigator.userAgent;
+    const device = /iPhone|iPad|Android|Mobile/i.test(ua) ? 'スマホ/タブレット' : 'PC';
+    const browser = /Edg\//.test(ua) ? 'Edge' : /Chrome\//.test(ua) ? 'Chrome' : /Safari\//.test(ua) ? 'Safari' : /Firefox\//.test(ua) ? 'Firefox' : 'その他';
+    const caseId = new URLSearchParams(location.search).get('case');
+    const caseName = CASE_IDS.includes(caseId) ? CASE_NAMES[caseId][0] : '正常';
+    const modeName = { echo: 'エコー', ana: '解剖断面', both: '並べて表示' }[S.mode] || S.mode;
+    const v = viewDef(S.viewKey);
+    const moved = Object.values(S.off).some(x => Math.abs(x) > 0.01);
+    const r0 = (x) => Math.round(+x);
+    const o = S.off;
+    const status = ($('status') ? $('status').textContent : '').replace(/\s+/g, ' ').trim().slice(0, 180);
+    text = [
+      '心エコーシミュレーター',
+      `症例: ${caseName} / 言語: ${lang} / 表示: ${modeName} / 胸郭モデル: ${onOff(S.useThorax)}`,
+      `標準断面: ${(v && v.name_ja) || S.viewKey}${moved ? '（基準姿勢から移動中）' : ''}`,
+      `プローブのずれ: 回転 ${r0(o.rot)}° チルト ${r0(o.tilt)}° ファン ${r0(o.fan)}° 横 ${r0(o.dx)} 仰角方向 ${r0(o.dn)} ビーム方向 ${r0(o.dd)} mm / 深さ ${S.depth} mm ゲイン ${S.gain} dB`,
+      `心周期: ${r0(S.clock.hr)} bpm 位相 ${(S.clock.phase * 100).toFixed(0)}% ${S.clock.playing ? '再生中' : '停止中'}`,
+      `ドップラー: ${onOff(S.dop.on)}${S.dop.on ? ' 僧帽弁逆流 ' + ($('selMR') ? $('selMR').value : '') : ''} / スマホ連携: ${$('btnPhone') && $('btnPhone').classList.contains('on') ? 'あり' : 'なし'}`,
+      `表示中の案内: ${status}`,
+      `端末: ${device} / ${browser} / 画面 ${window.innerWidth}x${window.innerHeight}`
+    ].join('\n');
+  } catch (e) {
+    text = '心エコーシミュレーター（状態の取得に失敗）';
+  }
+  window.open(FEEDBACK_FORM + '?usp=pp_url&' + FEEDBACK_ENTRY_STATE + '=' + encodeURIComponent(text), '_blank', 'noopener');
+  if (ev) ev.preventDefault();
+  return false;
+}
+
 function bindUI() {
+  if ($('feedback-link')) $('feedback-link').onclick = openFeedbackForm;
   $('lang').onchange = (e) => { lang = e.target.value; applyLang(); setNames3d(); buildLayerToggles(S.app.v3d); buildThoraxToggles(S.app.v3d); S.dirty = true; };
   $('btnAbout').onclick = () => { $('aboutBox').innerHTML = t('aboutBody') + `<p><button id="aboutClose">${t('closeBtn')}</button></p>`; $('about').style.display = 'flex'; $('aboutClose').onclick = () => $('about').style.display = 'none'; };
   $('about').onclick = (e) => { if (e.target === $('about')) $('about').style.display = 'none'; };
