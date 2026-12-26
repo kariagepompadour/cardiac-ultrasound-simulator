@@ -82,7 +82,7 @@ const NOTICES_EN = [
 
 let lang = (navigator.language || 'ja').startsWith('ja') ? 'ja' : 'en';
 const params = new URLSearchParams(location.search);
-if (params.get('lang')) lang = params.get('lang');
+if (params.get('lang') === 'ja' || params.get('lang') === 'en') lang = params.get('lang');   // any other value is ignored (an unknown language would break every t() lookup)
 const t = (k) => TXT[lang][k] ?? k;
 const $ = (id) => document.getElementById(id);
 
@@ -312,15 +312,21 @@ function setThoraxMode(on) {
 }
 
 // ------------------------------------------------------------------ main loop + HUD
-let last = performance.now(), lastHud = 0;
+let last = performance.now(), lastHud = 0, lastErrLog = -1e9;
 function loop(now) {
   const dt = Math.min(1.0, (now - last) / 1000); last = now;   // wall-clock driven: slow frames drop phases, they never slow the heart
   const before = S.clock.phase;
   S.clock.update(dt);
   if (S.p5) S.p5.tick(before);
   const idxChanged = phaseIndex(S.clock.phase, S.app.vol.nphase) !== S.lastIdx;
-  if (S.dirty || idxChanged || perf.bench) { renderFrame(); S.dirty = false; ema(perf.frameT, now); }
-  if (now - lastHud > 500) { lastHud = now; updateHud(); }
+  // An exception in one frame must not stop the animation loop for good: log it (rate-limited) and keep going.
+  try {
+    if (S.dirty || idxChanged || perf.bench) { renderFrame(); S.dirty = false; ema(perf.frameT, now); }
+    if (now - lastHud > 500) { lastHud = now; updateHud(); }
+  } catch (e) {
+    S.dirty = false;
+    if (now - lastErrLog > 5000) { lastErrLog = now; console.error('render error (loop continues):', e); }
+  }
   requestAnimationFrame(loop);
 }
 function fps() { const a = perf.frameT; if (a.length < 2) return 0; return 1000 * (a.length - 1) / (a[a.length - 1] - a[0]); }
